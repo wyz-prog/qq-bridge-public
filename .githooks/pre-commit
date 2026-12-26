@@ -1,0 +1,529 @@
+#!/bin/bash
+# pre-commit: ①拦截垃圾/临时文件进入版本库（原有，仅检查「新增」文件）
+#             ②先查后写·检索闸（2026-11-18 新增）
+#             ⑤密钥扫描（2026-11-20 新增）
+# 由 core.hooksPath = .githooks 托管，重克隆后需重新 git config core.hooksPath .githooks
+#
+# ②为什么在这里：Trae CN / MiniMax 没有平台钩子（实测 ~/.trae-cn/permission 无 hooks、MiniMax 只有 AGENTS.md），
+# 只有 git 提交这一步是三个 agent 共用的、可以硬拦的关口。规则：staged 含代码/配置且当天无检索戳 → 拒绝一次。
+
+forbidden=(
+  '\.(bak|backup|broken)$'
+  '\.after-'
+  '^tmp/'
+  '/tmp/'
+  '_TMP\.'
+  '^scripts/_tmp'
+  # ── 私料泄露面（2026-12-22）────────────────────────────────────────────
+  # 现场：索引里躺过 302 个「已 add 从未提交」的私料条目（knowledge-base 250 条真实群聊案例、
+  # identity 6 张内核卡、roles/constitution 角色设定、config 4 个配置…），HEAD 里一条都没有。
+  # .gitignore 挡住了「git add -A」，但挡不住 `git add -f`；这层是第二道闸，专拦「新增」。
+  # 判据：这些目录是「本机的她」和「本机的运行时」，不是可交付的产品代码。
+  # 要放开某个路径，先删掉 .gitignore 里对应那段，再删这里的规则——两处必须同时改。
+  '^knowledge-base/'
+  '^identity/'
+  '^roles/'
+  '^constitution/'
+  '^\.workbuddy/'
+  '^archive/'
+  '^config/'
+  '^dsh-autonomous-mvp/'
+  '^tools/set-video-endpoint\.'
+  # 根目录的本机启动脚本（写死这台机器的盘符/端口/进程名）
+  '^[^/]+\.(bat|cmd|vbs)$'
+)
+
+# ── ⑫ 门禁耗时 SLO（2026-12-18）────────────────────────────
+# 为什么：闸最怕的不是不严，是慢到没人愿意等。一旦开始等两分钟，下一个人就用 --no-verify。
+# 所以每次 pre-commit 无论成绿成红都记一条耗时（state/gate-timings.jsonl，不入库），
+# 由 node scripts/gate-slo.mjs --check 按 P90 和预算比。trap EXIT 保证每条退出路径都记到。
+GATE_T0=$(date +%s%3N)
+
+# ── ⑬ 上一轮远端 CI 结局贴到眼前（2026-12-19）──────────────
+# 不阻断，只出声：CI 出口自动化之后推送与监视都不用记了，但结局只落在 state/ 里，
+# 没人主动看就等于没有。红了一直念到修好，绿了给一行让你安心。
+node scripts/ci-hint.mjs || true
+record_gate_slo() {
+  _code=$?
+  trap - EXIT
+  _ms=$(( $(date +%s%3N) - GATE_T0 ))
+  node scripts/gate-slo.mjs --record pre-commit "$_ms" --exit "$_code" >/dev/null 2>&1 || true
+  exit "$_code"
+}
+trap record_gate_slo EXIT
+
+fail=0
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  for pat in "${forbidden[@]}"; do
+    if printf '%s' "$f" | grep -Eq "$pat"; then
+      echo "  [pre-commit] 拦截: $f  (命中禁用模式: $pat)"
+      echo "✘ 闸失败：forbidden-pattern（禁用模式: $pat）" >&2; fail=1
+    fi
+  done
+done < <(git diff --cached --name-only --diff-filter=A)
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: 拒绝提交垃圾/临时文件。请清理后重试；确有必要可用 git commit --no-verify 强制。"
+  exit 1
+fi
+
+# ── ⓪ 钩子覆盖闸（2026-12-18）────────────────────────
+# 为什么排第一：十五道闸全靠这份钩子串起来，但这层「串联」本身没人守——
+# 删掉一行、改了脚本名、或把 `|| fail=1` 写成 `|| true`，闸就静默消失，
+# 而且一切照绿（闸不在，谁也不会报错）。这里按 docs/required-gates.json
+# 断言每道闸都还在、还接得住退出码，自己先坏就别去怪别的闸。
+if ! node scripts/hook-coverage-check.mjs; then
+  echo "pre-commit: 有闸从钩子里掉了或拦不住了（见上），拒绝提交。补回后重试；确有必要可用 --no-verify。"
+  exit 1
+fi
+
+# ── ⑤ 密钥扫描（2026-11-20）────────────────────────────
+# 为什么排在流程闸前面：泄露一个仍然有效的 token，代价是「钥匙永久进了历史、
+# 以后每个克隆它的人都拿得到」，比「今天没查库」严重一个量级。所以先拦这个。
+# 2026-11-01 的 commit a1085103 就把 config.json 备份连同 snowluma.accessToken
+# 一起提交过，那条 token 至今没换 —— 靠人眼看 diff 看不住，只能机器拦。
+#
+# 只扫暂存区（提交进去的才是要拦的），不扫历史；全历史复查用
+#   node scripts/secret-scan.mjs --history
+if [ -n "$(git diff --cached --name-only --diff-filter=ACM)" ]; then
+  if ! node scripts/secret-scan.mjs --staged; then
+    echo ""
+    echo "pre-commit: 拒绝提交疑似凭据。确属误报就加进 .gitleaks.toml 的 allowlist。"
+    echo "（静默放行是最糟的结果：门禁还在、却一次都没生效。所以这里不提供 --no-verify 之外的捷径。）"
+    exit 1
+  fi
+fi
+
+# ── ①.5 私料泄露面闸（2026-12-22）──────────────────────────────
+# 为什么在密钥扫描旁边：这一道拦的是「不是密钥、但一样不能公开」的东西——
+# knowledge-base 里 250 条真实群聊案例、identity 6 张内核卡、roles/constitution 角色设定、
+# 本机 config 与启动脚本。索引里曾经躺着 302 条这种「已 add 从未提交」的条目，
+# 任何一次 git add -A 就会把它们推上 GitHub。
+# 上面 forbidden 数组挡的是「这次新增的路径形状」，这一道挡「暂存区里已经躺着的」，
+# 两者判据不同：forbidden 只看 diff-filter=A，这里连 `git add -f` 之后的状态一起查。
+if [ -n "$(git diff --cached --name-only --diff-filter=ACM)" ]; then
+  if ! node scripts/private-path-gate.mjs --staged; then
+    echo ""
+    echo "pre-commit: 拒绝提交私料（知识库语料/身份卡/角色设定/本机配置/启动脚本）。"
+    echo "这些东西留在本机，不进公开库。确属可公开的新路径，先改 .gitignore 与这里的 forbidden 规则，两处一起改。"
+    exit 1
+  fi
+fi
+
+# ── ② 先查后写·检索闸（2026-11-18）────────────────────────────
+STAMP="$HOME/.workbuddy/kb/.state/search-stamp.json"
+TODAY=$(date +%Y-%m-%d)
+
+# 戳的新鲜判据（2026-11-20）：本日戳 或 12 小时内落过的戳都算。
+# 原先只认 `"date":"今天"`，于是 23:00 查过、00:10 提交就被拒一次——
+# 拦下的不是"没查"，是"熬夜"。与 kb-gate.js 的 stampFresh() 保持同一口径。
+GRACE_MS=$((12 * 3600 * 1000))
+stamp_fresh() { # $1 = 戳文件路径
+  [ -f "$1" ] || return 1
+  grep -q "\"date\"[[:space:]]*:[[:space:]]*\"$TODAY\"" "$1" && return 0
+  _at=$(grep -o '"at"[[:space:]]*:[[:space:]]*[0-9]\{10,13\}' "$1" | head -1 | grep -o '[0-9]\{10,13\}')
+  [ -n "$_at" ] || return 1
+  _now=$(( $(date +%s) * 1000 ))
+  [ "$_at" -le $((_now + 60000)) ] || return 1
+  [ $((_now - _at)) -lt "$GRACE_MS" ]
+}
+
+FILES=$(git diff --cached --name-only --diff-filter=ACM \
+  | grep -Ei '\.(js|mjs|cjs|ts|tsx|jsx|vue|py|ps1|bat|cmd|sh|json|ya?ml|toml|ini)$' \
+  | grep -viE '(^|/)(node_modules|state|\.state|\.git)/|\.bak' || true)
+
+# 2026-12-21：本笔声明了 COMMIT_BATCH 时，只判「本笔要交的文件」。
+# 共享索引里别人的半成品不该把我这一笔判红——现场：别人 8 个 lease 相关脚本躺在暂存区，
+# 其中一个 test-lease-mgl.mjs 有 eslint 错（no-unused-vars），我这笔 3 个文件全干净却提交失败，
+# 而且钩子不打印总结论，只留下一句「8 个文件里有 eslint 错误」，看起来像我自己写错了。
+if [ -n "${COMMIT_BATCH:-}" ] && [ -f "$COMMIT_BATCH" ]; then
+  _batch_list=$(mktemp 2>/dev/null || echo "${TMPDIR:-/tmp}/batch-list.$$")
+  if node -e 'const fs=require("fs");const j=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));for(const f of (j.files||[]))console.log(f)' "$COMMIT_BATCH" > "$_batch_list" 2>/dev/null && [ -s "$_batch_list" ]; then
+    FILES=$(printf '%s\n' "$FILES" | grep -Fxf "$_batch_list" || true)
+  fi
+  rm -f "$_batch_list" 2>/dev/null
+fi
+
+if [ -n "$FILES" ]; then
+  if ! stamp_fresh "$STAMP"; then
+    echo ""
+    echo "【先查后写·提交闸】今天的检索戳不存在，先查一次库再提交。"
+    echo ""
+    echo "跑这一条（命中 0 条也算数，说明是新坑）："
+    echo "  node ~/.workbuddy/kb/kb-library.mjs search \"<你这次改动的症状原话>\""
+    echo ""
+    echo "涉及文件（最多列 10 个）："
+    echo "$FILES" | sed 's/^/  /' | head -10
+    echo ""
+    echo "确认要跳过：git commit --no-verify（事后请在当天工作日志写明原因）"
+    exit 1
+  fi
+fi
+# ── ③ 统筹·计划闸（2026-11-18）────────────────────────────
+PLANSTAMP="$HOME/.workbuddy/kb/.state/plan-stamp.json"
+if [ -n "$FILES" ]; then
+  if ! stamp_fresh "$PLANSTAMP"; then
+    echo ""
+    echo "【统筹先计划·提交闸】今天的统筹戳不存在，先做统筹三问再提交。"
+    echo ""
+    echo "三问：①交叠/依赖哪些现有系统 ②哪些旧机制被替代 ③新东西怎么与旧系统共同作用"
+    echo "跑这一条（三问答案写成一行，落戳即留档）："
+    echo "  node ~/.workbuddy/kb/kb-library.mjs plan \"交叠=…；被替代=…；共同作用=...\""
+    echo ""
+    echo "确认要跳过：git commit --no-verify（事后请在当天工作日志写明原因）"
+    exit 1
+  fi
+fi
+
+# ── ④ 调研闸（2026-11-19）────────────────────────────
+# 为什么要它：Trae/MiniMax 没有平台钩子，检索戳只证明「查过本机案例」，
+# 挡不住「凭记忆动手、做完才补搜」。这一关要求当天落过调研戳（查过哪几层 + 结论）。
+RESEARCHSTAMP="$HOME/.workbuddy/kb/.state/research-stamp.json"
+FILES_R=$(git diff --cached --name-only --diff-filter=ACM \
+  | grep -Ei '\.(js|mjs|cjs|ts|tsx|jsx|vue|py|ps1|bat|cmd|sh|json|ya?ml|toml|ini|md)$' \
+  | grep -viE '(^|/)(node_modules|state|\.state|\.git)/|\.bak|^README|^CHANGELOG' || true)
+if [ -n "$FILES_R" ]; then
+  if ! stamp_fresh "$RESEARCHSTAMP"; then
+    echo ""
+    echo "【先调研后动手·提交闸】今天的调研戳不存在，先查四层再提交。"
+    echo ""
+    echo "① 本机：node ~/.workbuddy/kb/kb-library.mjs search \"<原话>\" / skills"
+    echo "② 插件市场：trae-capabilities 搜同类"
+    echo "③ 仓库：api.github.com/search/repositories?q=… / npm / PyPI"
+    echo "④ 官方文档 / Issues"
+    echo ""
+    echo "查完落戳：node ~/.workbuddy/kb/kb-library.mjs research \"本机=…；GitHub=…；结论=…\""
+    echo "确认要跳过：git commit --no-verify（事后请在当天工作日志写明原因）"
+    exit 1
+  fi
+fi
+
+# ⑥ 租约闸（2026-12-12）：豆包不接 hook，但它要提交。提交是唯一三方共用关口，
+#    所以在这里要求「staged 的代码文件必须被有效租约覆盖」——这才是"机械覆盖所有写入方"。
+#    豁免笔记类路径（docs/handoff/state…），强制它们排队只会让人习惯 --no-verify。
+#    v2：同时按 GIT_INDEX_FILE 判提交形态——裸 commit / -a = 整索引提交，代码文件必须带
+#    COMMIT_BATCH 清单声明（否则就是"替别人交"）；commit-own 用 .git/idx/* 隔离索引。
+if [ -f scripts/lease-commit-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/lease-commit-gate.mjs --staged || { echo "✘ 闸失败：lease-commit-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑦ 金样本配套（2026-12-12）：一天里三次「改了计费代码、忘了重生金样本」，
+#    每次都得事后补提交。这里直接拦在提交口，只认「代码动了、样本没动」。
+if [ -f scripts/fixture-pair-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/fixture-pair-check.mjs || { echo "✘ 闸失败：fixture-pair-check.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑧ 提交分账（2026-12-12）：一笔一主题。拦四类：噪音路径（截图/日志/备份）、
+#    知识库与代码混装、单笔过大（>120 文件或 >6000 行）、提交信息不合 Conventional Commits。
+#    只警告不拦：单笔 >50 文件/>2000 行、跨 ≥4 个顶层目录（feature+测试+文档本来就跨）。
+#    制度与阈值见 docs/提交与分账制度-20261212.md；改规则请两边同步。
+if [ -f scripts/commit-scope-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/commit-scope-check.mjs || { echo "✘ 闸失败：commit-scope-check.mjs" >&2; fail=1; }
+  fi
+fi
+# ⑨ 体量闸（2026-12-17）：这是「防巨石」第一次真正挂到提交口上。
+#    在此之前 file-cap-gate 只在手动 gate/verify 里跑 —— 闸一直在，但没人跑，
+#    于是 dsh-guard 1423→1483、restart-dsh-when-idle 1463→1484 都顺利进库。
+#    只量暂存区的 .js/.mjs（秒级），判据与全量一致：超 cap 就拒；
+#    另外拦住「改基线把 cap 调大」这条后门。
+#    为什么在这里而不是在 CI：Trae/MiniMax/豆包三方共用的唯一硬关口就是 git 提交。
+if [ -f scripts/file-cap-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/file-cap-gate.mjs --staged || { echo "✘ 闸失败：file-cap-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑩ 行尾闸（2026-12-19）：拦住「LF 文件被写成 CRLF」造成的假性全改。
+#    踩坑实录：编辑工具在 Windows 上默认写 CRLF，把 200 行文件变成 203/203 整篇 diff，
+#    真实断言被噪音淹没，审查根本看不出改了什么，也违反最小变更。
+#    判据只有一条：本笔暂存文件含 CRLF 而它在 HEAD 是纯 LF → 拒。历史 CRLF 文件、新文件不判。
+if [ -f scripts/eol-guard.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/eol-guard.mjs || { echo "✘ 闸失败：eol-guard.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑬ 变更风险分级（2026-12-18）：闸只管「多大、多长」不够，还得管「动了什么」。
+#    R2（钩子 / 闸本体 / docs/*.spec.json 阈值声明）必须带 COMMIT_BATCH 的 why/how/verify，
+#    缺了就拒——因为改错闸的代价是之后所有提交的检查一起失效。R1（src、普通脚本）只记
+#    state/change-ledger.jsonl（谁、哪批、动了哪些高风险文件），事后能回答「上月谁动过闸、怎么验的」。
+if [ -f scripts/change-risk-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/change-risk-gate.mjs --staged || { echo "✘ 闸失败：change-risk-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑭ 配置漂移（2026-12-18）：config.json 被 .gitignore 排除，提交闸天然看不见它——
+#    模型链 / 压缩阈值 / 注入轮数被改，历史里一个字的痕迹都没有。pre-commit 读快照比对，
+#    变了且本批说明里一个字没提「配置」就拦（正常改配置在说明里写清就放行，暗改才红）。
+if [ -f scripts/config-drift-guard.mjs ] && [ -f config.json ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/config-drift-guard.mjs --require-ack-in-batch || { echo "✘ 闸失败：config-drift-guard.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑮ 删除/批量（2026-12-18）：AGENTS.md「删文件、批量改要先问」的机器判据——不判人有没有问，
+#    判「这一笔到底删了什么、改了多少」有没有交代。删文件要点名、≥8 个文件要写「批量」、
+#    删测试必须写「删测试」和原因（口径是留痕，不是禁止）。
+if [ -f scripts/bulk-change-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/bulk-change-gate.mjs --staged || { echo "✘ 闸失败：bulk-change-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑯ .dsh 运行态写入（2026-12-18）：AGENTS.md「改 /home/user/.dsh/ 要先问」的机器判据。
+#    不去比 .dsh 目录快照（每分钟都在变，天天报噪），只看「这一笔有没有新开一个写入口子」：
+#    新增文件里同一行既有 .dsh 路径、又有写动作 → 必须在 COMMIT_BATCH 里交代（dsh/运行态/先问）
+#    或登记 docs/dsh-writes.json。既有 147 处历史引用不受影响。
+if [ -f scripts/dsh-writes-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/dsh-writes-gate.mjs --staged || { echo "✘ 闸失败：dsh-writes-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑳ 新增导出必须有测试（2026-12-20）：覆盖率棘轮是事后判据——搬家把并行会话的新功能
+#    一并搬进 src，导出函数分母变大而分子不动，几十分钟后 CI 才判「跌了」，每次都得多追一轮。
+#    2026-12-20 的 islands-peel-1（函数 14.29%→13.95%）、bridge-wake-schedule、console-routes-library
+#    都是这么被误伤的。这道闸把发现提到提交前：本笔新增的 export function 若没有任何测试提到，就不许提交。
+if [ -f scripts/new-export-needs-test.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/new-export-needs-test.mjs; then
+      echo ""
+      echo "pre-commit: 这一笔往 src/ 新增了导出函数，但没有任何测试提到它。"
+      echo "覆盖率棘轮会当场把它算成「跌了」（2026-12-20 islands-peel-1 就是这么被误伤的）。"
+      echo "修法：在 scripts/test-*.mjs 里加一次调用或断言；确属无需直测的，登记进"
+      echo "      scripts/new-export-test-allow.json（理由要写清，别拿它当橡皮章）。"
+      echo "✘ 闸失败：new-export-needs-test.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ㉕ 改被棘轮盯着的 src 就要带测试（2026-12-20）：第 ⑳ 道只查「新增导出」，改既有函数体/
+#    分支是它的盲区——2026-12-20 的 bridge-fns-ledger（21.56→21.38）、bridge-stage-10
+#    （78.07→76.91，函数 35→30）、dsh-outage（60.29→57.75）、outbound-flush-queue
+#    （20→19.47）全部从这里漏过去，每跌一项都要再追一轮。判据：暂存区里 basename 落在
+#    coverage-baseline.floors 的 src 文件有逻辑改动（非纯注释/空白），而同单没有任何
+#    scripts/test-*.mjs 改动 → 拦。纯搬家/纯转发给理由放行。
+if [ -f scripts/src-change-needs-test.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/src-change-needs-test.mjs; then
+      echo ""
+      echo "pre-commit: 这一笔改了被覆盖率棘轮盯着的 src，但没带任何测试。"
+      echo "别等 CI：几十秒后它会报「XX 行覆盖率跌了 0.1x%」，那一轮还得有人再追。"
+      echo "修法：同单补一条能走到你改的那几行的用例；确属纯搬家/纯转发，提交时带"
+      echo "      COMMIT_NO_TEST='理由'（≥6 字），或登记 scripts/src-change-test-allow.json。"
+      echo "✘ 闸失败：src-change-needs-test.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ㉑ 相对导入必须解析得到、且目标真在库里（2026-12-20）：CI 唯一红点是「核心测试
+#    check-import-resolution 失败」，只跑了 12 秒就挂，而本地同一个命令是 0 处断链 ——
+#    真因是 src/dsh/dsh-health-check.js 引的探活分类模块从没 git add 过：本地有、干净检出没有。
+#    Windows 还多一层：大小写不敏感的 existsSync 会把 ./Bridge-X.js 当存在，Linux CI 直接断链。
+#    这道闸把「盘上存在 + 已入库 + 名字逐字一致」一次判掉，不再等 2 分钟 CI 才发现。
+if [ -f scripts/check-import-resolution.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/check-import-resolution.mjs; then
+      echo ""
+      echo "pre-commit: 相对导入体检没过（详见上面的〔原因〕）。"
+      echo "常见两种：目标文件没 git add（干净检出会断链）；大小写与磁盘不一致（Linux CI 才报）。"
+      echo "修法：把目标文件加进这一笔，或把 import 改成磁盘上的真实名字。"
+      echo "✘ 闸失败：check-import-resolution.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ⑰ 模糊断言（2026-12-19）：AGENTS.md「应该 / 一般是 / 我记得」出现时先去查——动作本身判不了，
+#    但产物能判：查过的话那句话旁边一定有可核对的东西（ADR 编号 / 能跑的命令 / 链接 / 实测数字）。
+#    只判这一笔新增的 md 行，老文档的历史句子不动；代码块、引用块、引号里引规矩都不算。
+if [ -f scripts/hedge-lint.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/hedge-lint.mjs --staged || { echo "✘ 闸失败：hedge-lint.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑱ 跨仓接口（2026-12-19）：单仓闸看不见「隔壁那个仓变了」。真正跑在 DSH 里的是隔壁的 cordis 插件，
+#    它升级/接口改名，本仓毫无痕迹还照绿。这里按 docs/repo-links.json 钉住隔壁的 package.json 版本与 HEAD：
+#    版本对不上 = 隔壁升级了，要求本仓适配跟进（接受新版用 node scripts/cross-repo-gate.mjs --sync 重钉）；
+#    HEAD 走了只提示不拦（隔壁自己的提交是常态）。目录不见了直接红，不许静默跳过。
+if [ -f docs/repo-links.json ] && [ -f scripts/cross-repo-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/cross-repo-gate.mjs || { echo "✘ 闸失败：cross-repo-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑩ 巡检声明闸（2026-12-18）：可观测这一维的真短板是「巡检的判据和阈值只活在代码的 if 与 const 里」，
+#    读不出来也复核不了。判据搬进 docs/*.spec.json（管家 18 项检查、守护 14 个阈值），
+#    这道闸保证两边不许漂：代码加了没声明 = 拒；声明了代码里没有（废声明）= 拒；
+#    阈值与源码不一致 = 拒（这就是「不许悄悄放宽阈值」）。跑一次只读几个文件，秒级，所以不判 staged 内容。
+if [ -f scripts/spec-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/spec-gate.mjs || { echo "✘ 闸失败：spec-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑲ 运行态写侧（2026-12-20）：同一个坑一天踩三次——action-failed / action-succeeded / outage
+#    都只 appendRuntimeEvent（只追加日志）没 recordRuntimeEvent（追加+重放+写回缓存），
+#    缓存代次永久落后重放，探针每次都判 replay 故障且静默。逐点修治不了「下个新模块再犯」，
+#    所以做成类级闸：R1 追加入口只给不投影的事件、R2 事件类型两侧对称、
+#    R3 现网缓存代次=重放代次。静态判据 + 现网不变式都要过。
+if [ -f scripts/runtime-write-side-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/runtime-write-side-check.mjs || { echo "✘ 闸失败：runtime-write-side-check.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ㉒ 启动期脚本路径（2026-12-20）：一天踩了八处——备份 tick、会话清扫、world 补丁、
+#    meme 索引重建、credentials/ledger 锁自愈、共享日记刷新、看门狗，都是
+#    「path.join(ROOT,'scripts',x) 直接 spawn」。真实仓库里脚本当然在，所以干净检出 /
+#    测试沙箱 / CI 临时目录里每轮都起一个必然 MODULE_NOT_FOUND 的子进程：刷噪声、烧 CPU、
+#    还把假红喂给覆盖率闸。逐点修治不了「下一个人/下一个插件再写第九处」，做成类级闸：
+#    R1 起子进程前必须有 existsSync/scriptExists 守卫，R2 内联路径同规则，R3 豁免不许变僵尸。
+if [ -f scripts/root-script-spawn-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/root-script-spawn-check.mjs || { echo "✘ 闸失败：root-script-spawn-check.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ㉓ 测试夹具不许写死本机路径（2026-12-20）：同一天 CI 连红两次，一次是探活分类模块没入库、
+#    一次是 test-micro-factories-batch20 把 ROOT 写成 /srv/qq-bridge（Linux runner 上没这目录，
+#    42ms 就红且看不出原因）。存量几十处一次性清风险大，所以按棘轮冻结：每文件计数只许减，
+#    新增一处就红——逼新写的测试用 mkdtemp / import.meta.url 取仓库根。
+if [ -f scripts/test-fixture-hostpath-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/test-fixture-hostpath-check.mjs || { echo "✘ 闸失败：test-fixture-hostpath-check.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ㉔ 被配置点名的脚本必须入库（2026-12-20）：今天同一个坑踩两次——探活分类模块没入库导致
+#    干净检出断链；scripts/test-cov-audit-harness.mjs 没入库却写在 coverage-gate 的 TEST_FILES 里，
+#    CI 上那段尺子根本不存在，audit-bridge-harness 等三个文件覆盖率凭空掉 5 个点，看着像代码退步。
+#    判据：coverage-gate / package.json / 本钩子点名的每个 scripts/*.mjs 都得存在且被 git 跟踪。
+if [ -f scripts/registered-paths-tracked-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/registered-paths-tracked-check.mjs || { echo "✘ 闸失败：registered-paths-tracked-check.mjs" >&2; fail=1; }
+  fi
+fi
+# ㉖ 测试断言本机事实（config.json / ~/.dsh / 本机盘符 / 本地端口）必须收口成 SKIP，否则只在本机绿、进 CI 必红。
+if [ -f scripts/test-local-fact-guard-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/test-local-fact-guard-check.mjs || { echo "✘ 闸失败：test-local-fact-guard-check.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ㉗ 被测实现未入库（2026-12-21）：CI run 50661285804 里 test-tool-loop-breaker 2~6 号用例
+#    全红、本机 14/14 全绿 —— 因为熔断实现还在工作树没暂存，CI 检出的 HEAD 里根本没那段。
+#    这类「本机绿、CI 红」不是代码错，是**验证面≠提交面**。闸按 staged 测试脚本的
+#    import 图判：依赖不在索引（CI 必拿不到）或工作树比索引新（验的不是要交的那份）就拦。
+if [ -f scripts/test-impl-dirty-check.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/test-impl-dirty-check.mjs || { echo "✘ 闸失败：test-impl-dirty-check.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ㉘ 新增测试必须登记（2026-12-22 棘轮）：scripts/ 下 842 个 test-*.mjs，coverage-gate 三张清单
+#    只覆盖 209 个，剩下 600 多个从没进过任何一次批跑 —— 绿不绿没人知道。实证：test-key-hint.mjs
+#    断言写死已改名的工具，28 过 1 败地躺了很久，因为不在 TEST_FILES 里，CI 从不跑它。
+#    只管本笔新增（存量一次补齐会让批跑从 12 分钟涨到不可用），两种收口：进 TEST_FILES，或进
+#    scripts/test-registry-allow.json 写清为什么不该进批跑（空理由判红）。
+if [ -f scripts/test-registry-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/test-registry-gate.mjs || { echo "✘ 闸失败：test-registry-gate.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑪ 拆分工厂自测（2026-12-18）：工厂会改源码，它自己出错会把错批量复制到每一刀，
+#    比手写切刀更危险。只在「改了工厂本体」时跑（业务提交不用等这 8 秒）；
+#    宁可漏跑也不能假绿：跑就把 exit code 直接接进 fail。
+if git diff --cached --name-only | grep -Eq '^(scripts/factory-|scripts/test-factory\.mjs|scripts/file-cap-patrol\.mjs)'; then
+  if [ -f scripts/test-factory.mjs ] && command -v node >/dev/null 2>&1; then
+    node scripts/test-factory.mjs || { echo "✘ 闸失败：test-factory.mjs" >&2; fail=1; }
+  fi
+fi
+
+# ⑫ 过闸回执（2026-12-18）：全绿之后以「暂存树 hash」落一张票，post-commit 拿 HEAD^{tree} 回车票。
+#    票不在 = 这一笔没过闸（--no-verify / 闸异常中止），post-commit 会记进 state/gate-bypass.jsonl，
+#    node scripts/gate-receipt.mjs --check 会算欠账。落票失败按失败处理：否则正常提交也会被记成绕闸。
+# ㉖ 加新东西必须说清减掉了什么（2026-12-23）：用户口径「加新机制的时候不止会加，
+#    还要学会做减负」。以前只写在提示词里，提示词不强制——结果加了 20 个脚本删 3 个。
+#    判据：本笔暂存区有新增代码文件（src/ scripts/ .githooks/，排除 test-*）时，
+#    批次清单必须有非空的 replaces / removes / netAdd，说清替代了什么、删了什么、或为何必须净增。
+if [ -f scripts/net-zero-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/net-zero-gate.mjs --staged; then
+      echo "✘ 闸失败：net-zero-gate.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ㉘ 插件归属（2026-12-23）：新增的 scripts/*.mjs 必须是某个插件的一员，或在本笔批次清单里
+#    声明 "core": "理由"（导出器/闸/协调器这类核心工具）。测试 test-*.mjs 与 lib/、checks/ 不在其列。
+#    用户口径：以后提交尽量把功能拆成一个个小插件，而非一个主体——口头约定会退回去，所以做成判据。
+if [ -f scripts/plugin-home-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/plugin-home-gate.mjs --staged; then
+      echo "✘ 闸失败：plugin-home-gate.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ㉙ 审查挑出的「收中/收高」建议不许无声烂掉（2026-12-24，老大口径「就写进审查器相关的闸
+#    不就好了，不做不让它通过」）。只判自己名下（own-commits 的 sid）、只判没登记的、只判收中以上，
+#    存量冻结在 docs/suggestion-baseline.json（棘轮：登记掉的自动退出基线）。
+#    出口三选一：fixed / wontfix（收益为负或不划算）/ false-positive（误报）——都不要求真改代码，
+#    闸拦的是「既没改也没留一句为什么不做」，绝不强制作负收益的改动。
+if [ -f scripts/suggestion-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/suggestion-gate.mjs; then
+      echo "✘ 闸失败：suggestion-gate.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ㉚ JSON 合法性 + 插件清单能导出（2026-12-24）：plugins/<name>/manifest.json 是 oss-export 的唯一输入。
+#    现场：exampleNotes 末项多留一个逗号，提交闸一道都没拦，直到跑 oss-export 才炸
+#    SyntaxError: Unexpected token ']'，坏文件已入库。
+#    2026-12-24 晚合并：原来的 scripts/manifest-json-gate.mjs 只认插件清单、也只在这一处被调；
+#    换成 scripts/json-gate.mjs 一道管全部暂存 JSON（含清单语义：files 源文件都在 + entry 在清单里），
+#    并随 git-guards 包对外发布。删的是专用闸，不是能力。
+if [ -f scripts/json-gate.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/json-gate.mjs; then
+      echo "✘ 闸失败：json-gate.mjs" >&2; fail=1
+    fi
+  fi
+fi
+
+# ㉛ 提交前隐私扫描（2026-12-24）：privacy-scan 以前只被 oss-export / publish-guard 调，
+#    等于「只在发版那一刻防泄漏」；而私料一旦被普通提交写进历史就删不掉了。实测全仓 4125
+#    文件 1.6s、存量 386 处已冻在 docs/privacy-baseline.json，只拦新增，够快也不误伤。
+#    局限（写清免得被当成全能）：默认扫工作树，本笔没改、别的会话改坏的文件也会算在你头上；
+#    所以钩子里一律加 --staged，只看本笔要进快照的路径（ACMR），与「提交前拦新增私料」同义。
+if [ -f scripts/privacy-scan.mjs ] && [ -f docs/privacy-baseline.json ]; then
+  if command -v node >/dev/null 2>&1; then
+    if ! node scripts/privacy-scan.mjs --baseline=docs/privacy-baseline.json --staged; then
+      echo "✘ 闸失败：privacy-scan.mjs（新增私料，别提交；已公开的历史删不掉）" >&2; fail=1
+    fi
+  fi
+fi
+
+if [ "$fail" -eq 0 ] && [ -f scripts/gate-receipt.mjs ]; then
+  if command -v node >/dev/null 2>&1; then
+    node scripts/gate-receipt.mjs --stamp || { echo "✘ 闸失败：gate-receipt.mjs" >&2; fail=1; }
+  fi
+fi
+
+
+# 失败归因收口（2026-12-22）：26 处 fail=1 各自已经打了「✘ 闸失败：<名>」，
+# 这里再兜一句，避免只看最后几行的人以为「全绿却不过」。
+if [ "$fail" -ne 0 ]; then
+  echo "✘ 本笔被上面标红的闸拦下（前面每条 ✘ 闸失败：… 就是原因）" >&2
+fi
+exit $fail

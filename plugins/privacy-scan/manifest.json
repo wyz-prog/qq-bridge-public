@@ -1,0 +1,48 @@
+{
+  "name": "privacy-scan",
+  "version": "0.1.6",
+  "desc": "提交/发布前扫描本机私料：本机用户名、用户目录、QQ/群号、疑似凭据。零配置——规则从运行环境自动推断，不依赖你手写配置文件。",
+  "bin": "privacy-scan",
+  "entry": "scripts/privacy-scan.mjs",
+  "files": {
+    "scripts/privacy-scan.mjs": "src/privacy-scan.mjs",
+    "scripts/lib/git-bin.mjs": "src/lib/git-bin.mjs",
+    "scripts/lib/machine-rules.mjs": "src/lib/machine-rules.mjs"
+  },
+  "usage": "node src/privacy-scan.mjs --tracked-only\nnode src/privacy-scan.mjs --staged   # 提交闸里用：只扫本笔暂存（ACMR），别会话的改动不算你的\n# 退出码 0 = 干净（暂存为空也算 0，提示「跳过」）；1 = 有命中；2 = 拿不到文件清单\n# 可选：--baseline=<file> 放行存量只拦新增；--update-baseline=<file> 重算存量指纹",
+  "audience": [
+    "在 GitHub 上公开自己仓库、又没有安全团队帮你把关的人",
+    "写 demo 时把本机用户目录的绝对路径顺手贴进 README 或配置的人",
+    "示例代码里留了一串群号当占位符、提之前忘了换的人",
+    "本地调试时把带 token 的 curl 命令抄进文档的人"
+  ],
+  "contrast": "gitleaks / truffleHog 挡的是**公司密钥**（AK、私钥、token），要写规则文件、配 CI、学它的语法；privacy-scan 挡的是**你自己的信息**（用户名、用户目录、QQ/群号），零配置，跑起来就认你这台机器。两件事是分开的：前者防公司资产外流，后者防你把自己挂上去。可以一起用，也可以只用这个。",
+  "keywords": [
+    "git",
+    "pre-commit",
+    "privacy",
+    "secret-scan",
+    "leak-detection",
+    "cli",
+    "zero-config",
+    "nodejs"
+  ],
+  "notFor": [
+    "不替代 gitleaks / truffleHog 这类专业密钥扫描——它只挡本机私料与常见凭据形态",
+    "不上传任何内容，也不做加密：全部在本机读文件、在本机出结论"
+  ],
+  "cli": [
+    "privacy-scan — 扫全库跟踪文件（默认）",
+    "--staged — 只扫本笔暂存（提交闸里用；别会话的改动不算你的）",
+    "--tracked-only — 同上，显式写法",
+    "--baseline=<文件> — 放行存量、只拦新增",
+    "--update-baseline=<文件> — 重算存量指纹",
+    "--root=<目录> — 扫别的目录（典型：公开副本的实物）",
+    "--help / -h — 打用法，什么都不做"
+  ],
+  "exitCodes": [
+    "0 = 干净（暂存为空也算 0，会提示跳过）",
+    "1 = 有命中",
+    "2 = 拿不到文件清单"
+  ]
+}

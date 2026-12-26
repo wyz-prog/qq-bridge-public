@@ -1,0 +1,427 @@
+{
+  "at": "2026-12-19T09:48:02.350Z",
+  "note": "变异冒烟基线：每个模块固定 12 个变异体（按范围均匀取样，不随机）。rate 允许 5 个百分点噪声，跌超过即红。由 scripts/mutation-smoke.mjs --update 生成；--only 更新只合并不覆盖，未跑到的模块原样保留，且本次跑到的模块杀伤率不许下降（要降须显式 MUT_ALLOW_DROP=<模块名>）。",
+  "perModule": 12,
+  "modules": {
+    "gateway-keys": {
+      "module": "src/gateway/gateway-keys.js",
+      "mutants": 4,
+      "killed": 4,
+      "rate": 100
+    },
+    "gateway-routing": {
+      "module": "src/gateway/gateway-routing.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "gateway-usage": {
+      "module": "src/gateway/gateway-usage.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-read-routes": {
+      "module": "src/console-routes/console-routes-social-read.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-wake-rules": {
+      "module": "src/social/social-wake-rules.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-wake-config": {
+      "module": "src/social/social-wake-config.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "social-resident-prompt": {
+      "module": "src/social/social-resident-prompt.js",
+      "mutants": 8,
+      "killed": 8,
+      "rate": 100
+    },
+    "social-memory-routes": {
+      "module": "src/console-routes/console-routes-social-memory.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "social-state-routes": {
+      "module": "src/console-routes/console-routes-social-state.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-poke-routes": {
+      "module": "src/console-routes/console-routes-social-poke.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "accounts-claim-routes": {
+      "module": "src/console-routes/console-routes-accounts-claim.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "accounts-overview-route": {
+      "module": "src/console-routes/console-routes-accounts-overview.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-config-route": {
+      "module": "src/console-routes/console-routes-social-config.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-wait-route": {
+      "module": "src/console-routes/console-routes-social-wait.js",
+      "mutants": 10,
+      "killed": 10,
+      "rate": 100
+    },
+    "text-guards": {
+      "module": "src/text/text-guards.js",
+      "mutants": 8,
+      "killed": 8,
+      "rate": 100
+    },
+    "message-segments": {
+      "module": "src/message-segments.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-wake-routes": {
+      "module": "src/console-routes/console-routes-social-wake.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "social-sticker-routes": {
+      "module": "src/console-routes/console-routes-social-stickers.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-media-routes": {
+      "module": "src/console-routes/console-routes-social-media.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-meme-routes": {
+      "module": "src/console-routes/console-routes-social-memes.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-voice-face-routes": {
+      "module": "src/console-routes/console-routes-social-voice-face.js",
+      "mutants": 10,
+      "killed": 10,
+      "rate": 100
+    },
+    "social-meme-make-routes": {
+      "module": "src/console-routes/console-routes-social-meme-make.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "evolution-route": {
+      "module": "src/console-routes/console-routes-evolution.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "trae-tasks-route": {
+      "module": "src/console-routes/console-routes-trae-tasks.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "album-route": {
+      "module": "src/console-routes/console-routes-album.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "mark-read-route": {
+      "module": "src/console-routes/console-routes-social-markread.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-wake-config-route": {
+      "module": "src/console-routes/console-routes-social-wake-config.js",
+      "mutants": 10,
+      "killed": 10,
+      "rate": 100
+    },
+    "send-burst-route": {
+      "module": "src/console-routes/console-routes-social-send-burst.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "prompt-route": {
+      "module": "src/console-routes/console-routes-social-prompt.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "send-message-route": {
+      "module": "src/console-routes/console-routes-social-send-message.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "bridge-pure": {
+      "module": "src/bridge-pure.js",
+      "mutants": 10,
+      "killed": 10,
+      "rate": 100
+    },
+    "md-to-plain": {
+      "module": "src/md-to-plain.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "model-prices": {
+      "module": "src/model-prices.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "slang-learner": {
+      "module": "src/slang/slang-learner.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-life-routes": {
+      "module": "src/console-routes/console-routes-social-life.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "self-ledger-routes": {
+      "module": "src/console-routes/console-routes-self-ledger.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "diagnostics-routes": {
+      "module": "src/console-routes/console-routes-diagnostics.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "send-unified": {
+      "module": "src/console-routes/console-routes-send-unified.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "autonomous-routes": {
+      "module": "src/console-routes/console-routes-autonomous.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "initial-prompt-routes": {
+      "module": "src/console-routes/console-routes-initial-prompt.js",
+      "mutants": 10,
+      "killed": 10,
+      "rate": 100
+    },
+    "console-admin": {
+      "module": "src/console-routes/console-routes-console-admin.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-study-routes": {
+      "module": "src/console-routes/console-routes-social-study.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "send-gate": {
+      "module": "src/social/social-send-gate.js",
+      "mutants": 6,
+      "killed": 6,
+      "rate": 100
+    },
+    "media-send-routes": {
+      "module": "src/console-routes/console-routes-media-send.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "knowledge-routes": {
+      "module": "src/console-routes/console-routes-knowledge.js",
+      "mutants": 8,
+      "killed": 8,
+      "rate": 100
+    },
+    "slang-routes": {
+      "module": "src/console-routes/console-routes-slang.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-selfwake-routes": {
+      "module": "src/console-routes/console-routes-social-selfwake.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-window-routes": {
+      "module": "src/console-routes/console-routes-social-window.js",
+      "mutants": 8,
+      "killed": 8,
+      "rate": 100
+    },
+    "stickers-admin-routes": {
+      "module": "src/console-routes/console-routes-stickers-admin.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "emotion-console-routes": {
+      "module": "src/console-routes/console-routes-emotion-console.js",
+      "mutants": 10,
+      "killed": 10,
+      "rate": 100
+    },
+    "probe-detect-routes": {
+      "module": "src/console-routes/console-routes-probe-detect.js",
+      "mutants": 8,
+      "killed": 8,
+      "rate": 100
+    },
+    "model-chain-routes": {
+      "module": "src/console-routes/console-routes-model-chain.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "library-routes": {
+      "module": "src/console-routes/console-routes-library.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "role-preset-routes": {
+      "module": "src/console-routes/console-routes-role-preset.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "owner-todo-routes": {
+      "module": "src/console-routes/console-routes-owner-todo.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "sessions-routes": {
+      "module": "src/console-routes/console-routes-sessions.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "slang-admin-routes": {
+      "module": "src/console-routes/console-routes-slang-admin.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "slang-id-routes": {
+      "module": "src/console-routes/console-routes-slang-ids.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "send-operator": {
+      "module": "src/console-routes/console-routes-send-operator.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "bridge-config-route": {
+      "module": "src/console-routes/console-routes-bridge-config.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "butler-route": {
+      "module": "src/console-routes/console-routes-butler.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "diary-route": {
+      "module": "src/console-routes/console-routes-diary.js",
+      "mutants": 4,
+      "killed": 4,
+      "rate": 100
+    },
+    "media-inspect-route": {
+      "module": "src/console-routes/console-routes-media-inspect.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "restart-route": {
+      "module": "src/console-routes/console-routes-restart.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "runtime-state-route": {
+      "module": "src/console-routes/console-routes-runtime-state.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "session-lifecycle-route": {
+      "module": "src/console-routes/console-routes-session-lifecycle.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "social-legacy-route": {
+      "module": "src/console-routes/console-routes-social-legacy.js",
+      "mutants": 11,
+      "killed": 11,
+      "rate": 100
+    },
+    "test-send-route": {
+      "module": "src/console-routes/console-routes-test-send.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "trae-checkin-route": {
+      "module": "src/console-routes/console-routes-trae-checkin.js",
+      "mutants": 12,
+      "killed": 12,
+      "rate": 100
+    },
+    "whitelist-route": {
+      "module": "src/console-routes/console-routes-whitelist.js",
+      "mutants": 6,
+      "killed": 6,
+      "rate": 100
+    }
+  }
+}

@@ -1,0 +1,109 @@
+# 回归提案草案（机器猜，必须人核）
+
+- 生成：2026-12-03 09:12
+- 打分：条目「标题+症状」的 2-gram 被「脚本名 + 正文前 2000 字」的 2-gram 覆盖的比例（与检索评测同一套 kb-eval-lib，已剔掉在 5% 以上脚本里都出现的通用词）
+- 待绑条目总数：47（4 个项目）
+- 最高分 < 0.25 的算**弱候选**：宁可说没把握，也不给一个像样的错答案
+
+> ⚠ **这些候选是机器猜的。** 提案写进 .regression-suggest.json 后，案例就会绑到那个测试；
+> 绑错测试 = 回归「假绿」（用例跑了，但测的不是这件事），比不绑更危险。**落库前逐条人核。**
+> 本脚本**不写** .regression-suggest.json，只出草案。
+
+## 00-图书馆自身（34 条待绑）
+
+- 代码根：/home/user/.workbuddy/kb｜候选池：/home/user/.workbuddy/kb（root）｜代码根本身（没有 scripts/ 子目录）
+- 候选池里的 test-* 脚本：31 个
+- ℹ **这个项目的候选脚本不在桥接 `/srv/qq-bridge\scripts` 里** —— 机制已支持跨根：只要脚本在本项目卡 **代码** 根下真实存在，就能绑上（记绝对路径）。
+- 提案文件：`/home/user\.workbuddy\user-aa3be31d-66f2-42b9-846d-48d938bbd158-personal\knowledge\00-图书馆自身\案例库\.regression-suggest.json`
+
+| 提案 id | 条目 | 缺什么 | 候选脚本（覆盖分） |
+|---|---|---|---|
+| 20261202-引用当证据前先落现场-三条证据两条真一条假-假的全靠记忆 | 引用当证据前先落现场：三条证据两条真一条假，假的全靠记忆 | 缺回归提案 | test-kb-card.mjs (0.286) · test-kb-exp-index.mjs (0.286) · test-kb-automation.mjs (0.143) |
+| 20261202-副卡建成却成孤儿-kb-read-渲染的副卡索引不落盘 | 副卡建成却成孤儿——kb_read 渲染的副卡索引不落盘 | 缺回归提案 | test-card-sub.mjs (0.25) · test-exp-split.mjs (0.25) · test-kb-card.mjs (0.25) |
+| 20261202-改了脚本控制台的数还是没跟上-热加载只做了顶层 | 改了脚本控制台的数还是没跟上：热加载只做了顶层 | 缺回归提案 | ⚠ 弱候选 test-kb-caliber-audit.mjs (0.235) · test-kb-cli-main.mjs (0.235) · test-kb-match.mjs (0.235) |
+| 20261202-面板并排印两个不同分母的数-人只会觉得-不对劲 | 面板并排印两个不同分母的数，人只会觉得「不对劲」 | 缺回归提案 | test-kb-match.mjs (0.4) · test-backup-prune.mjs (0.2) · test-exp-split.mjs (0.2) |
+| 20261202-口径漂移是静默故障-只能靠同一份判据跑两遍对账来发现 | 口径漂移是静默故障：只能靠同一份判据跑两遍对账来发现 | 缺回归提案 | test-backup-prune.mjs (0.286) · test-card-sync.mjs (0.286) · test-kb-automation.mjs (0.286) |
+| 20261202-同一份判据抄两遍-一个把条目计两次-一个把条目整批漏掉 | 同一份判据抄两遍：一个把条目计两次，一个把条目整批漏掉 | 缺回归提案 | test-backup-prune.mjs (0.429) · test-kb-match.mjs (0.286) · test-kb-caliber-audit.mjs (0.214) |
+| 20261202-提案机制只认一个池-kb-侧的待绑永远绑不上 | 提案机制只认一个池 → kb 侧的待绑永远绑不上 | 缺回归提案 | ⚠ 弱候选 test-kb-gate-autoblock.mjs (0.2) · test-kb-gate.mjs (0.2) · test-dsh-kb-gate.mjs (0.15) |
+| 20261202-机器猜的候选也得人核-23-条里-13-条真相关-2-条根本没有现成测试 | 机器猜的候选也得人核：23 条里 13 条真相关、2 条根本没有现成测试 | 缺回归提案 | ⚠ 弱候选 test-card-sub.mjs (0.188) · test-kb-exp-index.mjs (0.188) · test-kb-match.mjs (0.188) |
+| 20261202-只有豁免理由没有分类-当成没写豁免 | 只有豁免理由没有分类 = 当成没写豁免 | 缺回归提案 | test-exp-split.mjs (0.333) · test-kb-anchor-fix.mjs (0.333) · test-anchor-drift.mjs (0.167) |
+| 20261202-卡满先腾预算再拆-删副卡前必须逐字并进日志 | 卡满先腾预算再拆：删副卡前必须逐字并进日志 | 缺回归提案 | test-card-sub.mjs (0.444) · test-kb-cli-main.mjs (0.185) · test-card-sync.mjs (0.148) |
+| 20261202-相对-scripts-xxx-的基准根不止一个-kb-侧案例库里的老案例指的是桥 | 相对 scripts/xxx 的基准根不止一个：kb 侧案例库里的老案例指的是桥接 scripts/ | 缺回归提案 | test-exp-split.mjs (0.25) · test-kb-miss-to-eval.mjs (0.25) · test-kb-vec-iso.mjs (0.25) |
+| 20261202-提案-id-与案例-id-不同形-存量案例永远绑不上-反查也查不到 | 提案 id 与案例 id 不同形：存量案例永远绑不上、反查也查不到 | 缺回归提案 | ⚠ 弱候选 test-card-split-fix.mjs (0.2) · test-kb-anchor-fix.mjs (0.2) · test-kb-match.mjs (0.2) |
+| 20261202-同库同一内容被判两条案例-引号族没归一-向量库按-cid-去重后覆盖率永远缺-2 | 同库同一内容被判两条案例：引号族没归一，向量库按 cid 去重后覆盖率永远缺 2 | 缺回归提案 | ⚠ 弱候选 test-kb-match.mjs (0.231) · test-kb-vec-auto.mjs (0.231) · test-kb-vec-iso.mjs (0.231) |
+| 20261202-案例-md-没有-frontmatter-索引条目静默丢-symptom-永远搜 | 案例 md 没有 frontmatter：索引条目静默丢 symptom，永远搜不到也不报错 | 缺回归提案 | ⚠ 弱候选 test-kb-mcp-symptom-note.mjs (0.211) · test-backup-prune.mjs (0.158) · test-kb-match.mjs (0.158) |
+| 20261203-症状词必须是用户原话短片段-机械沉淀把整句摘要当症状词-案例永远搜不到 | 症状词必须是用户原话短片段：机械沉淀把整句摘要当症状词，案例永远搜不到 | 缺回归提案 | test-kb-mcp-symptom-note.mjs (0.75) · test-kb-gate.mjs (0.125) · test-kb-vec-auto.mjs (0.125) |
+| 20261203-两个口径别混-症状词-条数-案例-条数-写数字前要说清是哪个 | 两个口径别混：症状词「条数」≠ 案例「条数」，写数字前要说清是哪个 | 缺回归提案 | test-kb-caliber-audit.mjs (0.3) · test-kb-exp-index.mjs (0.2) · test-card-sub.mjs (0.1) |
+| 20261203-全库体检的库清单要-登记表-文件系统发现-只认登记表会漏库 | 全库体检的库清单要「登记表 ∪ 文件系统发现」，只认登记表会漏库 | 缺回归提案 | test-backup-prune.mjs (0.273) · test-kb-match.mjs (0.273) · test-anchor-drift.mjs (0.182) |
+| 20261203-哑条目补完-frontmatter-后还在担心复发-先查产出方是不是维护脚本 | 哑条目补完 frontmatter 后还在担心复发：先查产出方是不是维护脚本 | 缺回归提案 | ⚠ 弱候选 test-exp-split.mjs (0.154) · test-kb-closeout-proof.mjs (0.154) · test-kb-exp.mjs (0.154) |
+| 20261203-副卡堆到-32695-b-后连主卡都写不进去了 | 副卡堆到 32695 B 后连主卡都写不进去了 | 缺回归提案 | test-card-sync.mjs (0.429) · test-kb-caliber-audit.mjs (0.286) · test-kb-mcp-symptom-note.mjs (0.286) |
+| 20261203-mcp-补丁写完没重启-那条-待重启生效-的挂账会自己过期 | MCP 补丁写完没重启，那条「待重启生效」的挂账会自己过期 | 缺回归提案 | test-kb-match.mjs (0.5) · test-kb-gate.mjs (0.25) · test-kb-mcp-symptom-note.mjs (0.25) |
+| 20261203-两个待绑数-35-和-55-打架-其实是两件事 | 两个待绑数 35 和 55 打架，其实是两件事 | 缺回归提案 | test-card-split-fix.mjs (0.286) · test-kb-caliber-audit.mjs (0.286) · test-dsh-kb-gate.mjs (0.143) |
+| 20261203-补症状词-是追加不是替换-长词一条都删不掉 | 「补症状词」是追加不是替换，长词一条都删不掉 | 缺回归提案 | ⚠ 弱候选 test-backup-prune.mjs (0.154) · test-kb-card.mjs (0.154) · test-kb-closeout-proof.mjs (0.154) |
+| 20261203-批量改-md-的脚本没有白名单-目标-12-个文件改了-163-个 | 批量改 md 的脚本没有白名单，目标 12 个文件改了 163 个 | 缺回归提案 | ⚠ 弱候选 test-backup-prune.mjs (0.182) · test-kb-gate-autoblock.mjs (0.182) · test-kb-gate.mjs (0.182) |
+| 20261203-锚点写相对路径-可能落到别的库去 | 锚点写相对路径，可能落到别的库去 | 缺回归提案 | test-kb-cli-main.mjs (0.316) · test-kb-automation.mjs (0.158) · test-anchor-drift.mjs (0.105) |
+| 20261203-症状词-13-40-字没有-cli-可改-且索引与-md-必须同源一起改 | 症状词 13~40 字没有 CLI 可改，且索引与 md 必须同源一起改 | 缺回归提案 | ⚠ 弱候选 test-kb-gate.mjs (0.176) · test-kb-closeout-proof.mjs (0.118) · test-kb-hits-doctor.mjs (0.118) |
+| 20261203-13-40-字症状词没有-cli-可改-且改索引必须同步改-md | 13~40 字症状词没有 CLI 可改，且改索引必须同步改 md | 缺回归提案 | test-kb-mcp-symptom-note.mjs (0.25) · test-kb-refine.mjs (0.25) · test-kb-vec-auto.mjs (0.25) |
+| 20261203-配置基线漂移的红-不一定是事故-先查-谁在什么时候合法改的-再决定-accept | 配置基线漂移的红，不一定是事故：先查「谁在什么时候合法改的」再决定 accept | 缺回归提案 | test-kb-match.mjs (0.25) · test-kb-vec-iso.mjs (0.25) · test-anchor-drift.mjs (0.125) |
+| 20261203-回归提案是一次性手工产物-新经验入库后提案不补-红就一直挂着 | 回归提案是一次性手工产物：新经验入库后提案不补，红就一直挂着 | 缺回归提案 | test-kb-mcp-symptom-note.mjs (0.333) · test-kb-subcard.mjs (0.333) · test-backup-prune.mjs (0.167) |
+| 20261203-写还原法必须用-移除前实际位置-不能用当初指令里的位置 | 写还原法必须用「移除前实际位置」，不能用当初指令里的位置 | 缺回归提案 | test-kb-cli-main.mjs (0.25) · test-kb-gate-autoblock.mjs (0.25) · test-kb-gate.mjs (0.25) |
+| 20261203-改了一个函数一堆测试全红-多半是-harness-漏注入新模块-不是产品坏了 | 「改了一个函数一堆测试全红」——多半是 harness 漏注入新模块，不是产品坏了 | 缺回归提案 | test-kb-match.mjs (0.313) · test-kb-gate.mjs (0.25) · test-card-split-fix.mjs (0.188) |
+| 20261203-锚点漂移-xxx-的闭合行找不到-多半是源码换行符从-lf-变成了-crlf | 「锚点漂移：xxx 的闭合行找不到」——多半是源码换行符从 LF 变成了 CRLF | 缺回归提案 | ⚠ 弱候选 test-kb-anchor-fix.mjs (0.222) · test-kb-automation.mjs (0.222) · test-kb-cli-main.mjs (0.222) |
+| 20261203-链头必须是某档-这种断言必假红-链头每天被轮换器换 | 「链头必须是某档」这种断言必假红——链头每天被轮换器换 | 缺回归提案 | test-kb-caliber-audit.mjs (0.25) · test-kb-closeout-proof.mjs (0.25) · test-kb-gate.mjs (0.25) |
+| 20261203-用例从仓库根跑是绿的-进门禁就整片红-多半是路径依赖-cwd | 用例从仓库根跑是绿的、进门禁就整片红——多半是路径依赖 cwd | 缺回归提案 | test-dsh-kb-gate.mjs (0.5) · test-kb-gate.mjs (0.25) · test-kb-shorten.mjs (0.25) |
+| 20261203-链成员变了却查不到入链授权-三步判定后交老大裁定-别自己追认也别自己摘 | 链成员变了却查不到入链授权——三步判定后交老大裁定，别自己追认也别自己摘 | 缺回归提案 | ⚠ 弱候选 test-card-sync.mjs (0.167) · test-kb-match.mjs (0.167) · test-kb-mcp-symptom-note.mjs (0.167) |
+
+## QQ微信桥接（4 条待绑）
+
+- 代码根：D:/qq-bridge｜候选池：/srv/qq-bridge\scripts（scripts）｜代码根往上找到的 scripts/
+- 候选池里的 test-* 脚本：263 个
+- 提案文件：`/srv/qq-bridge\knowledge-base\.regression-suggest.json`
+
+| 提案 id | 条目 | 缺什么 | 候选脚本（覆盖分） |
+|---|---|---|---|
+| 20261130-情绪标签被-bgm-带偏-emotion-是音轨整体情绪-不是说话人情绪 | 情绪标签被 BGM 带偏：emotion 是音轨整体情绪，不是说话人情绪 | 缺回归提案 | ⚠ 弱候选 test-skill-substance-guard.mjs (0.235) · test-voice-wake.mjs (0.176) · test-audit-green.mjs (0.118) |
+| 20261130-要加语音情绪先盘点本地-dsh-voice-scribe-早装了-别急着上云 | 要加语音情绪先盘点本地：dsh-voice-scribe 早装了，别急着上云 | 缺回归提案 | ⚠ 弱候选 test-affinity-p0.mjs (0.2) · test-audit.mjs (0.2) · test-codearts-slot-retry.mjs (0.2) |
+| 20261201-表情发成字符-少一个右括号-模型被截断的标记-清洁层只防已知错法 | 表情发成字符（少一个右括号）：模型被截断的标记，清洁层只防已知错法 | 缺回归提案 | ⚠ 弱候选 test-audit-regressions.mjs (0.235) · test-ai-sent.mjs (0.176) · test-hardening.mjs (0.176) |
+| 20261203-签到-403-但状态读得到-站点-301-迁移后旧域名只通-get-不通-pos | 签到 403 但状态读得到：站点 301 迁移后旧域名只通 GET 不通 POST | 缺回归提案 | ⚠ 弱候选 test-credit-table.mjs (0.143) · test-dsh-auth.mjs (0.143) · test-memory-scope.mjs (0.107) |
+
+## 跨机交付适配（2 条待绑）
+
+- 代码根：（卡里没写）｜候选池：/srv/qq-bridge\scripts（scripts）｜卡里没写代码根 → 退回桥接 scripts/
+- 候选池里的 test-* 脚本：263 个
+- 提案文件：`/home/user\.workbuddy\user-aa3be31d-66f2-42b9-846d-48d938bbd158-personal\knowledge\60-运维排障\跨机交付适配\案例库\.regression-suggest.json`
+
+| 提案 id | 条目 | 缺什么 | 候选脚本（覆盖分） |
+|---|---|---|---|
+| 20261202-workbuddy-破甲不生效-补丁打错层-只换清单压不住基座对齐 | WorkBuddy 破甲不生效：补丁打错层 + 只换清单压不住基座对齐 | 缺回归提案 | ⚠ 弱候选 test-console-token-parity.mjs (0.182) · test-wake-speech.mjs (0.182) · test-adaptive-regulate.mjs (0.091) |
+| 20261202-wb-purge-沙箱层会自动重写-selfpatch-每次开新会话都把沙箱改回 | wb-purge 沙箱层会自动重写：selfpatch 每次开新会话都把沙箱改回全 allow | 缺回归提案 | ⚠ 弱候选 test-affinity-p0.mjs (0.2) · test-dsh-auth.mjs (0.2) · test-affinity.mjs (0.133) |
+
+## 模型链与路由（7 条待绑）
+
+- 代码根：D:/qq-bridge/config.json｜候选池：/srv/qq-bridge\scripts（scripts）｜代码根往上找到的 scripts/
+- 候选池里的 test-* 脚本：263 个
+- 提案文件：`/home/user\.workbuddy\user-aa3be31d-66f2-42b9-846d-48d938bbd158-personal\knowledge\70-模型\70a-模型链与路由\模型链与路由\案例库\.regression-suggest.json`
+
+| 提案 id | 条目 | 缺什么 | 候选脚本（覆盖分） |
+|---|---|---|---|
+| 20261129-2026-11-29-魔搭视觉冷启动-把首次加载藏进桥接启动-别让用户回合等 | 2026-11-29 魔搭视觉冷启动：把首次加载藏进桥接启动，别让用户回合等 | 缺回归提案 | test-codearts-slot-retry.mjs (0.3) · test-social-v2-field-coverage.mjs (0.3) · test-encoding.mjs (0.2) |
+| 20261201-死号还占着链首-灵犀-chat-403-但余额可读-促销每-10-分钟把它顶回链 | 死号还占着链首：灵犀 chat 403 但余额可读，促销每 10 分钟把它顶回链首 | 缺回归提案 | ⚠ 弱候选 test-chain-rotation-quarantine-guard.mjs (0.233) · test-probe-gate.mjs (0.133) · test-chain-cursor-reload.mjs (0.1) |
+| 20261201-qoder-403-code-112-被包成-invalid-api-key-整 | qoder 403 code 112 被包成 invalid_api_key → 整厂隔离 3 天 | 缺回归提案 | ⚠ 弱候选 test-outbound-pii.mjs (0.148) · test-session-title-cleanup.mjs (0.148) · test-sticker-http-fallback.mjs (0.148) |
+| 20261202-空闲闸只扫-qq-bridge-目录-家会话被-dsh-restart-打断 | 空闲闸只扫 qq-bridge 目录 → 家会话被 dsh-restart 打断 | 缺回归提案 | test-busy-gate.mjs (0.846) · test-agent-preset-patches.mjs (0.077) · test-experience-autoreflect.mjs (0.077) |
+| 20261202-上游-403-code-112-引导充值-别让一个号的额度问题连坐整厂 | 上游 403 code 112 引导充值：别让一个号的额度问题连坐整厂 | 缺回归提案 | ⚠ 弱候选 test-model-scoped-quota-no-collateral.mjs (0.231) · test-default-model-grade.mjs (0.154) · test-failure-classify.mjs (0.154) |
+| 20261202-g6-误报-运行期注册的-provider-不在静态-llm-pi-ai-pro | G6 误报：运行期注册的 provider 不在静态 llm-pi-ai.providers 表里 | 缺回归提案 | ⚠ 弱候选 test-default-model-grade.mjs (0.2) · test-preset-local-tools.mjs (0.2) · test-intimacy-affinity-net24.mjs (0.133) |
+| 20261202-判-两个-199mb-文件是不是同一份-时用头尾采样哈希-会把打过补丁的和官方原 | 判「两个 199MB 文件是不是同一份」时用头尾采样哈希，会把打过补丁的和官方原样的判成相同 | 缺回归提案 | ⚠ 弱候选 test-snowluma-upstream-health.mjs (0.19) · test-audit-regressions.mjs (0.143) · test-recent-msg-dup.mjs (0.143) |
+
+## 怎么落库
+
+逐条挑一个候选（或自己指定脚本名），往对应案例库旁的 `.regression-suggest.json` 里加一条：
+
+> ℹ **机制已支持跨根（2026-12-02）**：提案值如果在本项目卡 **代码** 根下真实存在，也能绑上（脚本记绝对路径）。
+> 所以「机制绑不上」现在只表示「那个池不在机制认的池里」，**不代表写不了提案** —— 写上人核过的脚本即可。
+> 注意：跨根解析只在项目卡声明的代码根内生效，根外的路径一律不认（越界 = 假绑定）。
+
+```json
+{ "id": "<提案 id>", "status": "propose", "primary": "<脚本名，不带 scripts/>", "proposedBy": "2026-12-02 提案草案（人确认）" }
+```
+
+落完干跑验证：`node scripts/lib-sink-cases.mjs --project <项目名>`，看绑上的条数是否变多。
+（脚本名必须是候选池里**真实存在**的文件，绑不存在的脚本等于假绑定。）

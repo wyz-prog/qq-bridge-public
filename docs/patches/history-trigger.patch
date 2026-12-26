@@ -1,0 +1,21 @@
+--- a/src/bridge.js
++++ b/src/bridge.js
+@@ -5476,7 +5476,17 @@
+         snowlumaHealth.goodError = `HTTP ${res.status}${body?.wording ? ` ${body.wording}` : ''}`;
+       } else {
+         noteReceiveHealth(body.data?.good, 'get_status');
+-        if (typeof body.data?.online === 'boolean') snowlumaHealth.accountOnline = body.data.online;
++        if (typeof body.data?.online === 'boolean') {
++          const wasOnline = snowlumaHealth.accountOnline;
++          snowlumaHealth.accountOnline = body.data.online;
++          // 「首次观测到在线」等价于上线边沿。SnowLuma 的 bot_status 只在会话状态**变化**时报，
++          // 桥接单独重启、QQ 一直在线时永远等不到 online —— 实测 state/bridge.log 全量里
++          // offline 出现 2 次、online 出现 0 次，补历史会因此整条失效（成了死代码）。
++          // catchUpLostHistory 自带 60s 节流 + 运行中互斥 + 水位去重，重复调用安全。
++          if (body.data.online === true && wasOnline !== true) {
++            void catchUpLostHistory('上线');
++          }
++        }
+       }
+     } catch (error) {
+       snowlumaHealth.goodError = error?.message ?? String(error);

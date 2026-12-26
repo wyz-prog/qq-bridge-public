@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-15",
+  "corpus": 244,
+  "corpusFingerprint": "b2e66e0740",
+  "top": 5,
+  "recall": 0.4262,
+  "mrr": 0.4102,
+  "avgBlockChars": 100,
+  "bySource": {
+    "author": {
+      "n": 133,
+      "recall": 0.5639
+    },
+    "auto:quotes": {
+      "n": 22,
+      "recall": 0.2273
+    },
+    "manual": {
+      "n": 15,
+      "recall": 0.5333
+    },
+    "用户：可以，优化吧（落在 doctor 自检时顺手发现）": {
+      "n": 1,
+      "recall": 0
+    },
+    "用户原话：我希望你和 DSH 都能有看视频的能力": {
+      "n": 1,
+      "recall": 0
+    },
+    "用户：能不能整一个助手，让他对这些杂项进行自动审查和管理维护，出问题自动处理": {
+      "n": 1,
+      "recall": 0
+    },
+    "用户：现在资料库是否能够自动删除冗余经验，并让经验更加精炼": {
+      "n": 1,
+      "recall": 0
+    },
+    "backfill-20261212": {
+      "n": 47,
+      "recall": 0.1702
+    },
+    "backfill-quote": {
+      "n": 23,
+      "recall": 0.3478
+    }
+  },
+  "recallCurated": 0.5608
+}

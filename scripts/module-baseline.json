@@ -1,0 +1,93 @@
+{
+  "note": "module-gate 基线：只许变好不许变坏。修好了就 --update 让它退出去。",
+  "updatedAt": "2026-12-18T17:24:38.742Z",
+  "files": {
+    "src/autonomous/autonomous-a2-isolation-lib.js": [
+      "R3"
+    ],
+    "src/balance-guard.js": [
+      "R3"
+    ],
+    "src/chat-day-archive.js": [
+      "R3"
+    ],
+    "src/config-selfheal.mjs": [
+      "R3"
+    ],
+    "src/core/session-router.mjs": [
+      "R3"
+    ],
+    "src/dsh/dsh-credentials-lock-heal.js": [
+      "R3"
+    ],
+    "src/dsh/dsh-outage.mjs": [
+      "R3"
+    ],
+    "src/dumate-credits.mjs": [
+      "R3"
+    ],
+    "src/emotion/emotion-appraisal.js": [
+      "R3"
+    ],
+    "src/identity/identity-snapshot-lib.js": [
+      "R3"
+    ],
+    "src/intelligent/intelligent-compression.mjs": [
+      "R3"
+    ],
+    "src/intelligent/intelligent-session-integration.mjs": [
+      "R3"
+    ],
+    "src/intelligent/intelligent-session-manager.mjs": [
+      "R3"
+    ],
+    "src/intelligent/intelligent-window-manager.mjs": [
+      "R3"
+    ],
+    "src/lexicon-match.js": [
+      "R3"
+    ],
+    "src/lib-relations-graph.mjs": [
+      "R3"
+    ],
+    "src/log-rotate.js": [
+      "R3"
+    ],
+    "src/mcp/mcp-computer-readonly.js": [
+      "R3"
+    ],
+    "src/mcp/mcp-qq-diary.js": [
+      "R3"
+    ],
+    "src/meme-caption.js": [
+      "R3"
+    ],
+    "src/ms-pool.js": [
+      "R3"
+    ],
+    "src/photo-grant.js": [
+      "R3"
+    ],
+    "src/pii-shield.js": [
+      "R3"
+    ],
+    "src/slang/slang-seed.js": [
+      "R3"
+    ],
+    "src/task/task-tick-core.mjs": [
+      "R3"
+    ],
+    "src/vision/vision-config.js": [
+      "R3"
+    ],
+    "src/vision/vision-prompts.js": [
+      "R3"
+    ],
+    "src/wav-pause.js": [
+      "R3"
+    ],
+    "src/web-content-guard.js": [
+      "R3"
+    ]
+  }
+}

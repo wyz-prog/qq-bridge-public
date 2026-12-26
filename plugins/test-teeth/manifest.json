@@ -1,0 +1,57 @@
+{
+  "name": "test-teeth",
+  "version": "0.1.5",
+  "desc": "变异冒烟：抽一批目标逐个注入小变异，看测试能不能杀掉；杀不掉就是测试没牙齿。支持白名单豁免与批内串扰单跑复验。",
+  "bin": "test-teeth",
+  "entry": "scripts/mutation-smoke.mjs",
+  "files": {
+    "scripts/mutation-smoke.mjs": "src/mutation-smoke.mjs"
+  },
+  "usage": "node src/mutation-smoke.mjs            # 全量\nnode src/mutation-smoke.mjs --only=<目标>  # 单目标",
+  "peerDependencies": {
+    "espree": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "espree": {
+      "optional": true
+    }
+  },
+  "exampleNotes": [
+    "前置：需要 JS 解析器 espree（`npm i -D eslint --ignore-scripts` 会带上）。没有它不会假装通过，而是直接出「没有解析器就不出数」并以 2 退出。",
+    "前置：它注入变异的是你仓库里的目标文件与测试，空仓库里没有可改的东西。"
+  ],
+  "keywords": [
+    "testing",
+    "mutation-testing",
+    "mutation",
+    "assertions",
+    "cli",
+    "nodejs"
+  ],
+  "notFor": [
+    "不做覆盖率统计（那是 coverage-ratchet 的活）",
+    "只回答「测试能不能发现改坏的代码」，不评价代码风格",
+    "不内置 JS 解析器：缺 espree 时直接报缺并以 2 退出，不猜、不降级成假绿"
+  ],
+  "audience": [
+    "测试全绿、但改坏一行代码测试还是全绿的人（测试没牙）",
+    "写了很多断言、其实只断言了「没报错」的人",
+    "想让 AI 帮忙补测试、又怕它写出「假装通过」的测试的人"
+  ],
+  "contrast": "普通测试跑用例、看结果对不对；test-teeth 问的是另一个问题——**把代码故意改坏，测试能不能发现**。它不统计覆盖率（那是 coverage-ratchet 的活），也不评价代码风格，只回答「这套测试到底有没有用」。",
+  "cli": [
+    "test-teeth — 全量跑",
+    "--only=<目标> — 只跑一个目标",
+    "--json — 机器可读",
+    "--update — 重设基线",
+    "--help / -h — 打用法，什么都不做"
+  ],
+  "requirements": [
+    "需要 JS 解析器：npm i -D eslint --ignore-scripts 会带上 espree；没有解析器就不出数，会直说缺什么"
+  ],
+  "exitCodes": [
+    "0 = 注入的变异全被杀掉",
+    "1 = 有存活变异（说明测试没牙齿）",
+    "2 = 环境不全（缺解析器 / 缺目标）"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "why": "把 AGENTS.md 里的条款一条条绑到可执行判据上。kind=cmd 真能跑；kind=file 只验存在；kind=maxLines 验不超过行数上限；check=null 表示'这条目前只能靠人'——诚实记下来比假装有判据好。新增条款必须在这里登记，否则 gate 会把它点名。",
+  "clauses": [
+    {
+      "id": "memory-separation",
+      "match": "存储与注入分离",
+      "kind": "cmd",
+      "target": "node scripts/memory-scale.mjs",
+      "why": "落盘无限长、注入有预算，这条由存储规模探针间接兜底"
+    },
+    {
+      "id": "no-whole-history",
+      "match": "老对话不整段进注入",
+      "kind": "cmd",
+      "target": "node scripts/test-memory-tiers.mjs",
+      "why": "分层读取的回归测试"
+    },
+    {
+      "id": "memturns-gt-hotturns",
+      "match": "memoryTurns",
+      "kind": "cmd",
+      "target": "node scripts/verify-compaction-policy.mjs",
+      "why": "压缩策略自检会验读取上界与原文窗口的关系"
+    },
+    {
+      "id": "live-check-after-src",
+      "match": "改 `src/` 之后重启",
+      "kind": "cmd",
+      "target": "node scripts/live-check.mjs",
+      "why": "改完 src 必须跑的体感体检"
+    },
+    {
+      "id": "verify-before-commit",
+      "match": "改完跑 `npm run verify`",
+      "kind": "cmd",
+      "target": "node scripts/verify.mjs",
+      "why": "提交前全量判据"
+    },
+    {
+      "id": "atomic-write",
+      "match": "写文件走 `src/atomic-write.js`",
+      "kind": "cmd",
+      "target": "node scripts/test-atomic-write.mjs",
+      "why": "原子写回归"
+    },
+    {
+      "id": "no-no-verify",
+      "match": "--no-verify",
+      "kind": "file",
+      "target": ".githooks/pre-commit",
+      "why": "只能验钩子还在（钩子被 --no-verify 绕过拦不住），所以另外靠 verify 本身"
+    },
+    {
+      "id": "agents-not-long",
+      "match": "在 `AGENTS.md` 里堆长文",
+      "kind": "maxLines",
+      "target": "AGENTS.md",
+      "max": 120,
+      "why": "一页入口的硬上限：超了说明细则是往这里长而不是往 docs/ 长"
+    },
+    {
+      "id": "runtime-modules-listed",
+      "match": "同时加进 `live-check.mjs` 的 `RUNTIME_MODULES`",
+      "kind": "cmd",
+      "target": "node scripts/live-check-modules.mjs",
+      "why": "名单一致性：RUNTIME_MODULES 里写的文件必须存在；CLI_MODULES 里的模块必须真没被 bridge.js import（否则会被当 CLI 跳过，改了不重启也不查）"
+    },
+    {
+      "id": "look-up-first",
+      "match": "「应该 / 一般是 / 我记得」",
+      "kind": "cmd",
+      "cmd": "node scripts/hedge-lint.mjs --staged",
+      "why": "判断动作本身仍靠人；机器判它的产物——新增的 md 行里出现模糊断言词，同一句必须带可核对锚（ADR 编号 / 能跑的命令 / 链接 / 实测数字）；代码块、引用块、引号里引规矩都不算"
+    },
+    {
+      "id": "delete-or-bulk-ask",
+      "match": "删文件、批量改",
+      "kind": "cmd",
+      "why": "删文件要点名、≥8 个文件要写批量、删测试必须写明；pre-commit ⑮ 真跑",
+      "target": "node scripts/bulk-change-gate.mjs --staged"
+    },
+    {
+      "id": "dsh-ask",
+      "match": "/home/user/.dsh/",
+      "kind": "cmd",
+      "cmd": "node scripts/dsh-writes-gate.mjs --staged",
+      "why": "改运行中的 DSH 只能靠人先问：机器判『新增文件里新开 .dsh 写入口子必须在 COMMIT_BATCH 里交代（dsh/运行态/先问）或登记 docs/dsh-writes.json』，已写 147 处的历史引用不受影响"
+    },
+    {
+      "id": "config-chain-ask",
+      "match": "模型链 / 压缩阈值 / 注入轮数",
+      "kind": "cmd",
+      "why": "config.json 不在 git 里，改用快照漂移守卫：模型链/压缩阈值/注入轮数一变就点名，--ack 才刷新",
+      "target": "node scripts/config-drift-guard.mjs --check"
+    },
+    {
+      "id": "dont-commit-others",
+      "match": "顺手把别人未提交的改动一起提交",
+      "kind": "cmd",
+      "why": "pre-commit ⑦ 前有租约闸：文件被别人占着时 task-lease guard 退 2，提交进不去",
+      "target": "node scripts/task-lease.mjs guard"
+    },
+    {
+      "id": "handoff-at-end",
+      "match": "长任务收尾写",
+      "kind": "cmd",
+      "target": "node scripts/handoff-check.mjs",
+      "why": "收工必须落 handoff/<taskId>.json，handoff-check 验字段与 HANDOFF.md 索引 ≤8KB"
+    },
+    {
+      "id": "ratchet-only-tighten",
+      "match": "为了过门禁去删测试",
+      "kind": "cmd",
+      "target": "node scripts/maint.mjs --check",
+      "why": "棘轮基线只能收紧：维护审计会念'基线还能更紧'，往回塞债要人工看 diff"
+    },
+    {
+      "id": "bak-not-in-startup",
+      "match": "`.bak`",
+      "kind": "cmd",
+      "why": "启动项（boot-all.bat / package.json scripts / scripts 下 .bat/.ps1）都在仓库里，扫一遍就知道有没有指向 .bak 的可执行目标；注释里提 .bak 不算。外部那份启动目录扫不到，但那份是从这几个文件复制出去的。",
+      "target": "node scripts/startup-bak-scan.mjs"
+    },
+    {
+      "id": "startup-vbs-encoding",
+      "match": "启动文件夹 VBS 不许 UTF-8 无 BOM + 中文注释",
+      "kind": "cmd",
+      "why": "WSH 按本机 ANSI 解码无 BOM 源文件；UTF-8 中文注释会错位吞换行，导致 Set sh 失效并抛 800A01A8。巡检只允许纯 ASCII 或 GBK/CRLF；未登记映射的非 ASCII 只判红不硬改。",
+      "target": "node scripts/startup-vbs-encoding-check.mjs"
+    }
+  ]
+}

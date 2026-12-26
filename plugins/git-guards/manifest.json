@@ -1,0 +1,53 @@
+{
+  "name": "git-guards",
+  "version": "0.1.7",
+  "desc": "五道 pre-commit 确定性闸：行尾统一（LF）、JSON 合法（含插件清单语义与公开仓 examples 一致性）、新增必须同步减负（net-zero）、改动风险必须可追溯（why/how 锚）、单文件体量与行数上限。一条命令跑完五道。",
+  "bin": "git-guards",
+  "entry": "scripts/git-guards.mjs",
+  "files": {
+    "scripts/git-guards.mjs": "src/git-guards.mjs",
+    "scripts/eol-guard.mjs": "src/eol-guard.mjs",
+    "scripts/json-gate.mjs": "src/json-gate.mjs",
+    "scripts/net-zero-gate.mjs": "src/net-zero-gate.mjs",
+    "scripts/change-risk-gate.mjs": "src/change-risk-gate.mjs",
+    "scripts/file-cap-gate.mjs": "src/file-cap-gate.mjs",
+    "scripts/lib/git-bin.mjs": "src/lib/git-bin.mjs"
+  },
+  "usage": "node src/git-guards.mjs                # 跑全部五道（默认带 --staged）\nnode src/git-guards.mjs --only=json      # 只跑某一道：eol|json|net-zero|change-risk|file-cap\nnode src/git-guards.mjs --help           # 看完整说明\n# 退出码 0 = 五道全过；1 = 至少一道拦下；2 = 参数不对或某道脚本缺失\n# 放进 pre-commit：echo 'npx git-guards' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit\n\n# 也可以单跑某一道（参数与退出码各自独立）\nnode src/eol-guard.mjs --staged\nnode src/json-gate.mjs                   # --root=<公开仓> 额外审 examples\nnode src/net-zero-gate.mjs --staged\nnode src/change-risk-gate.mjs\nnode src/file-cap-gate.mjs --staged",
+  "exampleNotes": [
+    "json-gate 读的是暂存快照（git cat-file :path），不是工作树——工作树改好了、暂存里还是坏的照样拦。",
+    "json-gate 遇到 plugins/<name>/manifest.json 会多做两项：files 点名的源文件必须存在、entry 必须在 files 里；其它 JSON 只判能不能解析。",
+    "json-gate --root=<目录> 指向同时含 packages/ 与 examples/ 的导出仓时，追加审例子：每包要有同名 .sh、.sh 必须 cd 到自己的包目录、非注释行不许带 < >、README 与磁盘双向对得上。",
+    "统一入口在前一道拦下时就停，不继续跑后面的闸——否则第一处真问题会被后面几条噪音盖住。"
+  ],
+  "keywords": [
+    "git",
+    "hooks",
+    "pre-commit",
+    "guard",
+    "cli",
+    "zero-config",
+    "nodejs"
+  ],
+  "notFor": [
+    "不替你写测试，只拦已知的坏提交形态",
+    "不是 git 的替代品，只是 hooks 里的一组检查"
+  ],
+  "audience": [
+    "跟 AI 一起写代码、一次提交几百行、事后看不出到底改了哪的人",
+    "多人或多 agent 共用一个仓、老有人悄悄动不相关文件的人",
+    "被「顺手改了个格式」这种提交坑过、想让它留个痕的人"
+  ],
+  "contrast": "husky / lint-staged 管的是**格式与 lint**（空格、分号、import 顺序）；git-guards 管的是**这笔改动该不该合**——有没有顺手动别人的文件、有没有只加不减、改动说得清为什么。前者是代码卫生，后者是改动纪律。两道可以叠着用，也可以只用一道。",
+  "cli": [
+    "git-guards — 跑全部五道（依次执行，前一道拦下就停）",
+    "--only=eol|json|net-zero|change-risk|file-cap — 只跑其中一道",
+    "--help — 看说明",
+    "单跑某一道：eol-guard / json-gate / net-zero-gate / change-risk-gate / file-cap-gate，参数与退出码各自独立"
+  ],
+  "exitCodes": [
+    "0 = 全部通过",
+    "1 = 至少一道拦下（会打印是哪道、为什么）",
+    "2 = 参数不对，或某个闸脚本缺失"
+  ]
+}

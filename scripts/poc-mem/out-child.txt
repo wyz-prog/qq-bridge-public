@@ -1,0 +1,1 @@
+{"mode":"child","n":5,"hostRssMB":46.2,"hostHeapMB":4.6}

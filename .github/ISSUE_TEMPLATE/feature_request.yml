@@ -1,0 +1,32 @@
+name: 提个想法
+description: 新能力、新模块，或者觉得某块结构该拆了
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提结构性改动（拆目录、换依赖方向、动闸的判据）之前先开这个 Issue，别直接甩一个大 diff。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在哪里别扭
+      description: 具体到「哪块代码 / 哪一步操作」让你觉得该改，别停在「不够优雅」。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 想怎么改
+      description: 改动落在哪个域？会不让某条依赖反向？（域和依赖看 docs/模块地图-20261220.md）
+    validations:
+      required: true
+
+  - type: textarea
+    id: cost
+    attributes:
+      label: 代价和最坏情况
+      description: 要动多少文件、最坏会把什么弄坏、能不能小步上（先加不删 / 先兼容再切）。
+    validations:
+      required: true

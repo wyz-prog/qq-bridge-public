@@ -1,0 +1,123 @@
+{
+  "name": "DSH 守护阈值",
+  "source": "scripts/dsh-guard.mjs",
+  "thresholdsFrom": "const",
+  "updated": "2026-12-18",
+  "note": "dsh-guard 是常驻守护：它决定「什么时候算 DSH 死了、要不要拉起来、多久才允许再拉、上下文顶到多少算该压没压」。这些判据全部以 const 常量的形式散在 1400 行里，读代码才能知道，而且改一个数字不会有任何提示。这份 spec 把 14 个阈值搬出来，每条写清它管什么、为什么是这个值、放宽或收紧会怎样。scripts/spec-gate.mjs 负责比对常量名与值：改代码不改这里 = 红，改这里不改代码 = 红。",
+  "thresholds": {
+    "INTERVAL_MS": { "value": 30000, "expr": "Number(intervalArg) > 0 ? Number(intervalArg) : 30000" },
+    "CONFIRM_ROUNDS": { "value": 2, "expr": "ONCE ? 1 : 2" },
+    "COOLDOWN_MS": 120000,
+    "MANUAL_FLAG_TTL": 7200000,
+    "LAUNCH_MARK_TTL_MS": 120000,
+    "PATCH_CHECK_MS": 300000,
+    "CTX_CHECK_MS": 300000,
+    "CTX_WARN_RATIO": 0.92,
+    "CTX_STALE_MS": 7200000,
+    "CTX_ALERT_KEEP_MS": 604800000,
+    "RELOAD_CHECK_MS": 300000,
+    "RELOAD_IDLE_MIN": 5,
+    "RELOAD_QUIET_MS": 180000,
+    "RELOAD_RETRY_MS": 7200000
+  },
+  "checks": [
+    {
+      "id": "INTERVAL_MS",
+      "title": "守护轮询间隔",
+      "source": "dsh-guard 主循环，可用 --interval 覆盖",
+      "ok": "默认 30000ms（30 秒）一轮",
+      "why": "太短会空转吃 CPU 并刷日志；太长则 DSH 崩了要半分钟以上才发现。命令行 --interval 可临时覆盖，覆盖值必须为正数，否则回落默认。"
+    },
+    {
+      "id": "CONFIRM_ROUNDS",
+      "title": "拉起前确认轮数（防抖）",
+      "source": "dsh-guard 判活逻辑",
+      "ok": "常驻模式连续 2 轮都判缺失才动手；--once 模式 1 轮即动",
+      "why": "单轮判活会误伤正在重启的进程，拉出第二个实例抢端口。改成 1 等于取消防抖。"
+    },
+    {
+      "id": "COOLDOWN_MS",
+      "title": "两次拉起的最小间隔",
+      "source": "dsh-guard 拉起节流",
+      "ok": "120000ms（2 分钟）",
+      "why": "拉起失败后如果立刻重试，会变成疯狂拉起刷屏，并且把失败现场冲掉。这个值决定「失败后最早多久再试」。"
+    },
+    {
+      "id": "MANUAL_FLAG_TTL",
+      "title": "手动停机标记的有效期",
+      "source": "state/dsh-autostart.off",
+      "ok": "7200000ms（2 小时）",
+      "why": "人手动把 DSH 停了、留下标记，守护就尊重它。但标记不能永久有效，否则一次手动停机会让守护永远不再拉起。2 小时后失效等于「你说停就停两小时」。"
+    },
+    {
+      "id": "LAUNCH_MARK_TTL_MS",
+      "title": "拉起标记的过期时间",
+      "source": "state/dsh-launching.json",
+      "ok": "120000ms（2 分钟）",
+      "why": "拉起动作是异步的，中间要留标记避免并发重入。标记过期要短于 COOLDOWN_MS 的量级，否则进程崩在中途会留下永久的假「正在拉起」。"
+    },
+    {
+      "id": "PATCH_CHECK_MS",
+      "title": "router 补丁检查间隔",
+      "source": "dsh-guard 补丁巡检",
+      "ok": "300000ms（5 分钟）",
+      "why": "DSH 升级后会覆盖掉 router 补丁，需要定期复查并重打。太频繁没必要（升级不是每分钟发生），太久则升级后长时间功能异常。"
+    },
+    {
+      "id": "CTX_CHECK_MS",
+      "title": "上下文水位检查间隔",
+      "source": "dsh-guard 上下文监控",
+      "ok": "300000ms（5 分钟）",
+      "why": "决定「压缩没生效」这件事多久被发现一次。这正对着体检里那条「近 24h 每步上下文 p90 达 572K，压缩触发点没生效」。"
+    },
+    {
+      "id": "CTX_WARN_RATIO",
+      "title": "上下文告警比例",
+      "source": "dsh-guard 上下文监控",
+      "ok": "0.92（顶到触发点的 92% 还没压缩 → 判「该压没压」）",
+      "why": "这是本组里唯一的比例判据，也是最容易被悄悄放宽的一个：调到 0.99 就等于几乎不再报警。要放宽必须在这里写清理由。"
+    },
+    {
+      "id": "CTX_STALE_MS",
+      "title": "多久没成功压缩才算异常",
+      "source": "dsh-guard 上下文监控",
+      "ok": "7200000ms（2 小时）",
+      "why": "单看水位会误报（有的回合本来就不该压缩），所以要求「两小时内一次成功压缩都没有」才判。收紧到几分钟会造成大量噪音。"
+    },
+    {
+      "id": "CTX_ALERT_KEEP_MS",
+      "title": "上下文告警保留期",
+      "source": "state/dsh-ctx-alerts.jsonl",
+      "ok": "604800000ms（7 天）",
+      "why": "告警留太久会让排障时被淹没，太短则事后复盘无据。7 天覆盖一个完整的使用周期。"
+    },
+    {
+      "id": "RELOAD_CHECK_MS",
+      "title": "配置变更重载检查间隔",
+      "source": "dsh-guard 重载调度",
+      "ok": "300000ms（5 分钟）",
+      "why": "配置改完需要换进程才生效，但要等她不忙。检查间隔决定了「改完到生效」的最长延迟。"
+    },
+    {
+      "id": "RELOAD_IDLE_MIN",
+      "title": "自动换进程要求的静默分钟数",
+      "source": "dsh-guard 重载调度",
+      "ok": "5 分钟（比手动的 2 分钟更保守）",
+      "why": "自动重启必须躲开会话进行中——老大明确要求过「有在途会话就等空闲，攒一批一起重启」。这个值就是那条规矩的代码化。"
+    },
+    {
+      "id": "RELOAD_QUIET_MS",
+      "title": "配置改完后的等待时间",
+      "source": "dsh-guard 重载调度",
+      "ok": "180000ms（3 分钟）",
+      "why": "编辑器保存时可能分多次写盘，立刻重载会读到半成品配置。等 3 分钟让写入落定。"
+    },
+    {
+      "id": "RELOAD_RETRY_MS",
+      "title": "同一版本的重试间隔",
+      "source": "dsh-guard 重载调度",
+      "ok": "7200000ms（2 小时）",
+      "why": "同一版本换过一次但没成功，不能每 5 分钟撞一次——那会把失败变成噪音。2 小时后再试是「给一次机会但不纠缠」。"
+    }
+  ]
+}

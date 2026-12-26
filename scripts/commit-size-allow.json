@@ -1,0 +1,19 @@
+{
+  "why": "生成物与大文档天然大，不该逼人拆。新增条目必须说清'为什么它不能拆'。",
+  "globs": [
+    "docs/**",
+    "*.md",
+    "knowledge-base/**",
+    "data/**",
+    "package-lock.json",
+    "scripts/*-baseline.json",
+    "scripts/flaky.json",
+    "scripts/commit-size-allow.json",
+    "public/console.html",
+    "handoff/batches/*.json"
+  ],
+  "reasons": {
+    "public/console.html": "单文件页面（改前 2.0 MB / 16442 行），任何实质改动 diff 都上千行，拆不开；2026-12-25 删 L11177-L16439 内联 three 死代码就是 -5263 行。只放这一个文件，不放 public/**，别的页面照旧受 800 行约束。",
+    "handoff/batches/*.json": "批清单是元数据，几十行，随每一笔提交一起入库；它若不算白名单，会让'主文件在白名单 + 清单不在'的组合永远判红。清单本身装不下上千行真实代码。"
+  }
+}

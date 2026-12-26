@@ -1,0 +1,11 @@
+{
+  "note": "hardcoded-node 基线：scripts/ 历史存量写死非标准 node 兜底；src/ 不豁免。",
+  "updatedAt": "2026-12-19T18:38:27.172Z",
+  "entries": [
+    {
+      "file": "scripts/poc-mem/discover-tools2.mjs",
+      "line": 6,
+      "path": "/srv/\\\360Downloads\\\\node.exe"
+    }
+  ]
+}

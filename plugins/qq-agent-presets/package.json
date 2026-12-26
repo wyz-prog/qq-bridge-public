@@ -1,0 +1,46 @@
+{
+  "name": "qq-agent-presets",
+  "version": "1.1.2",
+  "description": "qq-bridge 的 DSH agent preset bundle：把 qq-chat / qq-chat-v2 / qq-agent-readonly / qq-agent-workspace / qq-agent-full（v0.3.0 L1~L3 运维 Agent）作为 @deepseek-ai/dsh-agent-preset 行插入（DSH 0.1.7+ 的 preset 机制），并携带两个 preset 共用的 qq-tool-restrict 安全守卫",
+  "type": "module",
+  "files": [
+    "presets/*.patch.yml",
+    "compat/*.patch.yml",
+    "qq-tool-restrict.mjs",
+    "qq-approval-gate.mjs",
+    "protected-paths.mjs",
+    "qq-native-team-filter.mjs",
+    "qq-team-tools-context.mjs",
+    "loop-guard.mjs",
+    "default-workspace-tool-restrict.mjs",
+    "mcp-command-check.mjs",
+    "web-budget-guard.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "agent-preset",
+    "qq-bridge"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./presets/qq-chat.patch.yml",
+        "./presets/qq-chat-v2.patch.yml",
+        "./presets/qq-chat-v2-group.patch.yml",
+        "./presets/qq-agent-readonly.patch.yml",
+        "./presets/qq-agent-workspace.patch.yml",
+        "./presets/qq-agent-full.patch.yml",
+        "./presets/qq-home.patch.yml",
+        "./presets/loop-guard.patch.yml"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

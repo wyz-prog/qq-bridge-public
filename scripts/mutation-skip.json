@@ -1,0 +1,9 @@
+{
+  "note": "变异冒烟 skip 名单：这些从 bridge.js 搬出的路由模块暂时没有可独立跑的行为测试（依赖真实装配/状态/上游），先退出变异网；待补上纯函数可注入的测试后再从这里挪进 TARGETS。每条必须写清 why，不许为了让门禁绿而塞。",
+  "skip": [
+    "src/console-routes-social-v2-agent.js"
+  ],
+  "reasons": {
+    "src/console-routes-social-v2-agent.js": "485 行的 v2 agent 段落装配工厂，20+ 个 deps 全是装配态回调/文件路径/配置常量，当前没有独立测试；裸镜像进临时目录会缺大量依赖。补测试前不纳入变异网。"
+  }
+}

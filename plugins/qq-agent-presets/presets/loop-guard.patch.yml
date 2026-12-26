@@ -1,0 +1,27 @@
+# 死循环硬熔断（profile 级，不归属任何 preset）。
+#
+# 为什么是 profile 级而不是塞进 qq-home：
+#   已有会话的 preset 写死在会话头里，改 preset 声明只影响**之后新建**的 agent。
+#   「小吉的家」那个会话（session-0bec137e）已经固化为 qq-home，改 qq-home.patch.yml
+#   根本管不到它——qq-home.patch.yml 顶部注释里为 preset 归组踩过同一个坑。
+#   profile 级插件对所有 agent 生效（工作区 / 家 / QQ 三个桶都在内），重启即覆盖现有会话。
+#
+# 为什么不直接写进 profile 的 cordis.patch.yml：
+#   那个文件会被 DSH 界面改写（2026-11-04 12:56 就被外部改过一次，不是我改的）。
+#   放进 bundle 的 patch 列表，界面重写 cordis.patch.yml 时不会把它冲掉。
+#
+# 阈值口径（为什么 4 和 100）：
+#   同错 4 次：正常重试第 2、3 次就该换参数或换路，连着 4 次同一类错误不可能是正常操作；
+#             设 3 会误伤「等一下再试」的合理重试。
+#   100 步：那次事故单轮跑到 122 步。正常长任务（写文档、批量改文件）很少超过 100，
+#           而 100 步已经烧掉 100 次模型调用，够贵了。
+- insert:
+    - id: loop-guard
+      name: qq-agent-presets/loop-guard.mjs
+      config:
+        maxSameError: 4
+        maxSteps: 100
+        # 事件日志：装载一条、每次熔断一条、每次步数超限一条。
+        # 给这个路径不只是为了排查——它也是「插件到底被 loader 拉起来了没」的唯一证据：
+        # DSH 是 GUI 进程，插件的 console.error 没有控制台可看。
+        logFile: D:/qq-bridge/state/loop-guard-events.jsonl

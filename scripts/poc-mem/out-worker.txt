@@ -1,0 +1,1 @@
+{"mode":"worker","n":5,"hostRssMB":235.7,"hostHeapMB":4.4}

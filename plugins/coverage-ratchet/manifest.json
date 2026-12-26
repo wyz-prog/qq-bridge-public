@@ -1,0 +1,50 @@
+{
+  "name": "coverage-ratchet",
+  "version": "0.1.6",
+  "desc": "覆盖率棘轮：每个测试脚本单跑一次并记账，只允许覆盖率往上走；红了直接说清是哪个文件红了、是单跑红还是批内偶发。",
+  "bin": "coverage-ratchet",
+  "entry": "scripts/coverage-gate.mjs",
+  "files": {
+    "scripts/coverage-gate.mjs": "src/coverage-gate.mjs",
+    "scripts/lib/git-bin.mjs": "src/lib/git-bin.mjs",
+    "scripts/lib/coverage-judge.mjs": "src/lib/coverage-judge.mjs",
+    "scripts/lib/coverage-fail-log.mjs": "src/lib/coverage-fail-log.mjs",
+    "scripts/lib/flaky-recheck.mjs": "src/lib/flaky-recheck.mjs"
+  },
+  "usage": "node src/coverage-gate.mjs --json --tests=scripts/test-a.mjs,scripts/test-b.mjs\n# 末行 JSON 是判定；退出码 0 = 达标\n# 不给 --tests 时用包内置清单（那是本仓自己的测试集，外部仓库请显式传）",
+  "exampleNotes": [
+    "前置：用 --tests=a.mjs,b.mjs（或环境变量 COVERAGE_TESTS）指定「你仓库里的测试脚本」，工具对着这份清单记账。",
+    "不给 --tests 时会退回包内置清单——那是打包者自己仓库的测试集，在你的仓库里必然报不存在；从 0.1.1 起这不再是唯一选择。",
+    "外部首次使用是两步：先 `--update` 显式建一次基线（落在你仓库根），之后照常判定；注入清单但没有基线时会直接以 2 退出并说明原因，不会静默放行。"
+  ],
+  "keywords": [
+    "coverage",
+    "ratchet",
+    "ci",
+    "testing",
+    "cli",
+    "nodejs"
+  ],
+  "notFor": [
+    "不生成覆盖率报告（用你测试框架自带的）",
+    "不只追数字：地板只升不降，文件改名会被当成新文件重新计算"
+  ],
+  "audience": [
+    "覆盖率从 40% 掉到 39% 但没人发现、过半年才对上账的人",
+    "CI 里 coverage 只打印一行数字、从来不拦的人",
+    "加了新代码覆盖率悄悄下滑、review 时没人提的人"
+  ],
+  "contrast": "nyc / c8 负责**算出**覆盖率给你看；coverage-ratchet 负责**记住上次多少**、这次少了就拦。它不重复造轮子，直接用你测试框架报出来的数字。缺了它，覆盖率是报表；有了它，覆盖率是闸。",
+  "cli": [
+    "coverage-ratchet --tests=<a.mjs,b.mjs> — 指定要跑的测试（外部仓库必给）",
+    "--root=<仓库根> — 指定仓库根（默认脚本所在仓库）",
+    "--json — 末行输出 JSON 判定",
+    "--update — 重设基线（首次接入跑一次）",
+    "--help / -h — 打用法，什么都不做"
+  ],
+  "exitCodes": [
+    "0 = 达标（首次无基线时的说明性通过也算 0）",
+    "1 = 有文件退步",
+    "2 = 参数或环境不对"
+  ]
+}

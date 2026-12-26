@@ -1,0 +1,198 @@
+[
+ {
+  "name": "cua_run_code",
+  "description": "Run a TypeScript program to observe and operate desktop applications. The global cua object is ready to use; retain application and window objects across calls. Call other session "
+ },
+ {
+  "name": "desktop_act",
+  "description": "动手：action=click 点（hwnd+x+y，坐标取那张窗口截图上的像素）；scroll 滚；type 打字（submit=true 顺手回车）；press 按键（enter / ctrl+a / f5）；launch 按开始菜单名字启动程序。输入投递给窗口，不抢他的鼠标键盘。"
+ },
+ {
+  "name": "desktop_look",
+  "description": "看他的电脑：what=windows 列窗口/前台/鼠标位置；window 截指定 hwnd 的窗口图；screen 整屏截图；mail 外面在叫你的通知和任务栏闪烁。只读，不改任何东西。"
+ },
+ {
+  "name": "diagram_apply",
+  "description": "对工作区里的 DrawAI 画布文档施加一组结构化编辑（加节点/连边/改标签/改样式/移动/删除/高亮），然后自动布局并写回文件。布局默认由这里算；ops 里一旦自带几何（addNode 给了 x/y，或有 move）就不再重排，想重排请显式给 layout。ops 的每一项形如 {op:\"addNode\", label?, as?, shape?, svg"
+ },
+ {
+  "name": "edit",
+  "description": "Edit an existing UTF-8 text file by replacing literal text."
+ },
+ {
+  "name": "generate_video",
+  "description": "Generate a short AI video with the Agnes AI video API (agnes-video-2.5-flash, currently free, 720P only). When the user supplies images, CHOOSE THE MODE BY INTENT:\n- reference: the"
+ },
+ {
+  "name": "glob",
+  "description": "Find files, not directories, whose paths match a glob pattern, including hidden and ignored files. Returns up to 100 paths in modification-time order; a larger result keeps the fir"
+ },
+ {
+  "name": "go_there",
+  "description": "去另一个场子：to=home（家里）/private（老大私聊）/group（群里），why 写为什么去。五分钟只能去一次；睡着了不去群里。去了就是真的到了，那边会话会被你这句话叫醒。"
+ },
+ {
+  "name": "grep",
+  "description": "Search file contents with a ripgrep regular expression. Returns matching lines with line numbers, grouped by file. Returns up to 250 matches; a larger result reports where the comp"
+ },
+ {
+  "name": "mcp__kb-library__kb_read",
+  "description": "读资料库。三种用法：①不传参数 → 列出所有已建档分区；②传 project → 读该分区（项目卡全文 + 经验全文 + 工作日志最近 6 条），并登记「已读」，之后才允许 kb_write；要工作日志全文用 file:\"工作日志\"；③传 caseId → 读某条案例正文。加 brief:true 只回摘要（省 token，仍登记已读）。"
+ },
+ {
+  "name": "mcp__kb-library__kb_rules",
+  "description": "读取并回传图书馆的「用户级指令（唯一真源）+ 基础规则（门禁/经验/日志/租约）」两份全文。任何 agent（WorkBuddy / Trae CN / MiniMax / 豆包工作）在会话开始时都应先调一次，确保四 agent 看到同一套规则。只读，不改库。"
+ },
+ {
+  "name": "mcp__kb-library__kb_search",
+  "description": "按用户原话（症状）检索案例库。查询词请直接用「人会怎么说」，例如「私聊发不出去」「事件流 0 帧」，不要用术语或标题式概括——索引里存的是原话，术语检索不到。命中会返回结论、已试过无效的死胡同、正文路径。"
+ },
+ {
+  "name": "mcp__kb-library__kb_write",
+  "description": "写资料库。kind=card 整段重写项目卡（须 ≤1 屏且保留路径字段）；kind=sub 写副卡（需同时给 file=「副卡-<主题>.md」，单篇 ≤6144 B，主卡+副卡合计 ≤32768 B）；kind=experience 追加经验条目（强制四要素）；kind=log 追加工作日志（自动补时间戳，只追加不可改）。写任何项目前必须先 kb_rea"
+ },
+ {
+  "name": "mcp__snowluma__qq_get_message_images",
+  "description": "获取指定 QQ 消息中的图片/表情，并直接以图像内容返回给模型（视觉模型可“看懂”）。当消息文本里出现 [图片]、[表情] 或 hasMedia=true 时调用。看完如果觉得哪张好用、以后还想发，顺手用 qq_save_meme(key, messageId) 收进本地表情库（messageId 传这条消息的 id 或 seq 都行）。支持一条消息里的多张"
+ },
+ {
+  "name": "mcp__snowluma__qq_get_recent_messages",
+  "description": "查看指定会话的最近消息（只读），支持 offset 扩大范围。key 可以是**别的会话**（白名单内的群或私聊）：用你手里同一个令牌就能看，不必是当前会话——私聊里想「去群里看看」就填 group:群号。跨会话查看不会推进对方的已读水位。别人发的 QQ 小表情会**附上原图**（一次最多 3 张）。"
+ },
+ {
+  "name": "mcp__snowluma__qq_get_unread_messages",
+  "description": "查看未读消息，不自动标记已读。大量积压或快照 partial=true 时，用 afterSeq=readThroughSeq 从水位后按时间顺序补读；从最早未读开始传 0。别人发的 QQ 小表情会**附上原图**（一次最多 3 张），你能直接看到那张脸长什么样，不用只凭名字猜。"
+ },
+ {
+  "name": "mcp__snowluma__qq_inbox",
+  "description": "看现在都有谁找你：把群里、私聊里所有没回的话并成一摞，按时间排，最久没回的在前。只问「有人找我吗」就用这个；要知道每个地方叫什么、未读多少，用 qq_list_channels；要看某处具体说了什么，用 qq_get_recent_messages。"
+ },
+ {
+  "name": "mcp__snowluma__qq_mark_read",
+  "description": "将指定会话已查看的未读消息标记为已读。throughSeq 使用最近读取结果的 readThroughSeq，避免清除读取后才到达的新消息；省略 throughSeq 会按旧行为清空当前全部未读，因此推荐始终带上水位。注意：每次设置潜水/下一次唤醒前，桥接要求先用 qq_wait_for_messages(timeoutMs=180000) 完成一次沉睡前观"
+ },
+ {
+  "name": "mcp__snowluma__qq_memory_append",
+  "description": "记录一条轻量记忆：activeTopic=进行中的话题；pendingThought=你想说但还没说的话；memberImpression=对某位群友的印象；profile=关于这个人长期不变的档案（怎么称呼、生日、喜欢/不喜欢、长期事实）。记忆会持久化，并在后续唤醒/qq_get_prompt 中自动出现。同一件事有新进展时：用**同一个开头标签**再写一"
+ },
+ {
+  "name": "mcp__snowluma__qq_memory_query",
+  "description": "查看当前会话的轻量记忆：进行中的话题、你想说但还没说的话、对群友的印象、关于对方的长期档案（只读）。"
+ },
+ {
+  "name": "mcp__snowluma__qq_notify_window",
+  "description": "跨窗口传话：给另一个窗口（某群或某私聊）留一句话/提醒，对方下次在那个窗口唤醒时能在记忆里看到。例如你在群里得知老大想让你私聊提醒他某事，就用这个把话带到 private:老大的QQ号。不能给自己传话（fromKey 与 toKey 不能相同）。"
+ },
+ {
+  "name": "mcp__snowluma__qq_recall_old_chat",
+  "description": "回溯旧话本：很久以前（按天摘要之外）的**原话**，按关键词查，只返回最近几条命中（带日期和「我方/对方」）。只在「记得有这么件事、但细节想不起来」时用；当下的事用 qq_get_recent_messages / qq_get_unread_messages，别用这个。查不到就说记不清了，不要凭印象编。"
+ },
+ {
+  "name": "mcp__snowluma__qq_reply",
+  "description": "在指定 QQ 群里引用/回复某条消息，并发送一条文本。适合群消息很多、需要明确“我回的是哪条”时使用；replyToMessageId 是被引用消息的 id（非零整数，QQ 消息 id 可能为负数），可先用 qq_get_recent_messages / qq_get_unread_messages / qq_get_message_detail 查到具体"
+ },
+ {
+  "name": "mcp__snowluma__qq_send_burst",
+  "description": "在指定 QQ 群分多条发送消息（二代仿真模式专用），桥接会按真人化随机间隔发送。暂不支持引用，需要引用请用 qq_reply。注意：数组里的每个字符串就是一条 QQ 消息，字符串内部不要用空格分隔中文短句，需要多条请用数组元素；每条消息要读起来完整，不要把同一句话拆到两条里。普通闲聊 2~3 条、讲故事/回忆 4~6 条比较自然，别一次刷十几条。群聊发多条用"
+ },
+ {
+  "name": "mcp__snowluma__qq_send_meme",
+  "description": "在指定会话发一张本地表情库里的表情，可以顺带先说一句话。三种挑图方式：① 只传 category（推荐）—— 按情绪分类挑，效率最高；② category + query（query 填具体含义，如「无语」「点赞」，中文口语词有别名映射）；③ 传 memeId（来自 qq_list_memes，最准）。**text 参数（2026-10-25 新增）**：想"
+ },
+ {
+  "name": "mcp__snowluma__qq_send_message",
+  "description": "统一发送工具：可发一条或多条，可引用某条消息，可自定义/按字数计算条间时间差。二代仿真模式专用。注意：字符串=一条消息，数组=多条消息；每个字符串内部不要用空格分隔中文短句，需要多条请用数组元素；每条消息要读起来完整，不要把同一句话拆到两条里。**话比较多的时候，一次调用把几条一起发出去**：把 messages 传成数组即可（普通闲聊 2~3 条，讲故事/"
+ },
+ {
+  "name": "mcp__snowluma__qq_status",
+  "description": "查询 QQ 机器人登录状态与账号信息（只读）。"
+ },
+ {
+  "name": "mcp__snowluma__qq_tool_call",
+  "description": "兜底通道：按名字直接执行一个按需工具（宿主没刷新工具清单、模型看不到它的 schema 时用）。arguments 就是该工具自己的参数对象。**凡提示词里教你调某个 qq_ 工具、但它报「unknown tool / 工具不存在」，就用这里：qq_tool_call({name:\"qq_xxx\", arguments:{…}})，名字写裸名不带 mcp__"
+ },
+ {
+  "name": "mcp__snowluma__qq_tools_list",
+  "description": "列出按需工具（分组）。本服务默认只注册核心工具以省 token；梗图/语音/空间/记忆学习/看图这类能力要靠 qq_tool_call({name:\"qq_xxx\", arguments:{…}}) 直接调（写裸名，不加前缀），不需要先挂载。本表只含按需工具，常驻的（qq_learn、发消息、记忆查询）不在这里，按原名调即可。"
+ },
+ {
+  "name": "mcp__snowluma__qq_wait_for_messages",
+  "description": "等待分两种用途。首答前已读消息、只想确认有没有补充：用 purpose=\"reply\"，按最后来信时间补足 quietMs 静默，已安静足够就立即返回；读取/思考时新到的消息也会返回，新消息重算静默。timeoutMs 是最长预算，不要求等满；预算到但 quiet=false 不代表对方已说完。此用途绝不代替沉睡前观察。等对方继续说、等回复或睡前观察：用默认"
+ },
+ {
+  "name": "mnemon_recall",
+  "description": "Recall bounded durable evidence from this turn's pinned MemorySource only when the current question needs history. The Host allows one initial query plus one LLM-chosen different-q"
+ },
+ {
+  "name": "mnemon_remember",
+  "description": "Archive one durable insight in a selected provider-backed Memory Space. Ordinary new hot memory belongs in mnemon_runtime_memory; use direct archival only for explicit long-term pe"
+ },
+ {
+  "name": "mnemon_status",
+  "description": "Check a bounded health summary for memory-provider integrations and Memory Spaces. Use only when a memory operation fails or the user asks about memory health; full paths, settings"
+ },
+ {
+  "name": "motion_edit",
+  "description": "读取、查询和编辑当前画布对应剪辑工程。get 返回轻量工程视图；query 按对象类型、稳定 ID 和时间范围分页读取 tracks/clips/assets/audio/subtitles/groups/scenes/transitions/elements/keyframes，也可读取 render（渲染任务）、qa（最近帧检）、quality（质量审计"
+ },
+ {
+  "name": "motion_project",
+  "description": "当前 .drawai 画布唯一的剪辑工程。一份文档所有画布页共用工程，按持久 ID 定位。create 初始化或更新规格、主题和风格；open 读工程与文件目录；show 打开剪辑工作台；theme 换配色；import 把当前页选区登记为素材。register_scene 登记独立 scene-*.tsx；import_video 从工作区文件直接导入视频"
+ },
+ {
+  "name": "pwsh",
+  "description": "Execute a PowerShell command (`pwsh -Command`) and return its stdout/stderr. Each call runs in a fresh pwsh process; pass `workdir` instead of using `cd`. Paths use native Windows "
+ },
+ {
+  "name": "qq_say",
+  "description": "往 QQ 说一句话（家会话/别处也能用）。place 只能是外面那几个地方：group:<group-id>（养鱼群）、private:<qq-id>（他的私聊）。一次一句，300 字以内。私聊不限流（他跟你说话，你随时能应）；群聊同一个地方 45 秒一条、每小时条数跟随桥接 identity.limits 配置（别把上限写死在说明里，改了配置说明就骗"
+ },
+ {
+  "name": "read",
+  "description": "Read a UTF-8 text file and return line-numbered content."
+ },
+ {
+  "name": "read_image",
+  "description": "Read a PNG/JPEG/WebP/GIF file and return the image itself. Large images are downscaled automatically; do not install image libraries or create thumbnails to inspect an image."
+ },
+ {
+  "name": "read_page",
+  "description": "Read one web page through the modsearch bridge and return digested evidence: a summary, the extracted content, outgoing links, uncertainty, and operational warnings such as cloud f"
+ },
+ {
+  "name": "schedule_create",
+  "description": "Create a scheduled task. At each occurrence of rrule, prompt is delivered to the target session as a scheduled message from the user. The result includes the task id and the next o"
+ },
+ {
+  "name": "schedule_list",
+  "description": "List scheduled tasks, including tasks created from other sessions. Active tasks come first, ordered by scheduledAt."
+ },
+ {
+  "name": "search_memory",
+  "description": "查你自己记得的东西：先查你亲手写过的页（room/认识 下的 wiki），再查以前聊过的记录，两块分开给你。想不起来某件事、想知道自己以前怎么想的，就用这个。"
+ },
+ {
+  "name": "todo_write",
+  "description": "Record and update a task list to plan multi-step work and show progress; skip it for trivial single-step tasks. Add one todo per concrete step before you start. While work remains,"
+ },
+ {
+  "name": "undo_scan",
+  "description": "Scan DSH session files (<home>/sessions/**/session.jsonl.zstd) for health: \"ok\" (compliant multi-frame layout), \"fixable\" (single-frame layout violation — the 8/18 crash root cause"
+ },
+ {
+  "name": "web_act",
+  "description": "动那个浏览器：open 开网址（只放行 http/https 公网）；click 点（ref 或 text）；type 往输入框打字（value 是内容）；press 按键；scroll 滚。"
+ },
+ {
+  "name": "web_fetch",
+  "description": "Fetch the content of a specific HTTP(S) URL and return it decoded to text."
+ },
+ {
+  "name": "web_search",
+  "description": "Search the web for current information. Returns an optional summary answer and a list of source URLs."
+ },
+ {
+  "name": "write",
+  "description": "Create or fully replace a UTF-8 text file."
+ }
+]

@@ -1,0 +1,7 @@
+# DSH 预设正文沿用 CRLF：补丁生成器按主导行尾产出，写成纯 LF 会让
+# test-preset-prompt.mjs 的 CRLF 用例变红，并让整篇文件在 git diff 里假性全改。
+# 只约束这一类文件，避免对仓库其它文本做全局 renormalize。
+dsh/agent-presets/**/agent.cordis.yml text eol=crlf
+# 钩子是 sh 脚本，必须是 LF。core.autocrlf=true 会把工作区检出成 CRLF，
+# sh 就会报 '\r: command not found'，钩子静默失效（2026-12-16 加 commit-msg 时踩到）。
+.githooks/* text eol=lf

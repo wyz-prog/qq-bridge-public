@@ -1,0 +1,24 @@
+{
+  "name": "跨仓耦合清单（2026-12-19）",
+  "why": "本仓 D:/qq-bridge 是宿主侧，真正跑在 DSH 里的是隔壁的 cordis 插件。插件升级/接口改名，本仓这边看不见，闸也照绿——这就是自动防线剩下的「跨仓串联判不出」。这里钉住隔壁的 package.json 版本与 HEAD：版本不一致 = 隔壁升级了，要求本仓适配跟进并交代；HEAD 不一致只提示。接受新版本用 node scripts/cross-repo-gate.mjs --sync 重钉。",
+  "repos": [
+    {
+      "id": "dsh-qq-internal-bridge",
+      "path": "D:/agent-data/.dsh/profiles/desktop/local-plugins/dsh-qq-internal-bridge",
+      "what": "DSH 内部 cordis 插件（宿主内桥接，0.3 适配主路线）",
+      "pin": {
+        "version": "0.1.0",
+        "head": "06e5b3f"
+      }
+    },
+    {
+      "id": "dsh-plugins",
+      "path": "D:/agent-data/.dsh/plugins",
+      "what": "DSH 运行态 her-* 插件本地独立仓（16 插件，纯本地无 remote；无统一 package.json，只钉 HEAD 不钉 version）",
+      "pin": {
+        "version": null,
+        "head": "4e1e2217"
+      }
+    }
+  ]
+}

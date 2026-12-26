@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-18T16:04:09.570Z",
+  "total": 18,
+  "covered": 18,
+  "note": "有机器判据的 AGENTS 条款数（只许涨）。由 scripts/agent-contract.mjs --update 生成。"
+}

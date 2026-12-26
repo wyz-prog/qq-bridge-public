@@ -1,0 +1,15 @@
+{
+  "note": "单对登记：只收『骨架同形但语义/安全边界不同』的重复对，必须写 why。键 = 两个文件名排序用|连 + #重复行数（改了就自动失效、要重新审）。登记不放松总量：剔除后仍与基线比。",
+  "entries": [
+    {
+      "key": "src/mcp/mcp-snowluma-core.mjs|src/web-search.js#12",
+      "why": "core 的 agentApiLongPoll 是『桥接 API 长轮询』：http、收 JSON、4MB 上限、错误经 errorText 归一；web-search 的 postJsonOnce 是『HTTPS 连固定 IP + servername 走真实域名做 SNI + 禁跟随重定向 + 原样返回 text』。两者共享 settled/finish/timer/chunks 这套 Promise 骨架，但证书与地址安全约束只在一边成立。抽公共层等于把 web-search 的 IP/SNI 约束带进 core 或反过来，收益（省 12 行）远小于把安全边界搅在一起的风险。",
+      "since": "2026-12-15"
+    },
+    {
+      "key": "src/mcp/mcp-snowluma-core.mjs|src/web-search.js#10",
+      "why": "同上一条的同一处样板在 10 行粒度上的第二个 jscpd 片段（jscpd 会把一段长样板拆成多条重叠克隆），不是独立问题。",
+      "since": "2026-12-15"
+    }
+  ]
+}

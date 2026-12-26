@@ -1,0 +1,180 @@
+{
+  "note": "变异冒烟的白名单：这些变异体在语义上等价或不可观测，杀死它们没有意义，计分时排除（分子分母都不算）。每条必须写清 why，不许为了提分往里塞。",
+  "entries": [
+    {
+      "module": "src/bridge-pure.js",
+      "line": 103,
+      "from": "<",
+      "to": "<=",
+      "why": "`for (i = 0; i < chain.length; i++)` 改成 <= 时 i 恰好越界一次，t 为 undefined 被下一行 `if (!t || !t.provider) continue` 挡掉，行为完全一致"
+    },
+    {
+      "module": "src/bridge-pure.js",
+      "line": 112,
+      "from": ">",
+      "to": ">=",
+      "why": "`if (need > 0)` 改成 `>=`：need=0 时进入分支，但紧接着的 `w < need` 即 `w < 0` 永远为假，不会 continue，等价"
+    },
+    {
+      "module": "src/gateway/gateway-keys.js",
+      "line": 53,
+      "from": "||",
+      "to": "&&",
+      "why": "`e?.message || e` 只影响日志文案；&& 版本仅在 Error 的 message 为空串时打印空串，返回值与落盘行为不变，测试观测不到"
+    },
+    {
+      "module": "src/model-prices.js",
+      "line": 542,
+      "from": ">",
+      "to": ">=",
+      "why": "`pick` 里 `if (Number.isFinite(v) && v > 0) return Math.round(v)` 改成 >=：v=0 时返回 Math.round(0)=0，与循环走完最后 return 0 完全一致，不可观测"
+    },
+    {
+      "module": "src/console-routes/console-routes-evolution.js",
+      "line": 427,
+      "from": ">=",
+      "to": ">",
+      "why": "`best.d >= 0.005` 的边界只在 d 恰好等于 0.005 时才有差异，而 d 是两次浮点相减（如 0.505-0.5=0.0050000000000000044），精确等于 0.005 在真实数据里不可构造，两版对任意输入给出同一结论"
+    },
+    {
+      "module": "src/console-routes/console-routes-accounts-overview.js",
+      "line": 86,
+      "from": "||",
+      "to": "&&",
+      "why": "`readJsonSafe(...,{}) || {}` 只有 readJsonSafe 返回 falsy 时才分叉；下游唯一用法是 `poolJ?.credits?.[id]`，可选链对 null 与 {} 都给 undefined，claimsOf 一律返回 []，无任何可观测差异"
+    },
+    {
+      "module": "src/console-routes/console-routes-media-send.js",
+      "line": 259,
+      "from": ">",
+      "to": ">=",
+      "reason": "`recentMessages.length > 200` 后接 slice(-200)：长度 200 时 slice(-200) 原样返回，201 时截到 200，两种写法的结果数组完全一致，无观测差异"
+    },
+    {
+      "module": "src/console-routes/console-routes-knowledge.js",
+      "line": 36,
+      "from": "||",
+      "to": "&&",
+      "why": "`(e?.message || e)` 只用在 open 失败日志里；&& 版本对 Error 实例返回 e 本身，而 String(Error) 已含 message 文本，日志内容不变，测试区分不了"
+    },
+    {
+      "module": "src/console-routes/console-routes-knowledge.js",
+      "line": 110,
+      "from": ">",
+      "to": ">=",
+      "why": "`now - cache.at > 60000` 的毫秒级边界：已测 59.9s 不重查与 60.1s 重查两侧，恰好 60000 的那一毫秒无法稳定复现（Date.now 精度），不为此写假断言"
+    },
+    {
+      "module": "src/console-routes/console-routes-knowledge.js",
+      "line": 156,
+      "from": "||",
+      "to": "&&",
+      "why": "摘要镜像失败的日志文案 `(e?.message || e)`，与 gateways-keys:53 同款：Error 的 String() 已含 message，&& 版本观测不到差异"
+    },
+    {
+      "module": "src/console-routes/console-routes-knowledge.js",
+      "line": 159,
+      "from": "||",
+      "to": "&&",
+      "why": "`String(e?.message || e)` 是 400 响应里的错误文案；&& 版本对 Error 实例返回 e 本身，String(Error) 已含 message，客户端看到的内容不变"
+    },
+    {
+      "module": "src/console-routes/console-routes-emotion-console.js",
+      "line": 28,
+      "from": "&&",
+      "to": "||",
+      "why": "`(j && j.conversations && j.conversations.self) || null` 改成 ||：唯一能分叉的输入是 conversations 为真但 self 为空，此时 || 版把整个 conversations 对象当成 self。下游只用 self.emotions / self.history / self.outreachByPeer / self.updatedAt，这些都从该对象上取不到（值是 undefined），与 self=null 走的是同一条兜底路径，payload 完全一致"
+    },
+    {
+      "module": "src/console-routes/console-routes-emotion-console.js",
+      "line": 63,
+      "from": "||",
+      "to": "&&",
+      "why": "`m.mood.updatedAt || 0` 改 &&：mood 为 null 时 && 得 null、|| 得 null，都再被外层 `|| 0` 归零；updatedAt 为 0 时两种写法都返回 0。只有当 updatedAt 是非空字符串等真值时才有差，而该字段由 SQLite 写成整数，不可构造"
+    },
+    {
+      "module": "src/bridge-pure.js",
+      "line": 150,
+      "from": "<",
+      "to": "<=",
+      "why": "`s === best.to && i < best.index` 是平局取小下标：循环里 i 单调递增，best.index 必定是先前某轮已处理过的 i，i 与 best.index 永不相等（同一轮不会重复处理），所以 `<` 与 `<=` 对任何可达输入同值"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-config.js",
+      "line": 43,
+      "from": "&&",
+      "to": "||",
+      "why": "`residentIn !== undefined && (null/非对象/数组)` 改 || 后，residentIn 为 undefined 时也会进回落分支；但此时 merged.wake.resident 只可能等于 current.wake.resident（上一行浅合并的产物），于是 delete 一个不存在的键或赋回原值，输出逐字节一致"
+    },
+    {
+      "module": "src/md-to-plain.js",
+      "line": 97,
+      "from": "&&",
+      "to": "||",
+      "why": "`first >= 0xd800 && first <= 0xdbff && second >= 0xdc00 && second <= 0xdfff` 的第一个 && 改成 || 后前半段恒真。但进入这一行（`cut <= 0`）只有一条路径：上一行 `if (code >= 0xd800 && code <= 0xdbff) cut -= 1` 把 cut 从 1 减到 0，那需要 `rest.charCodeAt(cut-1)` 即 `rest[0]` 落在高代理区。也就是说 first 在任何可达输入里必然是高代理，前半段原本就恒真，两版对任意输入同值"
+    },
+    {
+      "module": "src/social/social-wake-config.js",
+      "line": 32,
+      "from": "<",
+      "to": "<=",
+      "why": "`if (finiteMs < hardMin) finiteMs = hardMin` 的相等边界：finiteMs 恰好等于 hardMin 时，`<` 不赋值、`<=` 赋值成同一个 hardMin，两版结果同值，任何输入都观测不到差异"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-memory.js",
+      "line": 156,
+      "from": ">",
+      "to": ">=",
+      "why": "`if (impressionEntries.length > 50)` 相等边界：正好 50 条时 `>=` 只多排一次局部数组 impressionEntries，随后 `for (i < length - 50)` 循环 0 次，st.memberImpressions 一个键都没删，也没有顺序写回，输出不变"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-poke.js",
+      "line": 118,
+      "from": ">",
+      "to": ">=",
+      "why": "`if (st.sendTimes.length > 500) st.sendTimes = st.sendTimes.slice(-500)` 相等边界：正好 500 条时 slice(-500) 返回内容相同的副本，长度与元素都不变，只换了数组引用，状态文件序列化结果一致"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-wake.js",
+      "line": 48,
+      "from": "<",
+      "to": "<=",
+      "why": "`if (mt < t) t = mt` 的相等边界：mt === t 时 `<=` 把 t 赋成同一个值，赋值前后相等，两版同值"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-wake-config.js",
+      "line": 99,
+      "from": "<",
+      "to": "<=",
+      "why": "`if (minMs > 0 && clamped < Date.now() + minMs) clamped = Date.now() + minMs` 的相等边界：clamped 恰好等于 now+minMs 时 `<=` 赋的也是同一个表达式值，clamped 不变"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-wake-config.js",
+      "line": 78,
+      "from": "||",
+      "to": "&&",
+      "why": "`const maxMs = Number(cfg.socialV2?.wake?.sleepMaxMs) || 0` 改 && 后 maxMs 恒为 0，applySleepWindow 里跳过「压到 maxMs」那一步；但同一请求紧接着调 clampSleepWindow（本文件 92-102 行），它按同一份 cfg 再读一次 sleepMaxMs 并 clamp 最终 sleepUntil，双保险把上限兜住，落盘值一致（已用 sleepMs=3600000 + sleepMaxMs=600000 实测两版同为约 600000ms）"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-legacy.js",
+      "line": 112,
+      "from": ">",
+      "to": ">=",
+      "why": "`if (Number(min) > Number(max))` 相等边界：min === max 时 `>=` 会交换两个相等的值，交换前后数组内容完全相同，下游读到的 min/max 同值"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-wait.js",
+      "line": 76,
+      "from": "&&",
+      "to": "||",
+      "why": "refundTurnWait 只在 L354 调用一次，而同一请求在 L310 必先用同一 leaseKey 执行 turnWaitCounts.set；唯一可能 delete 的 L379 在 L354 之后。因此 refund 执行时 rec 恒存在，`rec &&` 与 `rec ||` 走的是同一条 `rec.n -= 1` 路径，观察不到差别。"
+    },
+    {
+      "module": "src/console-routes/console-routes-social-wait.js",
+      "line": 260,
+      "from": "&&",
+      "to": "||",
+      "why": "第二分支要求 arrived 为真且 quiet 为假。但 arrived 只由 awaitMessagesWindow（L127-147）置真，它的内层循环以 `Date.now() - lastNewAt >= quietMs`（L136，同一个 quietPlan.quietMs）为退出条件；L366 的 quiet 用的也是 quietMs 与 lastNewAt，所以 arrived 为真时 quiet 必为真，第二分支恒不成立，timeout 实际等于 !arrived。"
+    }
+  ]
+}

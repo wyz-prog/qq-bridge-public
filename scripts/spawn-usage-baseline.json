@@ -1,0 +1,48 @@
+{
+  "note": "spawn-usage 基线：历史缺 windowsHide 的调用点兜底；shell:true 不豁免。新增缺隐藏须补 windowsHide。",
+  "updatedAt": "2026-12-19T18:32:43.461Z",
+  "entries": [
+    {
+      "file": "src/autonomous/autonomous-presence-input-lib.js",
+      "line": 48,
+      "call": "exec",
+      "kind": "no-hide"
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 164,
+      "call": "execFileSync",
+      "kind": "no-hide"
+    },
+    {
+      "file": "src/checkin-orchestrator.js",
+      "line": 28,
+      "call": "execFileSync",
+      "kind": "no-hide"
+    },
+    {
+      "file": "src/live/live-check.mjs",
+      "line": 276,
+      "call": "execFileSync",
+      "kind": "no-hide"
+    },
+    {
+      "file": "src/live/live-check.mjs",
+      "line": 291,
+      "call": "execFileSync",
+      "kind": "no-hide"
+    },
+    {
+      "file": "src/loomy-direct.js",
+      "line": 46,
+      "call": "execFileSync",
+      "kind": "no-hide"
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-tools-memes-voice.mjs",
+      "line": 322,
+      "call": "spawn",
+      "kind": "no-hide"
+    }
+  ]
+}

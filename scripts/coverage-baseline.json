@@ -1,0 +1,4645 @@
+{
+  "at": "2026-12-18T21:42:30.112Z",
+  "note": "覆盖率棘轮基线：line%/funcs% 逐文件只许涨不许跌；branchAvg 容差 0.5 个百分点；breadth.tested（受测文件数）只许涨。由 scripts/coverage-gate.mjs --update 生成。 ／ 2026-12-19 口径纠错：基线改为「本机与 CI 两侧可达值的较小者」（以 CI 实测为准）。原因：本机有 ~/.dsh 运行态与账号池，CI 干净检出对这些分支不可达，逐文件跌幅 50 个（最狠 bridge-lingxi-plugin-action 90.63→15.63、bridge-quota-probe-targets 69.81→9.43），基线高于 CI 能力就永远红。规矩：只允许因「环境不可达」下调，且必须把本机可达值留在 localMax 里，后续用测试桩补回来再抬。 ／ 2026-12-19 二次：owner-remind-dispatch 与 wake-learning 在 CI 两轮间又降（55.87→36.31 / 93.39→86.78），同一份代码两轮数字不同，先按低值立基；若第三轮继续跌就不是抖动，要查是不是新并入的测试改了模块加载路径。",
+  "testFiles": [
+    "scripts/test-console-static.mjs",
+    "scripts/test-md-to-plain.mjs",
+    "scripts/test-role-card.mjs",
+    "scripts/test-hardening.mjs",
+    "scripts/test-text-split.mjs",
+    "scripts/test-thought-harvest.mjs",
+    "scripts/test-stickers.mjs",
+    "scripts/test-sticker-store.mjs",
+    "scripts/test-slang-learn.mjs",
+    "scripts/test-accounts-claim-routes.mjs",
+    "scripts/test-console-routes-accounts-overview.mjs",
+    "scripts/test-model-prices.mjs",
+    "scripts/test-md-to-plain-edges.mjs",
+    "scripts/test-sticker-branches.mjs",
+    "scripts/test-model-prices-branches.mjs",
+    "scripts/test-slang-branches.mjs",
+    "scripts/test-thought-harvest-branches.mjs",
+    "scripts/test-role-card-edges.mjs",
+    "scripts/test-token-ledger-report.mjs",
+    "scripts/test-token-ledger-split.mjs",
+    "scripts/test-token-usage.mjs",
+    "scripts/test-bridge-pure-split.mjs",
+    "scripts/test-file-lock.mjs",
+    "scripts/test-small-pure.mjs",
+    "scripts/test-task-attribution.mjs",
+    "scripts/test-text-guards.mjs",
+    "scripts/test-message-segments.mjs",
+    "scripts/test-social-wake-routes.mjs",
+    "scripts/test-social-sticker-routes.mjs",
+    "scripts/test-social-media-routes.mjs",
+    "scripts/test-social-meme-routes.mjs",
+    "scripts/test-social-voice-face-routes.mjs",
+    "scripts/test-social-meme-make-routes.mjs",
+    "scripts/test-social-study-routes.mjs",
+    "scripts/test-social-life-routes.mjs",
+    "scripts/test-self-ledger-routes.mjs",
+    "scripts/test-diagnostics-routes.mjs",
+    "scripts/test-media-send-routes.mjs",
+    "scripts/test-social-send-gate.mjs",
+    "scripts/test-knowledge-routes.mjs",
+    "scripts/test-slang-routes.mjs",
+    "scripts/test-social-selfwake-routes.mjs",
+    "scripts/test-social-window-routes.mjs",
+    "scripts/test-initial-prompt-routes.mjs",
+    "scripts/test-stickers-admin-routes.mjs",
+    "scripts/test-emotion-console-routes.mjs",
+    "scripts/test-emotion-console-edges.mjs",
+    "scripts/test-probe-detect-routes.mjs",
+    "scripts/test-model-chain-routes.mjs",
+    "scripts/test-library-routes.mjs",
+    "scripts/test-role-preset-routes.mjs",
+    "scripts/test-owner-todo-routes.mjs",
+    "scripts/test-sessions-routes.mjs",
+    "scripts/test-autonomous-routes.mjs",
+    "scripts/test-slang-admin-routes.mjs",
+    "scripts/test-slang-id-routes.mjs",
+    "scripts/test-send-operator-routes.mjs",
+    "scripts/test-send-unified-routes.mjs",
+    "scripts/test-send-message-parse.mjs",
+    "scripts/test-plan-stamp.mjs",
+    "scripts/test-console-routes-social-wake-config.mjs",
+    "scripts/test-console-routes-social-wait.mjs",
+    "scripts/test-media-send-routes.mjs",
+    "scripts/test-console-routes-evolution.mjs",
+    "scripts/test-self.mjs",
+    "scripts/test-taste-capture.mjs",
+    "scripts/test-experience-split.mjs",
+    "scripts/test-experience-gc.mjs",
+    "scripts/test-console-routes-social-send-message.mjs",
+    "scripts/test-social-send-message-routes.mjs",
+    "scripts/test-lib-bridge-source.mjs",
+    "scripts/test-affinity-store.mjs",
+    "scripts/test-experience-metrics-direct.mjs",
+    "scripts/test-build-wake-prompt.mjs",
+    "scripts/test-butler-notify.mjs",
+    "scripts/test-butler-notify-desktop.mjs",
+    "scripts/test-wake-score.mjs",
+    "scripts/test-emotion-db.mjs",
+    "scripts/test-experience-feedback.mjs",
+    "scripts/test-emotion-veto.mjs",
+    "scripts/test-peer-emotion-state.mjs",
+    "scripts/test-affinity-axes.mjs",
+    "scripts/test-owner-todo.mjs",
+    "scripts/test-learning.mjs",
+    "scripts/test-person-model.mjs",
+    "scripts/test-experience-semantic.mjs",
+    "scripts/test-life-line.mjs",
+    "scripts/test-guide-lib.mjs",
+    "scripts/test-emotion-people.mjs",
+    "scripts/test-offline-rollup.mjs",
+    "scripts/test-diary-attribution.mjs",
+    "scripts/test-autonomous-interest.mjs",
+    "scripts/test-diary-single-book.mjs",
+    "scripts/test-console-routes-memory.mjs",
+    "scripts/test-tier-chat.mjs",
+    "scripts/test-memory-consolidate.mjs",
+    "scripts/test-autonomous-view.mjs",
+    "scripts/test-owner-commands.mjs",
+    "scripts/test-batch-132.mjs",
+    "scripts/test-batch-114.mjs",
+    "scripts/test-slim-layer3-memory.mjs",
+    "scripts/test-dsh-split.mjs",
+    "scripts/test-experience-inject.mjs",
+    "scripts/test-failure-classify.mjs",
+    "scripts/test-state-acl-unit.mjs",
+    "scripts/test-fns-store-unit.mjs",
+    "scripts/test-recover-switch-compaction-failure-unit.mjs",
+    "scripts/test-quota-tier-unit.mjs",
+    "scripts/test-plugin-session-chat-unit.mjs",
+    "scripts/test-stage-06b-wiring.mjs",
+    "scripts/test-stage-04b-wiring.mjs",
+    "scripts/test-session-maint-unit.mjs",
+    "scripts/test-dsh-endpoint-unit.mjs",
+    "scripts/test-tier-intimacy-units.mjs",
+    "scripts/test-wiring-batch2-units.mjs",
+    "scripts/test-wiring-batch3-units.mjs",
+    "scripts/test-wiring-batch4-units.mjs",
+    "scripts/test-wiring-batch5-units.mjs",
+    "scripts/test-wiring-batch6-units.mjs",
+    "scripts/test-wiring-batch7-units.mjs",
+    "scripts/test-wiring-batch8-units.mjs",
+    "scripts/test-quota-tier-deep.mjs",
+    "scripts/test-micro-factories-batch9.mjs",
+    "scripts/test-micro-factories-batch10.mjs",
+    "scripts/test-micro-factories-batch11.mjs",
+    "scripts/test-micro-factories-batch12.mjs",
+    "scripts/test-micro-factories-batch13.mjs",
+    "scripts/test-micro-factories-batch14.mjs",
+    "scripts/test-micro-factories-batch15.mjs",
+    "scripts/test-micro-factories-batch16.mjs",
+    "scripts/test-micro-factories-batch17.mjs",
+    "scripts/test-micro-factories-batch18.mjs",
+    "scripts/test-micro-factories-batch19.mjs",
+    "scripts/test-micro-factories-batch20.mjs",
+    "scripts/test-micro-factories-batch21.mjs",
+    "scripts/test-micro-factories-batch22.mjs",
+    "scripts/test-micro-factories-batch23.mjs",
+    "scripts/test-micro-factories-batch24.mjs",
+    "scripts/test-micro-factories-batch25.mjs",
+    "scripts/test-micro-factories-batch26.mjs",
+    "scripts/test-micro-factories-batch27.mjs",
+    "scripts/test-micro-factories-batch28.mjs",
+    "scripts/test-micro-factories-batch29.mjs",
+    "scripts/test-micro-factories-batch30.mjs",
+    "scripts/test-micro-factories-batch31.mjs",
+    "scripts/test-micro-factories-batch32.mjs",
+    "scripts/test-micro-factories-batch33.mjs",
+    "scripts/test-micro-factories-batch34.mjs",
+    "scripts/test-micro-factories-batch35.mjs",
+    "scripts/test-gate-guards.mjs",
+    "scripts/test-change-risk-gate.mjs",
+    "scripts/test-adr-audit.mjs",
+    "scripts/test-config-drift-guard.mjs",
+    "scripts/test-bulk-change-gate.mjs",
+    "scripts/test-hook-coverage-check.mjs",
+    "scripts/test-dsh-writes-gate.mjs",
+    "scripts/test-hedge-lint.mjs",
+    "scripts/test-cross-repo-gate.mjs"
+  ],
+  "whiteboxFiles": [
+    "scripts/test-audit-bridge.mjs"
+  ],
+  "branchAvg": 88.96,
+  "breadth": {
+    "tested": 889
+  },
+  "floors": {
+    "_src-all.mjs": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "absence-note.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "action-feedback.mjs": {
+      "line": 93.33,
+      "branch": 29.63,
+      "funcs": 50
+    },
+    "adr-audit.mjs": {
+      "line": 93.36,
+      "branch": 72.97,
+      "funcs": 84.62
+    },
+    "adr-index.mjs": {
+      "line": 60.66,
+      "branch": 55.56,
+      "funcs": 75
+    },
+    "affinity-axes.js": {
+      "line": 90.91,
+      "branch": 68.16,
+      "funcs": 86.21
+    },
+    "affinity-axis-selfeval.js": {
+      "line": 44.78,
+      "branch": 46.15,
+      "funcs": 26.32
+    },
+    "affinity-lib.js": {
+      "line": 93.17,
+      "branch": 90,
+      "funcs": 88.37
+    },
+    "affinity-semantic.js": {
+      "line": 29.26,
+      "branch": 100,
+      "funcs": 0
+    },
+    "affinity-shadow.js": {
+      "line": 45.14,
+      "branch": 63.64,
+      "funcs": 46.15
+    },
+    "ai-sent.js": {
+      "line": 69.89,
+      "branch": 40,
+      "funcs": 11.11
+    },
+    "app-state.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "artifact-lib.js": {
+      "line": 29.11,
+      "branch": 100,
+      "funcs": 0
+    },
+    "atomic-write-sync.js": {
+      "line": 71.19,
+      "branch": 100,
+      "funcs": 57.14
+    },
+    "atomic-write.js": {
+      "line": 45.25,
+      "branch": 100,
+      "funcs": 0
+    },
+    "audit-bridge-harness.mjs": {
+      "line": 91.41,
+      "branch": 64.63,
+      "funcs": 41.79
+    },
+    "audit-harness-context.mjs": {
+      "line": 87.17,
+      "branch": 100,
+      "funcs": 5.88
+    },
+    "audit-harness-glue.mjs": {
+      "line": 83.45,
+      "branch": 75,
+      "funcs": 27.78
+    },
+    "audit-harness-source.mjs": {
+      "line": 97.78,
+      "branch": 60,
+      "funcs": 100
+    },
+    "auto-viewed-image-lib.js": {
+      "line": 97.83,
+      "branch": 100,
+      "funcs": 100
+    },
+    "autonomous-arc-lib.js": {
+      "line": 48.91,
+      "branch": 100,
+      "funcs": 30
+    },
+    "autonomous-attention-lib.js": {
+      "line": 34.96,
+      "branch": 100,
+      "funcs": 0
+    },
+    "autonomous-audit-lib.js": {
+      "line": 96.58,
+      "branch": 100,
+      "funcs": 100
+    },
+    "autonomous-capability-lib.js": {
+      "line": 57.39,
+      "branch": 59.38,
+      "funcs": 43.48
+    },
+    "autonomous-clock-lib.js": {
+      "line": 39.44,
+      "branch": 100,
+      "funcs": 0
+    },
+    "autonomous-creative-lib.js": {
+      "line": 37.21,
+      "branch": 16,
+      "funcs": 20
+    },
+    "autonomous-exec-lib.js": {
+      "line": 53.15,
+      "branch": 33.96,
+      "funcs": 46.43
+    },
+    "autonomous-intent-lib.js": {
+      "line": 77.7,
+      "branch": 13.51,
+      "funcs": 44.44
+    },
+    "autonomous-interest-lib.js": {
+      "line": 56.41,
+      "branch": 100,
+      "funcs": 65.22
+    },
+    "autonomous-kill-lib.js": {
+      "line": 69.77,
+      "branch": 33.33,
+      "funcs": 50
+    },
+    "autonomous-permission-lib.js": {
+      "line": 28.36,
+      "branch": 100,
+      "funcs": 13.33
+    },
+    "autonomous-policy-lib.js": {
+      "line": 81.04,
+      "branch": 100,
+      "funcs": 82.35
+    },
+    "autonomous-regression-lib.js": {
+      "line": 21.51,
+      "branch": 100,
+      "funcs": 0
+    },
+    "autonomous-resource-lib.js": {
+      "line": 37.09,
+      "branch": 100,
+      "funcs": 40
+    },
+    "autonomous-view-lib.js": {
+      "line": 76.75,
+      "branch": 100,
+      "funcs": 75
+    },
+    "bailian-api.js": {
+      "line": 80.28,
+      "branch": 100,
+      "funcs": 72
+    },
+    "balance-guard.js": {
+      "line": 51.43,
+      "branch": 100,
+      "funcs": 14.29
+    },
+    "bond-stage-lib.js": {
+      "line": 53.9,
+      "branch": 75,
+      "funcs": 15.38
+    },
+    "bootstrap.js": {
+      "line": 71.21,
+      "branch": 87.5,
+      "funcs": 40
+    },
+    "bridge-absorb-pending-topic.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-accept-image-buffer.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-ack-meme-job-notices.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-ack-video-job-notices.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-adaptive-regulate-cfg.js": {
+      "line": 60,
+      "branch": 60,
+      "funcs": 66.67
+    },
+    "bridge-affinity-update.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-agent-token-in-grace.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-alias-categories-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-allow-slang-submit.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-append-feedback-entry.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-append-meme-to-index.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-append-recent-message.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-append-social-v2-poke.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-append-summary.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-append-tool-log.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-apply-healed-tokens.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-apply-pinned-chain.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-apply-repeat-guard-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-apply-session-title.js": {
+      "line": 90,
+      "branch": 80,
+      "funcs": 100
+    },
+    "bridge-apply-sticker-note-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-archive-recall-event.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-archive-retired-group-sessions.js": {
+      "line": 100,
+      "branch": 94.44,
+      "funcs": 100
+    },
+    "bridge-arm-pending-wake-drain-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-arm-pending-wake-lease.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-assert-group-member.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-assert-group-speakable.js": {
+      "line": 85,
+      "branch": 60,
+      "funcs": 66.67
+    },
+    "bridge-assert-outbound-audit-ok.js": {
+      "line": 82.61,
+      "branch": 60,
+      "funcs": 66.67
+    },
+    "bridge-attribute-failure-tier.js": {
+      "line": 90.91,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-audit-and-send.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-auto-promotion.js": {
+      "line": 49.54,
+      "branch": 27.27,
+      "funcs": 33.33
+    },
+    "bridge-auto-remember-viewed.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-auto-sleep-from-emotion-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-auto-viewed-desc.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-avoid-rate-limited-tier.js": {
+      "line": 55.93,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-avoid-saturated-tier.js": {
+      "line": 92.17,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-backup-tick.js": {
+      "line": 9.62,
+      "branch": 41.67,
+      "funcs": 0
+    },
+    "bridge-before-paid-chain.js": {
+      "line": 84.62,
+      "branch": 37.5,
+      "funcs": 50
+    },
+    "bridge-beg-cooldown-remain-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-begin-video-gif-job.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-affinity-nudge-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-batch-prompt.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-beg-hint-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-carry-over-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-chat-directory-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-closing-nudge-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-context-output-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-cross-chat-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-desk-brief-lines.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-desktop-hand-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-diary-night-prompt.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-emotion-read-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-face-nudge.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-intent-nudge-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-meme-nudge.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 88.89
+    },
+    "bridge-build-mind-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-pixel-grid-text.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-private-beg-hint-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-proactive-prompt.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-proactive-seed-block-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-qzone-nudge.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-roast-nudge-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-sdk-out-segments.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-self-closing-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-slang-meaning-map.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-soft-for-owner-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-taste-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-taste-nudge-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-time-sense-line.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-build-wake-reminder-prompt-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-bump-modal-usage.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-bump-probe-usage.js": {
+      "line": 17.86,
+      "branch": 75,
+      "funcs": 0
+    },
+    "bridge-busy-reason-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-cache-model-media.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-can-archive-superseded-private.js": {
+      "line": 95.83,
+      "branch": 23.08,
+      "funcs": 100
+    },
+    "bridge-can-receive-images.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-cancel-pending-entry.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-capture-send-guard.js": {
+      "line": 100,
+      "branch": 87.5,
+      "funcs": 100
+    },
+    "bridge-capture-taste-from-self-text.js": {
+      "line": 87.1,
+      "branch": 30,
+      "funcs": 66.67
+    },
+    "bridge-carryover.js": {
+      "line": 100,
+      "branch": 78.05,
+      "funcs": 100
+    },
+    "bridge-catalog-tier-can-see-images.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-chain-advance.js": {
+      "line": 95.2,
+      "branch": 75,
+      "funcs": 100
+    },
+    "bridge-chain-context-room.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-chain-index-for-context.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-chain-policy.js": {
+      "line": 100,
+      "branch": 55.17,
+      "funcs": 66.67
+    },
+    "bridge-chain-resolve.js": {
+      "line": 60.71,
+      "branch": 64.29,
+      "funcs": 21.05
+    },
+    "bridge-chat-model-ensure.js": {
+      "line": 84.09,
+      "branch": 34.48,
+      "funcs": 100
+    },
+    "bridge-clamp-kind-ceiling.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-clean-outbound.js": {
+      "line": 76.09,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-cleanup-social-for-mode-change.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-clear-all-social-v2-timers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-clear-social-v2-timers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-closing-tools.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-collect-sticker-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-compaction-guard-cfg.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-compaction-trigger-tokens.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-compute-promotion-candidates.js": {
+      "line": 49.09,
+      "branch": 33.33,
+      "funcs": 66.67
+    },
+    "bridge-concurrency-snapshot.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-config-reload.js": {
+      "line": 98.23,
+      "branch": 100,
+      "funcs": 80
+    },
+    "bridge-confirmed-slang-list-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-consume-appraisal-tag.js": {
+      "line": 72.41,
+      "branch": 25,
+      "funcs": 66.67
+    },
+    "bridge-cool-down-tier.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-count-other-usable-tiers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-current-context-tokens.js": {
+      "line": 66,
+      "branch": 21.43,
+      "funcs": 66.67
+    },
+    "bridge-current-role-hint-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-decide-wake-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-deliver-generated-image-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-deliver-prompt-now.js": {
+      "line": 49.22,
+      "branch": 12.12,
+      "funcs": 27.27
+    },
+    "bridge-delivery-failure.js": {
+      "line": 49.21,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-describe-animated-for-model.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-describe-image-via-agnes.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-describe-video-via-agnes.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-desktop-picker-status.js": {
+      "line": 73.68,
+      "branch": 16.67,
+      "funcs": 100
+    },
+    "bridge-detect-manual-model-change.js": {
+      "line": 72.73,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-diary-wake.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-drain-desktop-tier-events.js": {
+      "line": 100,
+      "branch": 70.97,
+      "funcs": 100
+    },
+    "bridge-drain-pending-wake-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-drop-sticky-session.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-dsh-resync.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-dynamic-catalog-groups.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-emotion-proactive-factor-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-enqueue-pending-wake-reason-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-ensure-face-table-ready-sync.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-ensure-generated-index-loaded.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-ensure-slang-learner-session.js": {
+      "line": 53.23,
+      "branch": 27.27,
+      "funcs": 100
+    },
+    "bridge-ensure-turn-model.js": {
+      "line": 98.73,
+      "branch": 82.14,
+      "funcs": 100
+    },
+    "bridge-ensure-wakeable-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-enter-active.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-evaluate-outreach-gate.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-evaluate-upgrade-all.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-experience-inject.js": {
+      "line": 98.27,
+      "branch": 100,
+      "funcs": 78.57
+    },
+    "bridge-expired-limited-free-tiers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-extract-image-urls-from-html.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-feed-slang-window.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-fetch-face-media.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-fetch-model-catalog.js": {
+      "line": 78.95,
+      "branch": 75,
+      "funcs": 100
+    },
+    "bridge-fetch-peer-display-name.js": {
+      "line": 86.84,
+      "branch": 35.71,
+      "funcs": 100
+    },
+    "bridge-file-budget-check.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-file-cfg.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-file-send.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 80
+    },
+    "bridge-find-legacy-superseded-sessions.js": {
+      "line": 10.64,
+      "branch": 43.75,
+      "funcs": 0
+    },
+    "bridge-find-local-reply-info.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-find-message-media.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-find-orphan-machine-sessions.js": {
+      "line": 10,
+      "branch": 67.74,
+      "funcs": 0
+    },
+    "bridge-find-superseded-bridge-sessions.js": {
+      "line": 100,
+      "branch": 79.31,
+      "funcs": 100
+    },
+    "bridge-flush-butler-notification.js": {
+      "line": 100,
+      "branch": 86.21,
+      "funcs": 100
+    },
+    "bridge-flush-permission-notifications.js": {
+      "line": 100,
+      "branch": 84.62,
+      "funcs": 100
+    },
+    "bridge-flush-summaries.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-flush-tool-auth-pending.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-fns-ledger.js": {
+      "line": 21.56,
+      "branch": 56,
+      "funcs": 20.45
+    },
+    "bridge-fns-store.js": {
+      "line": 60.83,
+      "branch": 66.67,
+      "funcs": 75
+    },
+    "bridge-followup.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-force-break-stuck-turn.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-forget-conversation-caches.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-format-initial-prompt-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-format-participation-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-fresh-angle.js": {
+      "line": 94.96,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-gateway-acquire.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-gateway-limits.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-get-social-v2-state.js": {
+      "line": 93.75,
+      "branch": 80,
+      "funcs": 100
+    },
+    "bridge-get-sticker-image-data.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-gif-generate.js": {
+      "line": 5.15,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-grant-desktop-lease.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-group-budget-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-group-budget-send-error.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-handle-pending-answer.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-handle-tool-auth-command.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-handle-tool-auth-verdict.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-harvest-into-state-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-heal-token-if-stale.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-health-snapshot.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-hide-archived-projection.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-history-normalize.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-image-agnes.js": {
+      "line": 98.81,
+      "branch": 100,
+      "funcs": 75
+    },
+    "bridge-image-text.js": {
+      "line": 97.9,
+      "branch": 75,
+      "funcs": 100
+    },
+    "bridge-imports-06c.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-imports-08.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-incoming-handler.js": {
+      "line": 1.01,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-inspect-send-file.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-intimacy-detail-of-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-invalidate-slang-learner-session.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-io-utils.js": {
+      "line": 55.37,
+      "branch": 75.24,
+      "funcs": 40
+    },
+    "bridge-is-balance-stopped.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-conversation-busy-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-direct-address.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-duplicate-inbound.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-model-paused.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-must-reply-text.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-quote-target-self.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-safe-local-media-path.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-tier-hard-fail.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-tier-quarantined.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-is-tier-quota-exhausted.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-islands-core.js": {
+      "line": 81.41,
+      "branch": 100,
+      "funcs": 44.44
+    },
+    "bridge-islands-peel-1.js": {
+      "line": 20.66,
+      "branch": 30,
+      "funcs": 14.29
+    },
+    "bridge-islands-peel-2.js": {
+      "line": 47.17,
+      "branch": 100,
+      "funcs": 13.04
+    },
+    "bridge-issue-tool-token.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-kick-mind-web-search.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-kind-ceiling-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-last-qzone-post-at.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-last-routed-model.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-lingxi-basic-headers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-lingxi-plugin-action.js": {
+      "line": 15.63,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-lingxi-probe.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-list-group-members-for-at.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-live-credit-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-load-agent-token-grace.js": {
+      "line": 75.86,
+      "branch": 50,
+      "funcs": 100
+    },
+    "bridge-load-compaction-policies.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-load-config.js": {
+      "line": 99.14,
+      "branch": 14.29,
+      "funcs": 100
+    },
+    "bridge-load-initial-prompts.js": {
+      "line": 48.33,
+      "branch": 33.33,
+      "funcs": 100
+    },
+    "bridge-load-manual-pins.js": {
+      "line": 92.86,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-load-meme-index.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-load-quota-monitor-state.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-log-session-pick-shadow.js": {
+      "line": 100,
+      "branch": 30,
+      "funcs": 100
+    },
+    "bridge-log.js": {
+      "line": 87.36,
+      "branch": 50,
+      "funcs": 100
+    },
+    "bridge-main-tables.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-maintain-pool-ledger.js": {
+      "line": 100,
+      "branch": 86.36,
+      "funcs": 85.71
+    },
+    "bridge-mark-retired-session-title.js": {
+      "line": 92.59,
+      "branch": 50,
+      "funcs": 100
+    },
+    "bridge-mark-stable-inject-dirty.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-maybe-queue-slang-extraction.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-maybe-restore-model-chain.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-maybe-rotate-before-compaction.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-maybe-schedule-morning-ritual.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-media-fetch.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-media-hint-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-media-list.js": {
+      "line": 95.28,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-meme-context.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-meme-fetch.js": {
+      "line": 91.06,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-meme-persist.js": {
+      "line": 98.41,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-meme-public-view.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-meme.js": {
+      "line": 97.2,
+      "branch": 83.56,
+      "funcs": 100
+    },
+    "bridge-memory-decay-sweep.js": {
+      "line": 89.19,
+      "branch": 37.5,
+      "funcs": 100
+    },
+    "bridge-memory-flow.js": {
+      "line": 5.03,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-memory-format.js": {
+      "line": 87.1,
+      "branch": 85.94,
+      "funcs": 100
+    },
+    "bridge-merge-message-wake-reason-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-modal-quota-state.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-mode-preset.js": {
+      "line": 75,
+      "branch": 61.54,
+      "funcs": 100
+    },
+    "bridge-model-applier.js": {
+      "line": 78.18,
+      "branch": 57.89,
+      "funcs": 100
+    },
+    "bridge-model-chain-index-of.js": {
+      "line": 80.95,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-model-chain-state.js": {
+      "line": 23.17,
+      "branch": 18.18,
+      "funcs": 42.86
+    },
+    "bridge-model-failure.js": {
+      "line": 62.25,
+      "branch": 100,
+      "funcs": 42.86
+    },
+    "bridge-model-picker-snapshot.js": {
+      "line": 83.84,
+      "branch": 100,
+      "funcs": 75
+    },
+    "bridge-note-pending-wake-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-note-reactive-failure.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-note-slang-research-failure.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-notify-owner-outbound-blocked.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-office-ace-live-credits.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-office-ace-session-value.js": {
+      "line": 11.11,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-oldest-pending-wake-at-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-onebot-delete-message.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-onebot-http-action.js": {
+      "line": 89.29,
+      "branch": 42.86,
+      "funcs": 66.67
+    },
+    "bridge-onebot-image.js": {
+      "line": 96,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-onebot-outgoing.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 87.5
+    },
+    "bridge-onebot-send.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 60
+    },
+    "bridge-other-failure-keys-of.js": {
+      "line": 71.43,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-outreach-gate.js": {
+      "line": 42.86,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-outreach-note-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-own-private-key-set.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-owner-commands.js": {
+      "line": 99.34,
+      "branch": 100,
+      "funcs": 57.14
+    },
+    "bridge-park-on-all-failed.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-pause-model-until-tomorrow.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-persist-turn-starts.js": {
+      "line": 100,
+      "branch": 50,
+      "funcs": 75
+    },
+    "bridge-person-hint-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-pick-bigger-window-tier.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-pick-downgrade-tier.js": {
+      "line": 97.14,
+      "branch": 100,
+      "funcs": 80
+    },
+    "bridge-plan-stable-dedup.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-plugin-proxy-health-load.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-plugin-proxy-health-save.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-plugin-proxy-mark-fail.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-plugin-proxy-mark-ok.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-plugin-proxy-workspace.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-plugin-session-chat.js": {
+      "line": 67.92,
+      "branch": 100,
+      "funcs": 71.43
+    },
+    "bridge-poke-notice.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-poll-snowluma-status.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-private-batch-window-ms.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-private-turn-watchdog-tick.js": {
+      "line": 38.89,
+      "branch": 29.73,
+      "funcs": 40
+    },
+    "bridge-proactive-check.js": {
+      "line": 97.83,
+      "branch": 71.67,
+      "funcs": 66.67
+    },
+    "bridge-probe-dsh-port.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-probe-lingxi-once.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-probe-usage-once.js": {
+      "line": 10.2,
+      "branch": 69.23,
+      "funcs": 0
+    },
+    "bridge-process-prompt-queue.js": {
+      "line": 87.88,
+      "branch": 50,
+      "funcs": 100
+    },
+    "bridge-process-verdict.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-promotion-pick.js": {
+      "line": 100,
+      "branch": 92.68,
+      "funcs": 100
+    },
+    "bridge-promotion-policy-cfg.js": {
+      "line": 82.69,
+      "branch": 21.43,
+      "funcs": 40
+    },
+    "bridge-promotion-surplus-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-promotion-tier-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-provider-concurrency-limit.js": {
+      "line": 86.36,
+      "branch": 37.5,
+      "funcs": 100
+    },
+    "bridge-provider-from-error-type.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-provider-fully-uncallable.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-provider-load-snapshot.js": {
+      "line": 84.21,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-prune-generated-images.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-prune-group-member-name-cache.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-prune-media-cache.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-prune-meme-jobs.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-prune-reply-info-cache.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-prune-video-jobs.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-pure-utils-misc.js": {
+      "line": 74.45,
+      "branch": 70,
+      "funcs": 26.47
+    },
+    "bridge-pure-utils-more.js": {
+      "line": 40.93,
+      "branch": 100,
+      "funcs": 9.09
+    },
+    "bridge-pure-utils.js": {
+      "line": 34.41,
+      "branch": 100,
+      "funcs": 21.43
+    },
+    "bridge-pure.js": {
+      "line": 72.83,
+      "branch": 56.16,
+      "funcs": 70
+    },
+    "bridge-qoder-probe.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-quarantine-tier-until.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-query-group-mute-v2.js": {
+      "line": 77.78,
+      "branch": 15,
+      "funcs": 66.67
+    },
+    "bridge-quota-at-limit.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-quota-exhausted.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-quota-monitor.js": {
+      "line": 20.81,
+      "branch": 60.61,
+      "funcs": 18.18
+    },
+    "bridge-quota-probe-targets.js": {
+      "line": 9.43,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-quota-probe.js": {
+      "line": 15.89,
+      "branch": 75,
+      "funcs": 66.67
+    },
+    "bridge-quota-ratio-of.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-quota-start.js": {
+      "line": 64.58,
+      "branch": 54.55,
+      "funcs": 40
+    },
+    "bridge-quota-tier.js": {
+      "line": 95.67,
+      "branch": 87.86,
+      "funcs": 71.43
+    },
+    "bridge-raccoon-official-models.js": {
+      "line": 54.55,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-read-modal-video-config.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-read-pool-ledger.js": {
+      "line": 87.5,
+      "branch": 60,
+      "funcs": 100
+    },
+    "bridge-read-raccoon-credential.js": {
+      "line": 87.5,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-read-session-model.js": {
+      "line": 78.05,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-rebuild-in-flight-collector.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-recent-bad-count.js": {
+      "line": 72.22,
+      "branch": 60,
+      "funcs": 100
+    },
+    "bridge-reconcile-dynamic-tier.js": {
+      "line": 56.6,
+      "branch": 100,
+      "funcs": 28.57
+    },
+    "bridge-reconcile-session-policies.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-reconcile-session-titles.js": {
+      "line": 100,
+      "branch": 84.85,
+      "funcs": 100
+    },
+    "bridge-record-delivery-failure.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-intimacy-change-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-probe-health.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-relationship-signals.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-serve-success-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-session-snapshot.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-session-usage.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-tier-outcome.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-tool-call-axis.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-record-voice-sent-v2.js": {
+      "line": 100,
+      "branch": 60,
+      "funcs": 100
+    },
+    "bridge-record-wake-score-shadow.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-recover-prompt-overflow.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-recover-switch-compaction-failure.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-redact-sensitive.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-refresh-all-default-wake-configs-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-refresh-emotion-tier-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-refresh-group-mute-v2.js": {
+      "line": 84.38,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-refresh-mode.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-refresh-preset-list.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-register-pending.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 60
+    },
+    "bridge-relationship-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-release-daily-pause.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-release-tier-quarantine.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-repeat-wake.js": {
+      "line": 22.75,
+      "branch": 19.05,
+      "funcs": 25
+    },
+    "bridge-reply-check-skip-reason-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-reply-info.js": {
+      "line": 94.83,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "bridge-reply-timing-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-report-snowluma-health.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-reserved2-inbound.js": {
+      "line": 11.33,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-resident-rules-active.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-at-target-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-file-path-for-operator.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-file-path-for-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-group-member-name.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-meme-file.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-model-chain.js": {
+      "line": 83.02,
+      "branch": 64.29,
+      "funcs": 66.67
+    },
+    "bridge-resolve-preset-name.js": {
+      "line": 80.77,
+      "branch": 58.33,
+      "funcs": 100
+    },
+    "bridge-resolve-quarantine-scope.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-ref-image-from-message.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-reply-target-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-speak-emotion.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-resolve-voice-path-for-operator.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-restore-meme-jobs-on-boot.js": {
+      "line": 100,
+      "branch": 97.14,
+      "funcs": 100
+    },
+    "bridge-restore-video-jobs-on-boot.js": {
+      "line": 100,
+      "branch": 89.66,
+      "funcs": 100
+    },
+    "bridge-revalidate-chain-cursors.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-role-hint-for-mode.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-role-hint.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-role-raw-content.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-rollback-read-state-if-no-reply-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-room-token-block.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-room-token-keys.js": {
+      "line": 100,
+      "branch": 50,
+      "funcs": 100
+    },
+    "bridge-rotate-for-window-shrink.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-router-v1-headers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-run-meme-job-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-run-pending-retire.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-run-slang-research-batch.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-run-slang-research.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-sanitize-meme-slug.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-sanitize-tool-args.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-agent-token-grace.js": {
+      "line": 92.31,
+      "branch": 60,
+      "funcs": 100
+    },
+    "bridge-save-generated-index.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-initial-prompts.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-meme-jobs.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-meme-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-quota-monitor-state.js": {
+      "line": 12.5,
+      "branch": 33.33,
+      "funcs": 0
+    },
+    "bridge-save-send-ledger-soon.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-slang-store.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-save-social-v2-state.js": {
+      "line": 93.75,
+      "branch": 80,
+      "funcs": 100
+    },
+    "bridge-save-video-jobs.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-auto-promotion.js": {
+      "line": 96.88,
+      "branch": 50,
+      "funcs": 75
+    },
+    "bridge-schedule-capacity-retry.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-diary-audit.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-meme-index-rebuild.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-promotion-expiry.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-quota-probe.js": {
+      "line": 19.23,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-schedule-reply-check-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-session-rotate-before-compaction.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-schedule-social-reply.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-scope-cfg.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-search-memes.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-self-identity-text-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-send-burst.js": {
+      "line": 86.89,
+      "branch": 100,
+      "funcs": 83.33
+    },
+    "bridge-send-finalizer.js": {
+      "line": 47.89,
+      "branch": 100,
+      "funcs": 33.33
+    },
+    "bridge-send-generated-image-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-send-meme-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-send-messages.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-send-photo-file-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-send-text.js": {
+      "line": 69.39,
+      "branch": 42.86,
+      "funcs": 100
+    },
+    "bridge-send-voice-for-v2.js": {
+      "line": 70.69,
+      "branch": 73.33,
+      "funcs": 66.67
+    },
+    "bridge-sent-record.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-session-key-token-lines-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-session-model.js": {
+      "line": 39.51,
+      "branch": 27.27,
+      "funcs": 66.67
+    },
+    "bridge-session-retention-cfg.js": {
+      "line": 100,
+      "branch": 57.14,
+      "funcs": 100
+    },
+    "bridge-session-retire.js": {
+      "line": 98.7,
+      "branch": 30,
+      "funcs": 66.67
+    },
+    "bridge-session-sweep-cfg.js": {
+      "line": 100,
+      "branch": 57.14,
+      "funcs": 100
+    },
+    "bridge-session-sweep-tick.js": {
+      "line": 6.1,
+      "branch": 26.32,
+      "funcs": 0
+    },
+    "bridge-session.js": {
+      "line": 91.58,
+      "branch": 67.31,
+      "funcs": 70
+    },
+    "bridge-set-initial-prompt.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-set-manual-pin.js": {
+      "line": 77.42,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-setup-sleep-timer-v2.js": {
+      "line": 50,
+      "branch": 100,
+      "funcs": 40
+    },
+    "bridge-shield-inbound-prompt.js": {
+      "line": 87.5,
+      "branch": 75,
+      "funcs": 66.67
+    },
+    "bridge-should-describe-images.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-should-notice-delivery.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-slang-run.js": {
+      "line": 3.09,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-slang-session-purge.js": {
+      "line": 5.97,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-slideshow-gif.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-smart-regulate-cfg.js": {
+      "line": 90,
+      "branch": 50,
+      "funcs": 66.67
+    },
+    "bridge-smart-regulate.js": {
+      "line": 77.03,
+      "branch": 15.52,
+      "funcs": 57.14
+    },
+    "bridge-smooth-intimacy-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-snowluma-health-snapshot.js": {
+      "line": 84.09,
+      "branch": 42.86,
+      "funcs": 100
+    },
+    "bridge-social-legacy-inbound.js": {
+      "line": 10.36,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-social-load.js": {
+      "line": 36.69,
+      "branch": 44.44,
+      "funcs": 75
+    },
+    "bridge-social-loop.js": {
+      "line": 20.66,
+      "branch": 60,
+      "funcs": 25
+    },
+    "bridge-socialv2-state-serialize.js": {
+      "line": 97.48,
+      "branch": 9.38,
+      "funcs": 50
+    },
+    "bridge-socialv2-state-shape.js": {
+      "line": 8.65,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-source.mjs": {
+      "line": 100,
+      "branch": 93.75,
+      "funcs": 100
+    },
+    "bridge-speak-gate-block-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-stage-01.js": {
+      "line": 4.91,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-stage-01b.js": {
+      "line": 7.52,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-stage-02.js": {
+      "line": 88.34,
+      "branch": 65,
+      "funcs": 28.57
+    },
+    "bridge-stage-02b.js": {
+      "line": 81.58,
+      "branch": 71.05,
+      "funcs": 37.1
+    },
+    "bridge-stage-03.js": {
+      "line": 91.04,
+      "branch": 75,
+      "funcs": 28
+    },
+    "bridge-stage-03b.js": {
+      "line": 89.63,
+      "branch": 82.98,
+      "funcs": 45.71
+    },
+    "bridge-stage-04.js": {
+      "line": 89.55,
+      "branch": 75,
+      "funcs": 20.69
+    },
+    "bridge-stage-04b.js": {
+      "line": 89.57,
+      "branch": 84.44,
+      "funcs": 58.54
+    },
+    "bridge-stage-05.js": {
+      "line": 86.54,
+      "branch": 57.5,
+      "funcs": 50
+    },
+    "bridge-stage-06.js": {
+      "line": 78.64,
+      "branch": 72.73,
+      "funcs": 28.57
+    },
+    "bridge-stage-06b.js": {
+      "line": 52.2,
+      "branch": 70.83,
+      "funcs": 26.25
+    },
+    "bridge-stage-06c.js": {
+      "line": 66.48,
+      "branch": 65.52,
+      "funcs": 36.46
+    },
+    "bridge-stage-07.js": {
+      "line": 87.96,
+      "branch": 53.33,
+      "funcs": 34.69
+    },
+    "bridge-stage-07b.js": {
+      "line": 85.36,
+      "branch": 83.87,
+      "funcs": 40.38
+    },
+    "bridge-stage-08.js": {
+      "line": 83.31,
+      "branch": 62.3,
+      "funcs": 41.67
+    },
+    "bridge-stage-09.js": {
+      "line": 95.55,
+      "branch": 100,
+      "funcs": 14.29
+    },
+    "bridge-stage-10.js": {
+      "line": 78.07,
+      "branch": 16,
+      "funcs": 35
+    },
+    "bridge-stage-11.js": {
+      "line": 94.55,
+      "branch": 45.45,
+      "funcs": 33.33
+    },
+    "bridge-stage-12.js": {
+      "line": 100,
+      "branch": 27.27,
+      "funcs": 100
+    },
+    "bridge-stage-13.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-stage-14.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-stage-15.js": {
+      "line": 73.87,
+      "branch": 85.37,
+      "funcs": 36.25
+    },
+    "bridge-stage-16.js": {
+      "line": 73.42,
+      "branch": 81.82,
+      "funcs": 22.22
+    },
+    "bridge-stage-17.js": {
+      "line": 76.76,
+      "branch": 88.89,
+      "funcs": 14.29
+    },
+    "bridge-stale-unread-tick.js": {
+      "line": 7.69,
+      "branch": 18.18,
+      "funcs": 0
+    },
+    "bridge-start-backup-loop.js": {
+      "line": 88.46,
+      "branch": 75,
+      "funcs": 100
+    },
+    "bridge-start-diary-inbox.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-start-life-consolidation.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-start-memory-decay-loop.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-start-session-sweep-loop.js": {
+      "line": 100,
+      "branch": 94.12,
+      "funcs": 100
+    },
+    "bridge-start-snowluma-watch.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-start-stale-unread-loop.js": {
+      "line": 100,
+      "branch": 75,
+      "funcs": 100
+    },
+    "bridge-start-trae-keepalive.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-state.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-sticker-send.js": {
+      "line": 84.85,
+      "branch": 22.73,
+      "funcs": 80
+    },
+    "bridge-stop-retired-session-work.js": {
+      "line": 78.79,
+      "branch": 66.67,
+      "funcs": 100
+    },
+    "bridge-study-seed.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-suggest-quiet-ms-v2.js": {
+      "line": 95.65,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-summarize-and-delete-slang-session.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-sweep-orphan-machine-sessions.js": {
+      "line": 10.87,
+      "branch": 30,
+      "funcs": 0
+    },
+    "bridge-sweep-stale-slang-candidates.js": {
+      "line": 90.48,
+      "branch": 30,
+      "funcs": 50
+    },
+    "bridge-sweep-superseded-bridge-sessions.js": {
+      "line": 9.62,
+      "branch": 30,
+      "funcs": 0
+    },
+    "bridge-sync-room-token-file.js": {
+      "line": 94.83,
+      "branch": 77.27,
+      "funcs": 100
+    },
+    "bridge-sync-sticker-library.js": {
+      "line": 75.44,
+      "branch": 23.08,
+      "funcs": 100
+    },
+    "bridge-sync-token-to-file.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-take-meme-job-notices.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-take-video-job-notices.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-taste-cfg.js": {
+      "line": 100,
+      "branch": 60,
+      "funcs": 100
+    },
+    "bridge-taste-snapshot-for-prompt.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-text-hint-for.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-text-utils.js": {
+      "line": 50.86,
+      "branch": 100,
+      "funcs": 14.29
+    },
+    "bridge-tier-concurrency-limit.js": {
+      "line": 87.5,
+      "branch": 30,
+      "funcs": 100
+    },
+    "bridge-tier-load-snapshot.js": {
+      "line": 70.97,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-tighten-chain-rate.js": {
+      "line": 95.45,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-tighten-provider-concurrency.js": {
+      "line": 81.48,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-tighten-tier-concurrency.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-time-sense-cfg.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-to-model-media.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-today-feed.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-touch-collected-manifest.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-track-turn-event.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-trigger-active-duration-exit.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-try-open-beg-license.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-upgrade-target.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-usable-chain-tier-count.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-verify-file-uploaded-v2.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-verify-voice-message-sent.js": {
+      "line": 92.68,
+      "branch": 33.33,
+      "funcs": 75
+    },
+    "bridge-video-gif-job.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-video-gif-modal.js": {
+      "line": 93.39,
+      "branch": 100,
+      "funcs": 44.44
+    },
+    "bridge-video-gif-zhipu.js": {
+      "line": 7.89,
+      "branch": 100,
+      "funcs": 0
+    },
+    "bridge-vision-describe.js": {
+      "line": 98.95,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-vision-picker.js": {
+      "line": 58.46,
+      "branch": 20,
+      "funcs": 100
+    },
+    "bridge-vision-provider-excluded.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-vision-tier-fits-context.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-vision-tier-paid-allowed.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-vision-tier-picker.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-vision-worker.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-vision-wrapper-for.js": {
+      "line": 100,
+      "branch": 94.12,
+      "funcs": 100
+    },
+    "bridge-vision-wrapper.js": {
+      "line": 47.67,
+      "branch": 42.86,
+      "funcs": 100
+    },
+    "bridge-voice-budget-check.js": {
+      "line": 90.91,
+      "branch": 88.89,
+      "funcs": 100
+    },
+    "bridge-voice-cfg.js": {
+      "line": 100,
+      "branch": 27.27,
+      "funcs": 100
+    },
+    "bridge-voice-library.js": {
+      "line": 100,
+      "branch": 57.14,
+      "funcs": 100
+    },
+    "bridge-voice-path.js": {
+      "line": 100,
+      "branch": 84.38,
+      "funcs": 80
+    },
+    "bridge-voice-send.js": {
+      "line": 91.51,
+      "branch": 34.78,
+      "funcs": 80
+    },
+    "bridge-wait-learner-turn.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-wake-delivery.js": {
+      "line": 28.04,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-wake-prompt.js": {
+      "line": 83.23,
+      "branch": 100,
+      "funcs": 63.64
+    },
+    "bridge-wake-schedule.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 83.33
+    },
+    "bridge-wake-score-config.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-wake-send.js": {
+      "line": 81.66,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-wiring-01.js": {
+      "line": 96.47,
+      "branch": 100,
+      "funcs": 50
+    },
+    "bridge-with-face-images.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "bridge-with-slang-context.js": {
+      "line": 84.62,
+      "branch": 42.86,
+      "funcs": 100
+    },
+    "bridge-write-session-title-cache.js": {
+      "line": 100,
+      "branch": 42.86,
+      "funcs": 100
+    },
+    "bridge-write-tier-selection.js": {
+      "line": 90,
+      "branch": 83.33,
+      "funcs": 100
+    },
+    "bulk-change-gate.mjs": {
+      "line": 98.37,
+      "branch": 75,
+      "funcs": 100
+    },
+    "butler-notify.mjs": {
+      "line": 100,
+      "branch": 75.61,
+      "funcs": 70.59
+    },
+    "butler-trigger.js": {
+      "line": 64.79,
+      "branch": 40,
+      "funcs": 20
+    },
+    "chain-rate-limit.mjs": {
+      "line": 43.82,
+      "branch": 66.67,
+      "funcs": 31.25
+    },
+    "change-risk-gate.mjs": {
+      "line": 93.31,
+      "branch": 74.6,
+      "funcs": 96.3
+    },
+    "chat-day-archive.js": {
+      "line": 28.3,
+      "branch": 100,
+      "funcs": 0
+    },
+    "checkin-domains.js": {
+      "line": 51.92,
+      "branch": 100,
+      "funcs": 41.94
+    },
+    "checkin-orchestrator.js": {
+      "line": 25.42,
+      "branch": 100,
+      "funcs": 33.33
+    },
+    "closing-lib.js": {
+      "line": 50.75,
+      "branch": 100,
+      "funcs": 0
+    },
+    "config-drift-guard.mjs": {
+      "line": 100,
+      "branch": 85.37,
+      "funcs": 100
+    },
+    "config-selfheal.mjs": {
+      "line": 48.87,
+      "branch": 100,
+      "funcs": 50
+    },
+    "console-gateway-route.js": {
+      "line": 1.52,
+      "branch": 100,
+      "funcs": 0
+    },
+    "console-html-token-form.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-route-table.js": {
+      "line": 88.24,
+      "branch": 50.71,
+      "funcs": 11.11
+    },
+    "console-routes-accounts-claim.js": {
+      "line": 97.98,
+      "branch": 71.68,
+      "funcs": 93.02
+    },
+    "console-routes-accounts-overview.js": {
+      "line": 91.35,
+      "branch": 62.14,
+      "funcs": 80.95
+    },
+    "console-routes-album.js": {
+      "line": 31.91,
+      "branch": 60,
+      "funcs": 28.57
+    },
+    "console-routes-autonomous.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-bridge-config.js": {
+      "line": 55.75,
+      "branch": 47.83,
+      "funcs": 37.5
+    },
+    "console-routes-butler.js": {
+      "line": 45.45,
+      "branch": 66.67,
+      "funcs": 66.67
+    },
+    "console-routes-console-admin.js": {
+      "line": 38.37,
+      "branch": 100,
+      "funcs": 4.55
+    },
+    "console-routes-diagnostics.js": {
+      "line": 94.32,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-diary.js": {
+      "line": 56.25,
+      "branch": 50,
+      "funcs": 100
+    },
+    "console-routes-emotion-console.js": {
+      "line": 97.98,
+      "branch": 100,
+      "funcs": 90.24
+    },
+    "console-routes-evolution.js": {
+      "line": 98.1,
+      "branch": 70.8,
+      "funcs": 89.09
+    },
+    "console-routes-initial-prompt.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-knowledge.js": {
+      "line": 99.38,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-library.js": {
+      "line": 95.22,
+      "branch": 100,
+      "funcs": 95
+    },
+    "console-routes-media-inspect.js": {
+      "line": 14.48,
+      "branch": 42.86,
+      "funcs": 50
+    },
+    "console-routes-media-send.js": {
+      "line": 96.84,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-model-chain.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 97.5
+    },
+    "console-routes-owner-todo.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-probe-detect.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-restart.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-role-preset.js": {
+      "line": 99,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-runtime-state.js": {
+      "line": 59.82,
+      "branch": 64,
+      "funcs": 71.43
+    },
+    "console-routes-self-ledger.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-send-operator.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-send-unified.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-session-lifecycle.js": {
+      "line": 62.98,
+      "branch": 20,
+      "funcs": 33.33
+    },
+    "console-routes-sessions.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-slang-admin.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 97.06
+    },
+    "console-routes-slang-ids.js": {
+      "line": 100,
+      "branch": 94.92,
+      "funcs": 100
+    },
+    "console-routes-slang.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 84.62
+    },
+    "console-routes-social-config.js": {
+      "line": 20.43,
+      "branch": 25,
+      "funcs": 16.67
+    },
+    "console-routes-social-legacy.js": {
+      "line": 45.76,
+      "branch": 18.75,
+      "funcs": 25
+    },
+    "console-routes-social-life.js": {
+      "line": 98.34,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-markread.js": {
+      "line": 44.87,
+      "branch": 100,
+      "funcs": 50
+    },
+    "console-routes-social-media.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 75
+    },
+    "console-routes-social-meme-make.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-memes.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-memory.js": {
+      "line": 96.2,
+      "branch": 80.36,
+      "funcs": 95
+    },
+    "console-routes-social-poke.js": {
+      "line": 36.08,
+      "branch": 10.71,
+      "funcs": 40
+    },
+    "console-routes-social-prompt.js": {
+      "line": 63.03,
+      "branch": 11.11,
+      "funcs": 25
+    },
+    "console-routes-social-read.js": {
+      "line": 55.08,
+      "branch": 100,
+      "funcs": 20
+    },
+    "console-routes-social-selfwake.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-send-burst.js": {
+      "line": 24.87,
+      "branch": 13.64,
+      "funcs": 28.57
+    },
+    "console-routes-social-send-message.js": {
+      "line": 100,
+      "branch": 93.37,
+      "funcs": 100
+    },
+    "console-routes-social-state.js": {
+      "line": 100,
+      "branch": 76.74,
+      "funcs": 100
+    },
+    "console-routes-social-stickers.js": {
+      "line": 97.94,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-study.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-v2-agent.js": {
+      "line": 98.14,
+      "branch": 12,
+      "funcs": 11.11
+    },
+    "console-routes-social-voice-face.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-wait.js": {
+      "line": 97.96,
+      "branch": 83.76,
+      "funcs": 96.15
+    },
+    "console-routes-social-wake-config.js": {
+      "line": 99.16,
+      "branch": 84.68,
+      "funcs": 92.86
+    },
+    "console-routes-social-wake.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-social-window.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-stickers-admin.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "console-routes-test-send.js": {
+      "line": 100,
+      "branch": 87.8,
+      "funcs": 100
+    },
+    "console-routes-trae-checkin.js": {
+      "line": 15.3,
+      "branch": 71.43,
+      "funcs": 28.57
+    },
+    "console-routes-trae-tasks.js": {
+      "line": 32.04,
+      "branch": 44.44,
+      "funcs": 13.33
+    },
+    "console-routes-whitelist.js": {
+      "line": 100,
+      "branch": 71.05,
+      "funcs": 100
+    },
+    "constitution-lib.js": {
+      "line": 58.55,
+      "branch": 100,
+      "funcs": 47.37
+    },
+    "context-lib.js": {
+      "line": 57.69,
+      "branch": 100,
+      "funcs": 0
+    },
+    "credit-guardian.mjs": {
+      "line": 37.42,
+      "branch": 100,
+      "funcs": 0
+    },
+    "credit-table.mjs": {
+      "line": 18.18,
+      "branch": 100,
+      "funcs": 0
+    },
+    "cross-repo-gate.mjs": {
+      "line": 73.29,
+      "branch": 65.91,
+      "funcs": 84.62
+    },
+    "daily-digest.js": {
+      "line": 98.92,
+      "branch": 100,
+      "funcs": 100
+    },
+    "deep-sleep-lib.js": {
+      "line": 75,
+      "branch": 100,
+      "funcs": 0
+    },
+    "delivery-queue.js": {
+      "line": 69.23,
+      "branch": 87.5,
+      "funcs": 33.33
+    },
+    "desire-lib.js": {
+      "line": 31.5,
+      "branch": 100,
+      "funcs": 0
+    },
+    "desk-brief-lib.js": {
+      "line": 59.63,
+      "branch": 100,
+      "funcs": 0
+    },
+    "diary-attribution-check.js": {
+      "line": 93.18,
+      "branch": 100,
+      "funcs": 92.11
+    },
+    "diary-material-sampler.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "disposer-registry.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "disposition-lib.js": {
+      "line": 60.53,
+      "branch": 100,
+      "funcs": 48
+    },
+    "doubao-checkin-schedule.mjs": {
+      "line": 53.94,
+      "branch": 100,
+      "funcs": 18.18
+    },
+    "dsh-client.js": {
+      "line": 25.75,
+      "branch": 62.5,
+      "funcs": 50
+    },
+    "dsh-credentials-lock-heal.js": {
+      "line": 48.28,
+      "branch": 100,
+      "funcs": 25
+    },
+    "dsh-endpoint.js": {
+      "line": 93.2,
+      "branch": 100,
+      "funcs": 76
+    },
+    "dsh-health-check.js": {
+      "line": 3,
+      "branch": 100,
+      "funcs": 0
+    },
+    "dsh-ledger-lock-heal.js": {
+      "line": 51.56,
+      "branch": 100,
+      "funcs": 25
+    },
+    "dsh-our-memory.js": {
+      "line": 46.5,
+      "branch": 100,
+      "funcs": 14.29
+    },
+    "dsh-outage.mjs": {
+      "line": 60.29,
+      "branch": 100,
+      "funcs": 0
+    },
+    "dsh-recall.js": {
+      "line": 32.8,
+      "branch": 100,
+      "funcs": 0
+    },
+    "dsh-request.js": {
+      "line": 70.59,
+      "branch": 100,
+      "funcs": 33.33
+    },
+    "dsh-snapshot.js": {
+      "line": 30.43,
+      "branch": 100,
+      "funcs": 0
+    },
+    "dsh-world-memory.js": {
+      "line": 44.3,
+      "branch": 50,
+      "funcs": 0
+    },
+    "dsh-writes-gate.mjs": {
+      "line": 86.67,
+      "branch": 69.05,
+      "funcs": 92.31
+    },
+    "dumate-credits.mjs": {
+      "line": 39.71,
+      "branch": 100,
+      "funcs": 0
+    },
+    "egress-guard-lib.js": {
+      "line": 69.68,
+      "branch": 100,
+      "funcs": 53.85
+    },
+    "emotion-appraisal.js": {
+      "line": 52,
+      "branch": 66.67,
+      "funcs": 37.5
+    },
+    "emotion-console-fixture.mjs": {
+      "line": 98.61,
+      "branch": 90.63,
+      "funcs": 100
+    },
+    "emotion-core.js": {
+      "line": 93.28,
+      "branch": 20.34,
+      "funcs": 63.16
+    },
+    "emotion-db.js": {
+      "line": 80.7,
+      "branch": 66.67,
+      "funcs": 76.47
+    },
+    "emotion-domain.js": {
+      "line": 0.92,
+      "branch": 100,
+      "funcs": 0
+    },
+    "emotion-fatigue.js": {
+      "line": 84.93,
+      "branch": 100,
+      "funcs": 86.96
+    },
+    "emotion-lib.js": {
+      "line": 71.76,
+      "branch": 100,
+      "funcs": 100
+    },
+    "emotion-modulation-lib.js": {
+      "line": 79.05,
+      "branch": 100,
+      "funcs": 44.44
+    },
+    "emotion-people.js": {
+      "line": 82.8,
+      "branch": 100,
+      "funcs": 80.65
+    },
+    "emotion-read-lib.js": {
+      "line": 61.6,
+      "branch": 100,
+      "funcs": 0
+    },
+    "emotion-semantic.js": {
+      "line": 53.16,
+      "branch": 87.5,
+      "funcs": 50
+    },
+    "emotion-store.js": {
+      "line": 52.16,
+      "branch": 50,
+      "funcs": 35
+    },
+    "emotion-tiers.js": {
+      "line": 89.83,
+      "branch": 100,
+      "funcs": 80
+    },
+    "experience-audit.js": {
+      "line": 30.26,
+      "branch": 100,
+      "funcs": 25
+    },
+    "experience-autoreflect.js": {
+      "line": 39.05,
+      "branch": 100,
+      "funcs": 18.18
+    },
+    "experience-bm25.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "experience-core.js": {
+      "line": 98.51,
+      "branch": 100,
+      "funcs": 100
+    },
+    "experience-corroboration.js": {
+      "line": 37.41,
+      "branch": 100,
+      "funcs": 0
+    },
+    "experience-feedback.js": {
+      "line": 99.34,
+      "branch": 100,
+      "funcs": 94.12
+    },
+    "experience-gc.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 89.83
+    },
+    "experience-lib.js": {
+      "line": 62.28,
+      "branch": 100,
+      "funcs": 36.96
+    },
+    "experience-metabolism.js": {
+      "line": 34.05,
+      "branch": 100,
+      "funcs": 20
+    },
+    "experience-metrics.js": {
+      "line": 92.49,
+      "branch": 100,
+      "funcs": 100
+    },
+    "experience-recall-nudge.js": {
+      "line": 44.53,
+      "branch": 100,
+      "funcs": 0
+    },
+    "experience-recall-usage.js": {
+      "line": 34.15,
+      "branch": 100,
+      "funcs": 0
+    },
+    "experience-refine.js": {
+      "line": 16.27,
+      "branch": 100,
+      "funcs": 16.67
+    },
+    "experience-scope-lib.js": {
+      "line": 69.57,
+      "branch": 100,
+      "funcs": 0
+    },
+    "experience-semantic.js": {
+      "line": 90,
+      "branch": 100,
+      "funcs": 84.38
+    },
+    "experience-store.js": {
+      "line": 81.31,
+      "branch": 100,
+      "funcs": 68.97
+    },
+    "experience-trust.js": {
+      "line": 34.36,
+      "branch": 100,
+      "funcs": 0
+    },
+    "experience-write-clash.js": {
+      "line": 40.98,
+      "branch": 100,
+      "funcs": 0
+    },
+    "expression-guard.js": {
+      "line": 64.26,
+      "branch": 100,
+      "funcs": 0
+    },
+    "faults.js": {
+      "line": 75,
+      "branch": 100,
+      "funcs": 16.67
+    },
+    "file-lock.mjs": {
+      "line": 90.7,
+      "branch": 53.33,
+      "funcs": 100
+    },
+    "followup-lib.js": {
+      "line": 50.6,
+      "branch": 100,
+      "funcs": 0
+    },
+    "food-bank.js": {
+      "line": 52.39,
+      "branch": 100,
+      "funcs": 15
+    },
+    "forward.js": {
+      "line": 19.37,
+      "branch": 100,
+      "funcs": 11.76
+    },
+    "gate-receipt.mjs": {
+      "line": 100,
+      "branch": 77.78,
+      "funcs": 100
+    },
+    "gate-slo.mjs": {
+      "line": 100,
+      "branch": 78.85,
+      "funcs": 100
+    },
+    "gateway-body-error.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "gateway-keys.js": {
+      "line": 96.43,
+      "branch": 100,
+      "funcs": 50
+    },
+    "gateway-routing.js": {
+      "line": 39.55,
+      "branch": 100,
+      "funcs": 0
+    },
+    "gateway-usage.js": {
+      "line": 57.01,
+      "branch": 100,
+      "funcs": 14.29
+    },
+    "group-budget.js": {
+      "line": 45.24,
+      "branch": 100,
+      "funcs": 9.09
+    },
+    "guide-lib.js": {
+      "line": 91.64,
+      "branch": 100,
+      "funcs": 92.86
+    },
+    "hedge-lint.mjs": {
+      "line": 56.9,
+      "branch": 82.14,
+      "funcs": 45
+    },
+    "history-catchup.js": {
+      "line": 41.08,
+      "branch": 100,
+      "funcs": 0
+    },
+    "home-life.js": {
+      "line": 97.59,
+      "branch": 100,
+      "funcs": 100
+    },
+    "hook-coverage-check.mjs": {
+      "line": 93.8,
+      "branch": 70.37,
+      "funcs": 100
+    },
+    "identity-echo.js": {
+      "line": 33.33,
+      "branch": 100,
+      "funcs": 0
+    },
+    "identity-guard.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "identity-snapshot-lib.js": {
+      "line": 97.03,
+      "branch": 100,
+      "funcs": 100
+    },
+    "image-describe-config.js": {
+      "line": 95.24,
+      "branch": 15.38,
+      "funcs": 50
+    },
+    "image-identity.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "impression-trait.js": {
+      "line": 47.67,
+      "branch": 100,
+      "funcs": 15.38
+    },
+    "intimacy-curve-lib.js": {
+      "line": 52.11,
+      "branch": 100,
+      "funcs": 0
+    },
+    "intimacy-emotion-lib.js": {
+      "line": 56.32,
+      "branch": 100,
+      "funcs": 0
+    },
+    "key-hint.js": {
+      "line": 54,
+      "branch": 100,
+      "funcs": 0
+    },
+    "late-note.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "learning-lib.js": {
+      "line": 98.52,
+      "branch": 100,
+      "funcs": 97.37
+    },
+    "lexicon-match.js": {
+      "line": 97.33,
+      "branch": 100,
+      "funcs": 80
+    },
+    "lib-exe.mjs": {
+      "line": 80,
+      "branch": 33.33,
+      "funcs": 0
+    },
+    "lib-memory-store.mjs": {
+      "line": 30.64,
+      "branch": 100,
+      "funcs": 0
+    },
+    "lib-owner-remind-queue.mjs": {
+      "line": 52.08,
+      "branch": 50,
+      "funcs": 0
+    },
+    "lib-pending-exec.mjs": {
+      "line": 82.42,
+      "branch": 41.67,
+      "funcs": 50
+    },
+    "lib-projcache-hide.mjs": {
+      "line": 56.98,
+      "branch": 100,
+      "funcs": 0
+    },
+    "lib-relations-graph.mjs": {
+      "line": 22.59,
+      "branch": 100,
+      "funcs": 0
+    },
+    "life-line-core.js": {
+      "line": 98.98,
+      "branch": 100,
+      "funcs": 100
+    },
+    "life-line-extract.js": {
+      "line": 93.12,
+      "branch": 100,
+      "funcs": 90.7
+    },
+    "life-line-lib.js": {
+      "line": 99.35,
+      "branch": 100,
+      "funcs": 87.88
+    },
+    "life-line-store.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "life-slice.js": {
+      "line": 96.39,
+      "branch": 100,
+      "funcs": 100
+    },
+    "local-usage.mjs": {
+      "line": 41.23,
+      "branch": 100,
+      "funcs": 0
+    },
+    "loomy-console-credit.mjs": {
+      "line": 40.74,
+      "branch": 100,
+      "funcs": 0
+    },
+    "loomy-direct.js": {
+      "line": 20,
+      "branch": 100,
+      "funcs": 0
+    },
+    "md-to-plain.js": {
+      "line": 100,
+      "branch": 86.54,
+      "funcs": 100
+    },
+    "media-normalize.js": {
+      "line": 29.69,
+      "branch": 100,
+      "funcs": 0
+    },
+    "meme-caption.js": {
+      "line": 70.99,
+      "branch": 20,
+      "funcs": 40
+    },
+    "memory-affect.js": {
+      "line": 49.52,
+      "branch": 100,
+      "funcs": 6.25
+    },
+    "memory-checkup-core.js": {
+      "line": 22.45,
+      "branch": 100,
+      "funcs": 0
+    },
+    "memory-consolidate-lib.js": {
+      "line": 81.27,
+      "branch": 100,
+      "funcs": 89.74
+    },
+    "memory-domain.js": {
+      "line": 57.78,
+      "branch": 100,
+      "funcs": 38.64
+    },
+    "memory-episode-store.mjs": {
+      "line": 34.6,
+      "branch": 100,
+      "funcs": 0
+    },
+    "memory-forgetting.js": {
+      "line": 68.24,
+      "branch": 49.06,
+      "funcs": 48
+    },
+    "memory-tiers.js": {
+      "line": 27.42,
+      "branch": 100,
+      "funcs": 0
+    },
+    "memory-validity-lib.js": {
+      "line": 89.62,
+      "branch": 100,
+      "funcs": 80
+    },
+    "message-aim.js": {
+      "line": 46.21,
+      "branch": 100,
+      "funcs": 0
+    },
+    "message-segments.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "mind-lib.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "mind-signals.js": {
+      "line": 52.46,
+      "branch": 100,
+      "funcs": 0
+    },
+    "mind-store.js": {
+      "line": 16.96,
+      "branch": 100,
+      "funcs": 4.76
+    },
+    "model-prices.js": {
+      "line": 100,
+      "branch": 87.13,
+      "funcs": 100
+    },
+    "ms-pool.js": {
+      "line": 30.66,
+      "branch": 46.67,
+      "funcs": 4.76
+    },
+    "mux-handle-tool-events.js": {
+      "line": 2.11,
+      "branch": 100,
+      "funcs": 0
+    },
+    "mux-handle-turn-end.js": {
+      "line": 0.6,
+      "branch": 100,
+      "funcs": 0
+    },
+    "mux-turn-end-completed.js": {
+      "line": 0.81,
+      "branch": 100,
+      "funcs": 0
+    },
+    "offline-rollup-lib.js": {
+      "line": 95.58,
+      "branch": 100,
+      "funcs": 97.06
+    },
+    "onebot-provider.js": {
+      "line": 37.36,
+      "branch": 100,
+      "funcs": 0
+    },
+    "onebot-ws.js": {
+      "line": 33.85,
+      "branch": 100,
+      "funcs": 0
+    },
+    "organic-lib.js": {
+      "line": 51.18,
+      "branch": 100,
+      "funcs": 0
+    },
+    "outbound-flush-queue.js": {
+      "line": 20,
+      "branch": 100,
+      "funcs": 50
+    },
+    "outbound-guard.js": {
+      "line": 78.78,
+      "branch": 100,
+      "funcs": 22.22
+    },
+    "outbound-shape.js": {
+      "line": 89.58,
+      "branch": 70,
+      "funcs": 66.67
+    },
+    "outgoing-text.mjs": {
+      "line": 52.38,
+      "branch": 100,
+      "funcs": 50
+    },
+    "owner-remind-dispatch.mjs": {
+      "line": 36.31,
+      "branch": 33.33,
+      "funcs": 25
+    },
+    "owner-reminder-lib.js": {
+      "line": 52.71,
+      "branch": 50,
+      "funcs": 12.5
+    },
+    "owner-todo-lib.js": {
+      "line": 91.13,
+      "branch": 100,
+      "funcs": 92
+    },
+    "owner-todo-triage.js": {
+      "line": 85.05,
+      "branch": 100,
+      "funcs": 85.71
+    },
+    "owner-todo.mjs": {
+      "line": 57.72,
+      "branch": 38.46,
+      "funcs": 50
+    },
+    "peer-emotion-state-lib.js": {
+      "line": 90.22,
+      "branch": 67.23,
+      "funcs": 82.61
+    },
+    "pending-topics.js": {
+      "line": 92.79,
+      "branch": 59.18,
+      "funcs": 77.78
+    },
+    "permission-lib.js": {
+      "line": 26.33,
+      "branch": 100,
+      "funcs": 0
+    },
+    "person-model-lib.mjs": {
+      "line": 94.41,
+      "branch": 66.67,
+      "funcs": 88.89
+    },
+    "persona-lib.js": {
+      "line": 30.04,
+      "branch": 100,
+      "funcs": 0
+    },
+    "pii-shield.js": {
+      "line": 47.9,
+      "branch": 100,
+      "funcs": 11.11
+    },
+    "plan-nudge.js": {
+      "line": 47.9,
+      "branch": 100,
+      "funcs": 0
+    },
+    "plan-recent.js": {
+      "line": 42.71,
+      "branch": 100,
+      "funcs": 0
+    },
+    "plan-shadow.js": {
+      "line": 24.34,
+      "branch": 100,
+      "funcs": 0
+    },
+    "plan-stamp.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "preset-prompt.js": {
+      "line": 44.59,
+      "branch": 100,
+      "funcs": 0
+    },
+    "presleep-gate.js": {
+      "line": 36.67,
+      "branch": 100,
+      "funcs": 0
+    },
+    "prompt-templates.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "pure-helpers.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "qq-face-lib.js": {
+      "line": 45.88,
+      "branch": 35,
+      "funcs": 28.57
+    },
+    "qq-model-view.js": {
+      "line": 25.62,
+      "branch": 100,
+      "funcs": 0
+    },
+    "quota-scope-policy.js": {
+      "line": 69.31,
+      "branch": 100,
+      "funcs": 50
+    },
+    "quote-data.js": {
+      "line": 84.62,
+      "branch": 33.33,
+      "funcs": 50
+    },
+    "quote-meta.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "raccoon-direct-chat.js": {
+      "line": 24.32,
+      "branch": 100,
+      "funcs": 0
+    },
+    "raccoon-risk-guard.js": {
+      "line": 31.5,
+      "branch": 100,
+      "funcs": 0
+    },
+    "raccoon-usage.mjs": {
+      "line": 43.48,
+      "branch": 100,
+      "funcs": 0
+    },
+    "raw-config.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "recall-archive.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "relation-stance-lib.js": {
+      "line": 66.27,
+      "branch": 100,
+      "funcs": 0
+    },
+    "relation-tiers.js": {
+      "line": 41.75,
+      "branch": 75,
+      "funcs": 31.25
+    },
+    "relationship-dynamics.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "relationship-lib.js": {
+      "line": 46.39,
+      "branch": 100,
+      "funcs": 0
+    },
+    "repeat-guard.js": {
+      "line": 66,
+      "branch": 100,
+      "funcs": 50
+    },
+    "repeat-text.js": {
+      "line": 73.39,
+      "branch": 100,
+      "funcs": 40
+    },
+    "reply-quality-fold-repeated.js": {
+      "line": 63.64,
+      "branch": 100,
+      "funcs": 16.67
+    },
+    "reply-quality.js": {
+      "line": 79.78,
+      "branch": 49.57,
+      "funcs": 60.71
+    },
+    "reply-text-format.js": {
+      "line": 56.36,
+      "branch": 100,
+      "funcs": 20
+    },
+    "roast-lib.js": {
+      "line": 80.11,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "role-card.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "runtime-event-bridge.mjs": {
+      "line": 35.35,
+      "branch": 100,
+      "funcs": 0
+    },
+    "runtime-event-log.mjs": {
+      "line": 64.86,
+      "branch": 50,
+      "funcs": 55.56
+    },
+    "rupture-lib.js": {
+      "line": 53.27,
+      "branch": 100,
+      "funcs": 0
+    },
+    "safe-fetch.js": {
+      "line": 21.71,
+      "branch": 100,
+      "funcs": 0
+    },
+    "scene-cards-lib.js": {
+      "line": 81.25,
+      "branch": 100,
+      "funcs": 0
+    },
+    "scene-diary.js": {
+      "line": 82.95,
+      "branch": 100,
+      "funcs": 73.68
+    },
+    "self-base.js": {
+      "line": 98.65,
+      "branch": 100,
+      "funcs": 100
+    },
+    "self-lib.js": {
+      "line": 97.72,
+      "branch": 100,
+      "funcs": 94.83
+    },
+    "self-spontaneous-lib.js": {
+      "line": 34.09,
+      "branch": 100,
+      "funcs": 0
+    },
+    "send-message-parse.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "send-voice-lib.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "sensitive.js": {
+      "line": 68.5,
+      "branch": 42.86,
+      "funcs": 33.33
+    },
+    "session-summary.js": {
+      "line": 18.36,
+      "branch": 100,
+      "funcs": 0
+    },
+    "shared-runtime-state-lib.js": {
+      "line": 37.58,
+      "branch": 100,
+      "funcs": 0
+    },
+    "shared-utils.js": {
+      "line": 78.02,
+      "branch": 71.43,
+      "funcs": 71.43
+    },
+    "slang-archive.js": {
+      "line": 22.13,
+      "branch": 100,
+      "funcs": 0
+    },
+    "slang-learner.js": {
+      "line": 99.38,
+      "branch": 83.1,
+      "funcs": 100
+    },
+    "slang-seed.js": {
+      "line": 42.24,
+      "branch": 100,
+      "funcs": 0
+    },
+    "sleep-reflect-lib.js": {
+      "line": 29.45,
+      "branch": 100,
+      "funcs": 0
+    },
+    "slideshow-video.js": {
+      "line": 25.34,
+      "branch": 100,
+      "funcs": 0
+    },
+    "snowluma-conn.js": {
+      "line": 30.49,
+      "branch": 100,
+      "funcs": 0
+    },
+    "social-media-domain.js": {
+      "line": 1.13,
+      "branch": 100,
+      "funcs": 0
+    },
+    "social-resident-prompt.js": {
+      "line": 43.82,
+      "branch": 100,
+      "funcs": 0
+    },
+    "social-send-gate.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "social-wake-config.js": {
+      "line": 62.96,
+      "branch": 100,
+      "funcs": 25
+    },
+    "social-wake-rules.js": {
+      "line": 55.92,
+      "branch": 100,
+      "funcs": 44.44
+    },
+    "soul-anchor-lib.js": {
+      "line": 65,
+      "branch": 100,
+      "funcs": 0
+    },
+    "state-acl.mjs": {
+      "line": 72.14,
+      "branch": 48.48,
+      "funcs": 88.89
+    },
+    "state-tx.js": {
+      "line": 42.68,
+      "branch": 100,
+      "funcs": 0
+    },
+    "sticker-lib.js": {
+      "line": 100,
+      "branch": 80.87,
+      "funcs": 100
+    },
+    "system-notice.js": {
+      "line": 87.84,
+      "branch": 100,
+      "funcs": 0
+    },
+    "task-attribution.js": {
+      "line": 96.3,
+      "branch": 100,
+      "funcs": 100
+    },
+    "task-attribution.mjs": {
+      "line": 65.06,
+      "branch": 25,
+      "funcs": 100
+    },
+    "taste-defaults.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "taste-lib.js": {
+      "line": 78.49,
+      "branch": 62.19,
+      "funcs": 60
+    },
+    "taste-meme.js": {
+      "line": 46.81,
+      "branch": 100,
+      "funcs": 25
+    },
+    "teleagent-checkin-schedule.mjs": {
+      "line": 78.16,
+      "branch": 100,
+      "funcs": 62.5
+    },
+    "text-guards.js": {
+      "line": 100,
+      "branch": 97.3,
+      "funcs": 100
+    },
+    "text-split.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "thought-harvest.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "tier-fail-breaker.js": {
+      "line": 75.45,
+      "branch": 100,
+      "funcs": 42.86
+    },
+    "tier-family-lib.js": {
+      "line": 55.93,
+      "branch": 100,
+      "funcs": 0
+    },
+    "tier-quality.js": {
+      "line": 50.7,
+      "branch": 66.67,
+      "funcs": 16.67
+    },
+    "tier-verifier.js": {
+      "line": 35.04,
+      "branch": 50,
+      "funcs": 21.43
+    },
+    "token-by-task.mjs": {
+      "line": 93.85,
+      "branch": 33.33,
+      "funcs": 75
+    },
+    "token-ledger-report.js": {
+      "line": 98.3,
+      "branch": 77.69,
+      "funcs": 100
+    },
+    "token-ledger-util.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "token-ledger.js": {
+      "line": 96.63,
+      "branch": 70.11,
+      "funcs": 93.1
+    },
+    "token-renew.js": {
+      "line": 64.06,
+      "branch": 100,
+      "funcs": 0
+    },
+    "topic-freshness.js": {
+      "line": 30.95,
+      "branch": 100,
+      "funcs": 0
+    },
+    "tts-edge.js": {
+      "line": 25.12,
+      "branch": 100,
+      "funcs": 0
+    },
+    "tts-text.js": {
+      "line": 27.99,
+      "branch": 100,
+      "funcs": 14.29
+    },
+    "turn-gate.js": {
+      "line": 19.44,
+      "branch": 100,
+      "funcs": 0
+    },
+    "v2-wait.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "video-frames.js": {
+      "line": 23.99,
+      "branch": 100,
+      "funcs": 0
+    },
+    "video-understand.js": {
+      "line": 13.55,
+      "branch": 100,
+      "funcs": 0
+    },
+    "viewed-image-memory-lib.js": {
+      "line": 41.62,
+      "branch": 100,
+      "funcs": 27.27
+    },
+    "vision-config.js": {
+      "line": 100,
+      "branch": 50,
+      "funcs": 100
+    },
+    "vision-prompts.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "vision-tier-backoff.js": {
+      "line": 55.21,
+      "branch": 100,
+      "funcs": 10
+    },
+    "vision-warm.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "voice-asr.js": {
+      "line": 33.29,
+      "branch": 50,
+      "funcs": 0
+    },
+    "voice-core.js": {
+      "line": 68.66,
+      "branch": 100,
+      "funcs": 62.07
+    },
+    "voice-tool-locator.mjs": {
+      "line": 97.01,
+      "branch": 80,
+      "funcs": 75
+    },
+    "wake-cooldown.js": {
+      "line": 73.02,
+      "branch": 100,
+      "funcs": 0
+    },
+    "wake-learning.js": {
+      "line": 86.78,
+      "branch": 100,
+      "funcs": 100
+    },
+    "wake-memory.js": {
+      "line": 45.59,
+      "branch": 100,
+      "funcs": 66.67
+    },
+    "wake-prompt-self.js": {
+      "line": 83.67,
+      "branch": 100,
+      "funcs": 77.78
+    },
+    "wake-score.js": {
+      "line": 100,
+      "branch": 100,
+      "funcs": 100
+    },
+    "wake-speech.js": {
+      "line": 40.63,
+      "branch": 100,
+      "funcs": 0
+    },
+    "wav-pause.js": {
+      "line": 20.73,
+      "branch": 100,
+      "funcs": 0
+    },
+    "web-content-guard.js": {
+      "line": 45.14,
+      "branch": 100,
+      "funcs": 0
+    },
+    "web-search.js": {
+      "line": 21.91,
+      "branch": 100,
+      "funcs": 0
+    }
+  },
+  "localMax": {
+    "audit-check-inventory.mjs": {
+      "line": 26.75,
+      "branch": 50,
+      "funcs": 0
+    },
+    "modelscope-checkin.mjs": {
+      "line": 75.24,
+      "branch": 33.73,
+      "funcs": 73.33
+    },
+    "ms-cdp.mjs": {
+      "line": 27.83,
+      "branch": 66.67,
+      "funcs": 0
+    },
+    "watchlist.mjs": {
+      "line": 34.49,
+      "branch": 55.65,
+      "funcs": 44.9
+    },
+    "workbuddy-checkin.mjs": {
+      "line": 79.14,
+      "branch": 36.17,
+      "funcs": 50
+    }
+  }
+}

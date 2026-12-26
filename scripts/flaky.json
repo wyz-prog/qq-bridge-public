@@ -1,0 +1,17 @@
+{
+  "note": "由 scripts/core-runner.mjs 维护：第一次失败、重试通过＝flaky。清空请手动改成 entries:[]。",
+  "entries": [
+    {
+      "cmd": "node --test scripts/test-slang-branches.mjs",
+      "count": 2,
+      "firstSeenAt": "2026-12-12T06:04:23.753Z",
+      "lastAt": "2026-12-17T06:24:39.561Z"
+    },
+    {
+      "cmd": "node scripts/test-coverage-breadth.mjs",
+      "count": 3,
+      "firstSeenAt": "2026-12-12T12:38:46.233Z",
+      "lastAt": "2026-12-14T04:42:30.420Z"
+    }
+  ]
+}

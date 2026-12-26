@@ -1,0 +1,480 @@
+{
+  "conversation": {
+    "attributedCost": 0.013155,
+    "buckets": {
+      "cacheHit": 6100,
+      "cacheMiss": 2300,
+      "cacheWrite": 0,
+      "output": 140,
+      "reasoning": 0
+    },
+    "byTier": {
+      "off": 0.013155,
+      "peak": 0
+    },
+    "cost": 0.013155,
+    "currency": "CNY",
+    "estimated": true,
+    "firstAt": 1796616002000,
+    "generatedAt": 1796626800000,
+    "key": "group:100",
+    "lastAt": 1796616005000,
+    "models": [
+      "deepseek-pro"
+    ],
+    "ok": true,
+    "sessionIds": [
+      "s1"
+    ],
+    "sessions": 1,
+    "steps": 3,
+    "symbol": "¥",
+    "turnLimit": 200,
+    "turns": [
+      {
+        "attempts": 1,
+        "buckets": {
+          "cacheHit": 2000,
+          "cacheMiss": 800,
+          "cacheWrite": 0,
+          "output": 40,
+          "reasoning": 0
+        },
+        "cost": 0.00444,
+        "endedAt": 1796616005000,
+        "key": "group:100",
+        "sessionId": "s1",
+        "startedAt": 1796616005000,
+        "steps": 1,
+        "tier": "off",
+        "turn": 2
+      },
+      {
+        "attempts": 0,
+        "buckets": {
+          "cacheHit": 4100,
+          "cacheMiss": 1500,
+          "cacheWrite": 0,
+          "output": 100,
+          "reasoning": 0
+        },
+        "cost": 0.008715,
+        "endedAt": 1796616003000,
+        "key": "group:100",
+        "model": "deepseek-pro",
+        "sessionId": "s1",
+        "startedAt": 1796616002000,
+        "steps": 2,
+        "tier": "off",
+        "turn": 1
+      }
+    ],
+    "unattributedCost": 0
+  },
+  "recent": [
+    {
+      "cacheHit": 0,
+      "cacheMiss": 60,
+      "cacheWrite": 0,
+      "cost": 0.000351,
+      "estimated": true,
+      "key": null,
+      "model": null,
+      "output": 6,
+      "provider": null,
+      "reasoning": 0,
+      "retry": 0,
+      "sessionId": "s3",
+      "step": 1,
+      "tier": "off",
+      "time": 1796616020000,
+      "tokens": 66,
+      "turn": 1
+    },
+    {
+      "cacheHit": 0,
+      "cacheMiss": 120,
+      "cacheWrite": 0,
+      "cost": 0.000675,
+      "estimated": true,
+      "key": "group:200",
+      "model": "gpt-mini",
+      "output": 10,
+      "provider": null,
+      "reasoning": 0,
+      "retry": 0,
+      "sessionId": "s2",
+      "step": 2,
+      "tier": "off",
+      "time": 1796616011000,
+      "tokens": 130,
+      "turn": 1
+    },
+    {
+      "cacheHit": 8000,
+      "cacheMiss": 5000,
+      "cacheWrite": 0,
+      "cost": 0.0264,
+      "estimated": true,
+      "key": "group:200",
+      "model": null,
+      "output": 200,
+      "provider": null,
+      "reasoning": 0,
+      "retry": 0,
+      "sessionId": "s2",
+      "step": 1,
+      "tier": "off",
+      "time": 1796616010000,
+      "tokens": 13200,
+      "turn": 1
+    },
+    {
+      "cacheHit": 2000,
+      "cacheMiss": 800,
+      "cacheWrite": 0,
+      "cost": 0.00444,
+      "estimated": true,
+      "key": "group:100",
+      "model": null,
+      "output": 40,
+      "provider": null,
+      "reasoning": 0,
+      "retry": 2,
+      "sessionId": "s1",
+      "step": 1,
+      "tier": "off",
+      "time": 1796616005000,
+      "tokens": 2840,
+      "turn": 2
+    },
+    {
+      "cacheHit": 100,
+      "cacheMiss": 300,
+      "cacheWrite": 0,
+      "cost": 0.001635,
+      "estimated": false,
+      "key": "group:100",
+      "model": "deepseek-pro",
+      "output": 20,
+      "provider": null,
+      "reasoning": 0,
+      "retry": 0,
+      "sessionId": "s1",
+      "step": 2,
+      "tier": "off",
+      "time": 1796616003000,
+      "tokens": 420,
+      "turn": 1
+    },
+    {
+      "cacheHit": 4000,
+      "cacheMiss": 1200,
+      "cacheWrite": 0,
+      "cost": 0.00708,
+      "estimated": true,
+      "key": "group:100",
+      "model": null,
+      "output": 80,
+      "provider": null,
+      "reasoning": 0,
+      "retry": 0,
+      "sessionId": "s1",
+      "step": 1,
+      "tier": "off",
+      "time": 1796616002000,
+      "tokens": 5280,
+      "turn": 1
+    }
+  ],
+  "series": {
+    "bucketMs": 7200000,
+    "buckets": [
+      {
+        "cacheHit": 0,
+        "cacheMiss": 0,
+        "cacheWrite": 0,
+        "cost": 0,
+        "keys": [],
+        "output": 0,
+        "steps": 0,
+        "t": 1796587200000,
+        "tier": "off",
+        "tokens": 0,
+        "turns": 0
+      },
+      {
+        "cacheHit": 0,
+        "cacheMiss": 0,
+        "cacheWrite": 0,
+        "cost": 0,
+        "keys": [],
+        "output": 0,
+        "steps": 0,
+        "t": 1796594400000,
+        "tier": "off",
+        "tokens": 0,
+        "turns": 0
+      },
+      {
+        "cacheHit": 0,
+        "cacheMiss": 0,
+        "cacheWrite": 0,
+        "cost": 0,
+        "keys": [],
+        "output": 0,
+        "steps": 0,
+        "t": 1796601600000,
+        "tier": "off",
+        "tokens": 0,
+        "turns": 0
+      },
+      {
+        "cacheHit": 0,
+        "cacheMiss": 0,
+        "cacheWrite": 0,
+        "cost": 0,
+        "keys": [],
+        "output": 0,
+        "steps": 0,
+        "t": 1796608800000,
+        "tier": "off",
+        "tokens": 0,
+        "turns": 0
+      },
+      {
+        "cacheHit": 14100,
+        "cacheMiss": 7480,
+        "cacheWrite": 0,
+        "cost": 0.040581,
+        "keys": [
+          "group:100",
+          "group:200"
+        ],
+        "output": 356,
+        "steps": 6,
+        "t": 1796616000000,
+        "tier": "off",
+        "tokens": 21936,
+        "turns": 4
+      },
+      {
+        "cacheHit": 0,
+        "cacheMiss": 0,
+        "cacheWrite": 0,
+        "cost": 0,
+        "keys": [],
+        "output": 0,
+        "steps": 0,
+        "t": 1796623200000,
+        "tier": "off",
+        "tokens": 0,
+        "turns": 0
+      }
+    ],
+    "busiest": {
+      "cost": 0.040581,
+      "t": 1796616000000,
+      "tokens": 21936
+    },
+    "countedSamples": 6,
+    "currency": "CNY",
+    "estimated": true,
+    "from": 1796587200000,
+    "generatedAt": 1796623200000,
+    "hours": 12,
+    "offChartCost": 0,
+    "offChartTokens": 0,
+    "ok": true,
+    "symbol": "¥",
+    "to": 1796630400000,
+    "totals": {
+      "cost": 0.040581,
+      "steps": 6,
+      "tokens": 21936,
+      "turns": 4
+    }
+  },
+  "stats": {
+    "baselines": 0,
+    "droppedLines": 0,
+    "file": "<TMP>/token-usage.jsonl",
+    "journalLines": 7,
+    "lastCompactedAt": 0,
+    "lastIngestAt": 1796626800000,
+    "maxLines": 20000,
+    "priceVersion": "golden-test",
+    "samples": 6,
+    "sessions": 3
+  },
+  "summary": {
+    "conversations": [
+      {
+        "attributedCost": 0.027075,
+        "buckets": {
+          "cacheHit": 8000,
+          "cacheMiss": 5120,
+          "cacheWrite": 0,
+          "output": 210,
+          "reasoning": 0
+        },
+        "byTier": {
+          "off": 0.027075,
+          "peak": 0
+        },
+        "cost": 0.027075,
+        "estimated": true,
+        "firstAt": 1796616010000,
+        "key": "group:200",
+        "lastAt": 1796616011000,
+        "models": [
+          "gpt-mini"
+        ],
+        "sessionIds": [
+          "s2"
+        ],
+        "sessions": 1,
+        "steps": 2,
+        "turns": 1,
+        "unattributedCost": 0
+      },
+      {
+        "attributedCost": 0.013155,
+        "buckets": {
+          "cacheHit": 6100,
+          "cacheMiss": 2300,
+          "cacheWrite": 0,
+          "output": 140,
+          "reasoning": 0
+        },
+        "byTier": {
+          "off": 0.013155,
+          "peak": 0
+        },
+        "cost": 0.013155,
+        "estimated": true,
+        "firstAt": 1796616002000,
+        "key": "group:100",
+        "lastAt": 1796616005000,
+        "models": [
+          "deepseek-pro"
+        ],
+        "sessionIds": [
+          "s1"
+        ],
+        "sessions": 1,
+        "steps": 3,
+        "turns": 2,
+        "unattributedCost": 0
+      },
+      {
+        "attributedCost": 0.000351,
+        "buckets": {
+          "cacheHit": 0,
+          "cacheMiss": 60,
+          "cacheWrite": 0,
+          "output": 6,
+          "reasoning": 0
+        },
+        "byTier": {
+          "off": 0.000351,
+          "peak": 0
+        },
+        "cost": 0.000351,
+        "estimated": true,
+        "firstAt": 1796616020000,
+        "key": "未归属:s3",
+        "lastAt": 1796616020000,
+        "models": [],
+        "sessionIds": [
+          "s3"
+        ],
+        "sessions": 1,
+        "steps": 1,
+        "turns": 1,
+        "unattributedCost": 0
+      }
+    ],
+    "currency": "CNY",
+    "generatedAt": 1796626800000,
+    "nowTier": {
+      "billing": "unknown",
+      "cacheHit": 0.15,
+      "cacheMiss": 4.5,
+      "cacheWrite": 4.5,
+      "currency": "CNY",
+      "estimated": true,
+      "label": "deepseek-pro(测试钉死)",
+      "model": "deepseek-pro",
+      "output": 13.5,
+      "symbol": "¥",
+      "tier": "off",
+      "tierLabel": "空闲时段",
+      "unit": 1000000
+    },
+    "ok": true,
+    "priceTable": {
+      "currency": "CNY",
+      "holidayCount": 3,
+      "models": {
+        "deepseek-pro": {
+          "label": "deepseek-pro(测试钉死)",
+          "off": {
+            "cacheHit": 0.15,
+            "cacheMiss": 4.5,
+            "cacheWrite": 4.5,
+            "output": 13.5
+          }
+        }
+      },
+      "peakMultiplier": 2,
+      "peakWeekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "peakWindows": [
+        [
+          9,
+          12
+        ],
+        [
+          14,
+          18
+        ]
+      ],
+      "symbol": "¥",
+      "unit": 1000000,
+      "version": "golden-test"
+    },
+    "priceVersion": "golden-test",
+    "symbol": "¥",
+    "totals": {
+      "attributedCost": 0.040581,
+      "avgCostPerStep": 0.006764,
+      "avgCostPerTurn": 0.010145,
+      "buckets": {
+        "cacheHit": 14100,
+        "cacheMiss": 7480,
+        "cacheWrite": 0,
+        "output": 356,
+        "reasoning": 0
+      },
+      "byTier": {
+        "off": 0.040581,
+        "peak": 0
+      },
+      "cacheHitRate": 0.653383,
+      "conversations": 3,
+      "cost": 0.040581,
+      "estimated": true,
+      "inputTokens": 21580,
+      "steps": 6,
+      "totalTokens": 21936,
+      "turns": 4,
+      "unattributedCost": 0
+    }
+  }
+}

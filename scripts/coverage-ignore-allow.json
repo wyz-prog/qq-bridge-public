@@ -1,0 +1,7 @@
+{
+  "_说明": "覆盖率豁免登记表：键是仓库相对路径，值是为什么这几行在 CI 里物理走不到。只有 Node 官方 node:coverage ignore next / c8 ignore next / istanbul ignore next 三种就地标注才需要登记；整文件排除和一整段 disable 会被 scripts/coverage-ignore-guard.mjs 直接拒。",
+  "allow": {
+    "src/bridge-stage-10.js": "世界补丁守卫的「脚本不存在就跳过」这三行：只有测试沙箱和裸检出会走，CI 检出里 scripts/patch-dsh-world-qq.mjs 存在、恒走 else，属于物理上覆盖不到的沙箱专属分支",
+    "src/bridge-stage-01b.js": "turn/start 里清 toolTurnRepeat 的那一行：白盒 harness 把 runStage01b 整段桩成 async () => false（scripts/audit-bridge-harness.mjs），CI 里这个函数体一行都不执行，所以 stage-01b 自身覆盖率只有 7.5%；这行加进去让行覆盖率 7.52→7.51 卡红（2026-12-21 run 50826089037）。同一段逻辑另有 scripts/test-tool-log-axis.mjs 用原文切片在沙箱里跑，行为有覆盖，只是 V8 归因回不到文件。根治方向：把这段轮次记账抽成独立模块直测，届时撤销本条登记"
+  }
+}
