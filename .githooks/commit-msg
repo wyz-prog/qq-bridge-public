@@ -1,0 +1,54 @@
+#!/bin/sh
+# commit-msg：守住「提交信息前缀」这一条纪律（2026-12-16 加）
+#
+# 为什么需要它：项目卡的「最近更新」已经切成全自动——由 kb-card-touch --auto-all 从
+# 当日提交生成，规则照 conventional-changelog-conventionalcommits 的 constants.js：
+# 只有 feat/feature/fix/perf/revert 进卡，docs/style/chore/refactor/test/build/ci 只报个数。
+# 也就是说：**提交前缀一崩，这套就瞎了**。没前缀的提交会落到「其他」或直接计入隐藏数，
+# 卡上会出现「只需看 git log，没有要记的」，而实际上改了不少东西。
+#
+# 设计取舍：2026-12-17 起改为「严格」——缺前缀直接拒绝。
+# 起因：卡上的「最近更新」已经完全靠提交生成，前缀缺失不再是"少一条记录"，是
+# 项目卡失真；提醒模式跑了 24 小时，实测仍有会话漏前缀，所以把它改成默认拒绝。
+# 逃生口保留两个：`KB_COMMIT_STRICT=0 git commit ...` 临时关一次，
+# 或 `git commit --no-verify`（后者会连整条 post 链一起跳过，慎用）。
+#
+# 合法 type 与 commitlint 的 type-enum 默认一致。
+set -u
+msgfile="${1:-}"
+[ -f "$msgfile" ] || exit 0
+subject=$(head -n 1 "$msgfile")
+
+# git 自己生成的、不该被这条规矩管的
+case "$subject" in
+  Merge*|Revert\ *|fixup!*|squash!*|amend!*|"") exit 0 ;;
+esac
+
+if printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([A-Za-z0-9._/-]+\))?!?: .+'; then
+  : # 前缀合规，继续往下走第二道（别在这里 exit，否则提交说明检查永远跑不到）
+else
+
+echo "" >&2
+echo "⚠ 提交信息缺 conventional 前缀：$subject" >&2
+echo "  项目卡是全自动从提交生成的，没前缀的提交会落到「其他」或直接消失。" >&2
+echo "  写法：feat(scope): 一句话 ｜ fix(scope): 一句话 ｜ chore: 一句话" >&2
+echo "  type 只能是：feat fix docs style refactor perf test build ci chore revert（加 ! 表示破坏性）" >&2
+if [ "${KB_COMMIT_STRICT:-1}" = "1" ]; then
+  echo "  严格模式已开（默认）：本次提交被拒。" >&2
+  echo "  确实要临时放行：KB_COMMIT_STRICT=0 git commit ..." >&2
+  exit 1
+fi
+echo "  KB_COMMIT_STRICT=0：本次提交被放行。" >&2
+fi
+
+# ── 第二道：提交说明里的模糊断言（2026-12-19，v5.118 加）──────────────
+# 提交说明是最容易被顺手写糊的一处：「我记得上次是这么修的」写进 git log 之后，
+# 半年后没人能核对。判据同 docs 里的模糊断言闸：要么写成确定句，要么带 ADR 编号/命令/链接/实测数字。
+# 复用同一个脚本的 --msg 模式（脚本本身在 pre-commit 里也跑，判 md 正文与代码注释）。
+if [ "${KB_COMMIT_STRICT:-1}" = "1" ]; then
+  if ! node scripts/hedge-lint.mjs --msg "$msgfile"; then
+    echo "  确实要临时放行：KB_COMMIT_STRICT=0 git commit ..." >&2
+    exit 1
+  fi
+fi
+exit 0

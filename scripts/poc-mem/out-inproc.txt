@@ -1,0 +1,1 @@
+{"mode":"inproc","n":5,"hostRssMB":199.7,"hostHeapMB":157}

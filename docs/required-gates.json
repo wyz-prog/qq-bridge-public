@@ -1,0 +1,136 @@
+{
+  "name": "提交钩子必须挂着的闸（2026-12-18）",
+  "why": "十五道闸靠 .githooks/pre-commit 串起来，但这层串联本身没人守：删掉一行、改名、或把 || fail=1 改成 || true，闸就静默消失且一切照绿。本清单声明每道闸应该在哪份脚本里、由 hook-coverage-check 断言它还在且拦得住。排除项：gate-slo.mjs 是遥测（显式 || true），不是闸，故不入清单。",
+  "gates": [
+    {
+      "id": "secret-scan",
+      "script": "scripts/secret-scan.mjs",
+      "what": "⑤ 密钥扫描（暂存内容 + 历史）"
+    },
+    {
+      "id": "lease-commit-gate",
+      "script": "scripts/lease-commit-gate.mjs",
+      "what": "⑥ 任务租约闸：别人正在改的文件不许我提交"
+    },
+    {
+      "id": "fixture-pair-check",
+      "script": "scripts/fixture-pair-check.mjs",
+      "what": "⑦ 金样本配套：改了计费代码必须重生金样本"
+    },
+    {
+      "id": "commit-scope-check",
+      "script": "scripts/commit-scope-check.mjs",
+      "what": "⑧ 提交分账：一笔一主题，拦噪音路径"
+    },
+    {
+      "id": "file-cap-gate",
+      "script": "scripts/file-cap-gate.mjs",
+      "what": "⑨ 体量闸：防巨石第一次挂到提交口"
+    },
+    {
+      "id": "eol-guard",
+      "script": "scripts/eol-guard.mjs",
+      "what": "⑩ 行尾闸：LF 文件被写成 CRLF 造成的假性全改"
+    },
+    {
+      "id": "change-risk-gate",
+      "script": "scripts/change-risk-gate.mjs",
+      "what": "⑬ 变更风险 R2/R1/R0 分级"
+    },
+    {
+      "id": "config-drift-guard",
+      "script": "scripts/config-drift-guard.mjs",
+      "what": "⑭ 13 个敏感配置键漂移"
+    },
+    {
+      "id": "bulk-change-gate",
+      "script": "scripts/bulk-change-gate.mjs",
+      "what": "⑮ 删除/批量改要先问（要留痕）"
+    },
+    {
+      "id": "dsh-writes-gate",
+      "script": "scripts/dsh-writes-gate.mjs",
+      "what": "⑯ 改 .dsh 运行态要先问（新增写入点要交代）"
+    },
+    {
+      "id": "hedge-lint",
+      "script": "scripts/hedge-lint.mjs",
+      "what": "⑰ 模糊断言：没查就敢说（新增 md 行与代码注释要带可核对锚；提交说明由 commit-msg 副钩子跑同一脚本 --msg）"
+    },
+    {
+      "id": "cross-repo-gate",
+      "script": "scripts/cross-repo-gate.mjs",
+      "what": "⑱ 跨仓接口：隔壁插件版本/HEAD 与钉住的一致"
+    },
+    {
+      "id": "spec-gate",
+      "script": "scripts/spec-gate.mjs",
+      "what": "⑩ 巡检声明闸：阈值不许只活在 if 里"
+    },
+    {
+      "id": "test-factory",
+      "script": "scripts/test-factory.mjs",
+      "what": "⑪ 拆分工厂自测"
+    },
+    {
+      "id": "gate-receipt",
+      "script": "scripts/gate-receipt.mjs",
+      "what": "⑫ 过闸回执：落票，post-commit 回车票"
+    },
+    {
+      "id": "runtime-write-side",
+      "script": "scripts/runtime-write-side-check.mjs",
+      "what": "⑲ 运行态写侧：追加入口只给不投影事件 + 类型两侧对称 + 现网代次一致"
+    },
+    {
+      "id": "new-export-needs-test",
+      "script": "scripts/new-export-needs-test.mjs",
+      "what": "⑳ 新增导出必须有测试：src 里新增 export function 而没有任何测试提到它，就不许提交（防搬家稀释覆盖率、免得等 CI 事后才判跌）"
+    },
+    {
+      "id": "import-resolution-gate",
+      "script": "scripts/check-import-resolution.mjs",
+      "what": "㉑ 相对导入必须解析得到、且目标真在库里：未 git add 的目标在干净检出必断链，大小写不一致只有 Linux CI 才报"
+    },
+    {
+      "id": "root-script-spawn",
+      "script": "scripts/root-script-spawn-check.mjs",
+      "what": "㉒ 启动期脚本路径：src 里起子进程跑 ROOT/scripts 下的脚本必须先判存在（干净检出/测试沙箱里脚本不在，否则每轮刷 MODULE_NOT_FOUND 噪声并喂假红给覆盖率闸）"
+    },
+    {
+      "id": "test-fixture-hostpath",
+      "script": "scripts/test-fixture-hostpath-check.mjs",
+      "what": "㉓ 测试夹具不许新增写死本机路径（D:/qq-bridge、/home/user 等）：本地能跑、Linux runner 必挂，按逐文件计数棘轮只许减"
+    },
+    {
+      "id": "registered-paths-tracked",
+      "script": "scripts/registered-paths-tracked-check.mjs",
+      "what": "㉔ 被配置点名的脚本必须入库：coverage-gate / package.json / 提交钩子点到名的 scripts/*.mjs 得存在且被 git 跟踪，否则本地全绿、干净检出必红"
+    },
+    {
+      "id": "src-change-needs-test",
+      "script": "scripts/src-change-needs-test.mjs",
+      "what": "㉕ 改被覆盖率棘轮盯着的 src 必须同单带测试（或 COMMIT_NO_TEST 写理由）：第 ⑳ 道只管新增导出，改既有函数体是盲区"
+    },
+    {
+      "id": "test-local-fact-guard",
+      "script": "scripts/test-local-fact-guard-check.mjs",
+      "what": "㉖ 测试断言本机事实（config.json / ~/.dsh 密钥 / 本机盘符 / 本地端口）必须在同一文件里显式 SKIP：否则这份测试只在本机绿，一登记进覆盖率清单就把 CI 打红（实证 run 50595611550 not ok 45）"
+    },
+    {
+      "id": "impl-dirty-check",
+      "script": "scripts/test-impl-dirty-check.mjs",
+      "what": "㉗ 被测实现未入库：staged 测试脚本 import 的依赖不在索引/工作树比索引新就拦——本机绿≠CI 绿（实证 run 50661285804）"
+    },
+    {
+      "id": "private-path-gate",
+      "script": "scripts/private-path-gate.mjs",
+      "what": "㉘ 私料泄露面：.gitignore 仍在挡这些目录 / 索引里没留下私料 / 钩子 forbidden 那几条规则还在 / 公开文件没被误伤（起因：索引里曾躺着 302 条已 add 从未提交的私料，一次 git add -A 就会公开）"
+    },
+    {
+      "id": "test-registry-gate",
+      "script": "scripts/test-registry-gate.mjs",
+      "what": "㉙ 新增测试必须登记：本笔新增的 scripts/test-*.mjs 若不进 coverage-gate 的 TEST_FILES/WHITEBOX/ISOLATED，也不在 test-registry-allow.json 里写明理由，就不许提交（存量 600 多个未登记的测试不追溯，只往前管）"
+    }
+  ]
+}

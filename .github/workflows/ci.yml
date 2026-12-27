@@ -1,0 +1,26 @@
+name: ci
+
+# 由 scripts/public-push.mjs 生成，别在公开副本里手改（下次导出会覆盖）。
+# 只跑「跟机器无关」的判据；privacy-scan 在 CI 里不注入当前机器用户名/家目录
+# （scripts/lib/machine-rules.mjs 判 CI=true 直接返回空），所以 runner 不会被当私料。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 隐私扫描（公开树里不许有本机私料）
+        run: node scripts/privacy-scan.mjs
+      - name: 导入链完整性
+        run: node scripts/check-import-resolution.mjs

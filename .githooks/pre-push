@@ -1,0 +1,65 @@
+#!/bin/sh
+# pre-push（2026-12-26）—— 手动 git push 时的最后一关
+#
+# 为什么需要它（都有查证，不是猜的）：
+#   · .github/workflows/verify.yml 从 2026-12-25 起**去掉 push 触发**（注释写在文件里）：
+#     私有镜像仓 Actions 免费额度 2000 分钟/月于 12-23 烧穿，此后每个 run 都在 6 秒内失败、
+#     runner_name 为空（GitHub 派不出机器）。所以「推上去 CI 会不会红」在 CI 侧没有结论了。
+#   · 两个**合法推送入口**各自带了关口：scripts/ci-sync.mjs（verify-head 干净检出预检）、
+#     scripts/public-push.mjs（导出 + privacy-scan）。但直接 `git push` 绕开它们时，没有任何拦截。
+#     2026-12-26 起这条口子由下面的「公开仓直推闸」堵上（主仓 ↔ 公开仓是两条独立历史）。
+#   · 本钩子补的就是这个缺口：只跑工作区体检 check-all（13 项，实测约 32s），
+#     **不做干净检出**——那是 ci-sync 的活，同一份检查不在两处各跑一遍（避免两份行为漂移）。
+#
+# 绕过：SKIP_PREPUSH=1 git push …（ci-sync / public-push 内部推送会自动带上，见脚本里的 env）。
+# CI 环境（$CI 非空）直接放行：那里没有本机工作区，跑它没有意义。
+set -u
+
+# ── 公开仓直推闸（2026-12-26）────────────────────────────────────────────────
+# 为什么：主仓与公开仓是**两条独立历史**，公开仓自始至终只接收 scripts/public-push.mjs
+# 导出的脱敏树。主仓历史里有真群号、成员昵称、聊天原话（scripts/build-arbitration-overrides.mjs
+# 等 20+ 个文件实测带真号）。2026-12-26 实测公开仓全部 131 条提交的 blob 里这些串 0 处——
+# 说明脱敏一直靠「导出时替换」，而不是靠历史干净。那么任何一次主仓直推都会整条泄漏。
+# 判定只认远端 URL，不认分支名/提交内容：宁可让人显式走脚本，也不猜。
+case "${2:-}" in
+  *github.com[:/]Derpyu520/qq-bridge*)
+    if [ "${PUBLIC_PUSH_INTERNAL:-}" != "1" ]; then
+      echo "✘ pre-push：拒绝把主仓历史直推公开仓" >&2
+      echo "  远端：${2:-}" >&2
+      echo "  主仓历史含真实群号/成员昵称/聊天原话，直推会让导出脱敏形同虚设。" >&2
+      echo "  正确入口：node scripts/public-push.mjs   （导出脱敏树 → privacy-scan 复扫 → 推送）" >&2
+      echo "  仅调试导出流程时：PUBLIC_PUSH_INTERNAL=1 git push …" >&2
+      exit 1
+    fi
+    ;;
+esac
+
+# CI 放行只跳过「工作区体检」——那里没有本机工作区，跑它没意义；但上面的直推闸
+# 判的是远端 URL，与有没有工作区无关，必须放在 CI 放行之前，否则 CI 变量就成了静默绕过口。
+[ -n "${CI:-}" ] && exit 0
+[ "${SKIP_PREPUSH:-}" = "1" ] && exit 0
+# 2026-12-26：node 找不到时不能静默 exit 0——那等于本机把体检悄悄跳过还装作推成功。
+# 只提示不改判：老机器/纯净环境没有 node 时仍放行，但让人看得见「这次没体检」。
+if ! command -v node >/dev/null 2>&1; then
+  echo "[pre-push] ⚠ 本机没找到 node，跳过工作区体检（本次推送**未经体检**）" >&2
+  exit 0
+fi
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$ROOT" || exit 0
+[ -f scripts/check-all.mjs ] || exit 0
+
+echo "[pre-push] 跑工作区体检（scripts/check-all.mjs，约 30s）…" >&2
+# 2026-12-26：日志改用每次独立的临时文件。原来固定写 /tmp/pre-push-check.log，
+# 两个终端同时 push 会互相覆盖——A 失败了却看到 B 的成功日志。
+# mktemp 拿不到就退回 $$（仍每进程唯一）：两种都保证不互相覆盖。
+LOG=$(mktemp "${TMPDIR:-/tmp}/pre-push-check.XXXXXX" 2>/dev/null) || LOG="${TMPDIR:-/tmp}/pre-push-check.$$.log"
+if ! node scripts/check-all.mjs >"$LOG" 2>&1; then
+  echo "✘ pre-push：工作区体检没过（scripts/check-all.mjs），先修再推" >&2
+  grep -E '✗|✘' "$LOG" | head -20 >&2
+  echo "  完整输出：$LOG　要绕过：SKIP_PREPUSH=1 git push …" >&2
+  exit 1
+fi
+# 成功分支把日志删掉：失败才需要留着排查，成功的日志只会一天攒一堆没人看。
+rm -f "$LOG"
+exit 0

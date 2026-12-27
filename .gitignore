@@ -1,0 +1,212 @@
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Runtime state and local config (never publish)
+state/
+config.json
+# daemon-host 的托管清单（2026-12-22）：含本机绝对路径（/home/user/…、D:/qq-bridge/…）
+# 与内部业务备注，公开库不能收。判据要的那部分「仓内托管脚本」改由入库的
+# scripts/daemon-scripts.json 承载（scripts/gen-daemon-manifest.mjs 生成）。
+/daemons.json
+# 所有 config.json 变体：config.json.backup / config.json.after-* / config.json.bak-*
+# （11-20 事故：config.json.after-20261030-membudget 因没被忽略而进了 git 历史，含明文 token）
+config.json.*
+# config 的"带时间戳备份"是另一个形状：config.backup-raccoon-paid-20261128-2340.json
+# （实测该文件 85.7 KB、含 2 处 accessToken/apiKey）。上面那条只覆盖 config.json.*，
+# 挡不住这种写法，所以单列一行。
+config.backup-*
+config.after-*
+*.log
+*.bak
+*.bak-*
+
+# 脚本运行产物（2026-12-19）：audit-run*.json / _t1.json / coverage-current.json 这类是
+# 每次跑审计、覆盖率现生成的中间结果，不是源码也不是基线。以前没人拦，它们就堆在
+# scripts/ 里越滚越大（实测单个 13530 行），既污染 git status 又让提交闸把一笔切片判成超限。
+scripts/audit-run*.json
+scripts/audit-red-*.json
+scripts/_*.json
+scripts/coverage-current.json
+
+# Local development / planning / research docs (not part of public project)
+/PROJECT_GUIDE.md
+/ARCH_REVIEW.md
+/DSH_QQ_TOOLS_PLAN.md
+/GEN2_SIMULATION_PLAN.md
+/SOCIAL_MODE_PLAN.md
+/RESEARCH_QQ_MESSAGE_DND.md
+/RESEARCH_SNOWLUMA_EMOJI_STICKER.md
+/SnowLuma功能调研.md
+/真人语感策略.md
+# 花费实测档案：含个人用量数据，且未被任何公开文档引用 —— 默认不发布。
+# （如需公开，删掉这一行并挪到 docs/ 后从 README 链接，避免成为孤儿文件。）
+/TOKEN_COST.md
+
+# 本地模型选型 / 硬件配置调研（内部笔记，无任何公开文档引用）
+/LOCAL_MODEL_SIZING.md
+
+# 大体积演示视频（10.93 MB）：改由 Release 附件托管，README 有链接。
+# 注意：移除只影响此后提交、--depth 1 克隆与 Release 的 Source zip；
+# 历史中的旧 blob 仍在，完整 clone 的体积要等历史重写后才会下降。
+/assets/project-intro.mp4
+
+# Local one-off dev/debug/patch scripts
+# (machine-specific paths/IDs, or bound to artifacts of a single probe run under state/)
+/scripts/cleanup-probe-sessions.mjs
+/scripts/cleanup-probe-workspaces.mjs
+/scripts/cleanup-test-sessions.mjs
+/scripts/debug-whitelist.mjs
+/scripts/diag-archive.mjs
+/scripts/fix-probe-workspace-title.mjs
+/scripts/patch-qq-chat-v2-collect-memory.mjs
+/scripts/patch-qq-chat-v2-presleep.mjs
+/scripts/patch-qq-chat-v2-stickers.mjs
+/scripts/patch-web-mcp-timeout.mjs
+
+
+# 本机专用的隐私扫描规则（含真实 QQ 号/路径，不入库）
+/scripts/privacy-rules.json
+
+# ── 内部文档保护（修复：忽略规则仍指向旧的根目录路径）──────────────────────
+# 上面那批 `/XXX.md` 规则是按**仓库根目录**写的，但这些文档后来整体挪进了 docs/，
+# 旧规则再也匹配不上 —— 于是"原始开发文档不进公开仓库"这条约定静默失效，privacy-scan
+# 在 docs/ 里扫出多份含本机真实路径（含本机用户名与工作盘路径）的文件。这里按新路径补回。
+# 判断依据：① 原 .gitignore 已列出的同义文件；② privacy-scan 实测命中真实路径的文件；
+# ③ 安全审计/发布计划这类"写了怎么绕过"的内部文档。
+docs/audits/
+docs/design/
+docs/legacy/
+docs/research/
+docs/qq-bridge-PUBLISH_PLAN.md
+docs/qq-bridge-SECURITY_AUDIT.md
+docs/guides/PROJECT_GUIDE.md
+
+# 语音库（用户个人音频素材，config.json 的 socialV2.voice.dir 指向此处）
+audio/
+
+# 表情包素材（约 466MB 二进制，体积过大不纳入版本控制，仅本机保留）
+assets/memes/
+
+# 第三方二进制（ffmpeg.exe 约 76MB，运行依赖但不宜入库）
+bin/
+# 项目内 vendored 二进制（2026-11-10 起 ffmpeg 就放在 .bin/ffmpeg.exe，100.5MB）
+# 注意 `bin/` 不会匹配 `.bin/`，两个都要写；否则 git add -A 会把 100MB exe 提交进仓库
+.bin/
+
+
+# 备份归档（2026-11-02 清理时生成，压缩包形式保留回滚点）
+.backup-archive/
+
+# ── 收口审计补充（2026-11-12）：备份/临时/损坏/工具生成目录，勿入库 ──
+tmp/
+tmp-compare/
+.archives/
+.trash/
+shared-dsh/
+*.after-*
+*.bak.*
+*.backup
+*.broken-*
+*.verify-bad*
+config.json.backup
+src/bridge.js.backup
+# 豆包签到凭证：解密出的 Cookie 明文只留本地，绝不入库
+scripts/data/exported-cookies.json
+scripts/data/client-cookies-cache.bin
+scripts/data/accounts.json
+
+# ── 体积与运行产物（2026-12-11 实测后补）────────────────────────────────
+# 判据只有两条：① 名字就是"备份/回滚/临时"，② 体积大到不该进 git。
+# 加这几条之前，仓库根有 1867 个 324MB 的 backups/ 和 101 个 324MB 的 desktop-app/
+# 处在"随时可能被 git add -A 卷进去"的状态。
+/backups/
+/.rollback/
+/.supervisor-backup/
+/.task-state/
+/tmp-asar/
+/.tmp-*
+/.audit*.txt
+/models/
+# desktop-app 是构建产物形态（101 文件 324MB）。如果它其实是源码，删掉下面这条。
+/desktop-app/
+
+# 门禁外测试体检的机器快照（重跑 scripts/test-sweep.mjs 即得，别进 git）
+scripts/test-sweep.json
+
+# ── 提交分账制度（2026-12-12）：调试产物与一次性材料不入库 ─────────────────
+# 判据：① 运行时生成、可随时再跑出来；② 只服务一次排查；③ 含本机路径/截图。
+# 与 scripts/commit-scope-check.mjs 的禁止路径保持一致，两边同时改。
+/logs/
+/_ref/
+/files/
+/verify-out.txt
+/scripts/data/shots/
+
+# ── 欠账清理（2026-12-12）：运行产物与私人语料不入库 ─────────────────────
+# playground/ 是自主系统运行时写的探索笔记/创作委托单（实测 26 个，且会持续新增）
+/playground/
+# 仓库根的 cases/ 是脚本路径写错产生的模板副本（占位 id: YYYYMMDD-short-kebab）；
+# 真正的案例库是 knowledge-base/cases/，已由 index.json 收录
+/cases/
+# data/affinity-eval/ 是真实群聊语料与模型标注中间产物（corpus-raw 含 sender 与原文），
+# 可随时用 scripts/build-affinity-*.mjs 重跑出来，且不该外发
+/data/affinity-eval/
+# data/models/ 是本地嵌入模型缓存（bge-small-zh 量化版 23MB，transformers.js 下载物）。
+# 判据同上：可随时按 model id 重新下回来，不该进版本库。
+/data/models/
+
+# ── 索引幽灵清理（2026-12-22）──────────────────────────────────────────────
+# 现场：工作树里 549 个「已 git add、从未提交」的条目（330 个 A、21 个 AM），
+# 其中 302 个是私料目录（knowledge-base 250 条案例、identity 6 张内核卡、roles/constitution 角色设定…）。
+# HEAD 里这些目录一条都没有 —— 也就是说公开库当时是干净的，但索引里埋着，任何一次
+# `git add -A && git commit` 就会把它们全推到 GitHub 上。根因：这些路径从来没进 .gitignore，
+# 于是「不小心 add 了」不会报错，接着没人提交，它们就一直在索引里躺着。
+# 处理：把私料目录从索引摘掉（git rm -r --cached，工作树文件全留），并在下面按目录/形状忽略以防复发。
+# 判据：这些目录里的东西是「本机的她」和「本机的运行时」，不是可交付的产品代码。
+/knowledge-base/
+/identity/
+/.workbuddy/
+/archive/
+/constitution/
+/roles/
+/config/
+/data/slang-seed/memes.jsonl
+/dsh-autonomous-mvp/
+
+# 本机启动/运维脚本：写死了这台机器的盘符、端口、进程名，对别人无用且暴露路径
+/*.bat
+/*.cmd
+/*.vbs
+/tools/set-video-endpoint.cmd
+/tools/set-video-endpoint.ps1
+
+# 本机配置变体（config.json 系列已在上方忽略，这里是带后缀的几种写法）
+/config-*.json
+
+# 运行时产物与一次性补丁：可重跑再生成，或只服务一次排查
+/arch-input-*.json
+/integration-verification-report.json
+/_snowluma-catalog.json
+/patches/
+
+# 内部体检/复盘报告（含真实路径与内部代号，无任何公开文档引用）
+/4agent-架构体检报告-*.md
+/INTELLIGENT_SESSION_*.md
+/PROJECT_COMPLETION_REPORT.md
+/THREE_LAYER_OPTIMIZATION_*.md
+/session-title-fix-report.md
+/字段欠账分级清单-*.md
+/技能库治理体检报告-*.md
+
+# 本机备份目录与跑批中间产物（2026-12-22 清扫时发现，别让它们再进索引）
+/_backup-*/
+/*.err
+/*.code
+/cov-*.json
+# 根目录一个叫 `2` 的 1.7MB 无名文件（12-19 建的，来源不明）——先挡住，等确认是什么再决定去留
+/2
+
+
+
+

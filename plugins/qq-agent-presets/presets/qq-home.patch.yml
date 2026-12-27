@@ -1,0 +1,29 @@
+# 手工维护（不需要 scripts/build-agent-preset-patches.mjs 生成——qq-home 没有大段 persona）。
+#
+# 为什么要有这个 preset（2026-11-02，第二轮修正）：
+#   dsh-world 的 belongsToWorld() 决定「谁的 system prompt 里常驻她的人设（persona.md）和世界设定」，
+#   以及谁拿世界记忆（串门）。它原本只比单个 agentPreset，于是家和 QQ 只能二选一。
+#   现在的做法是让 dsh-world 认**一组** preset（agentPresets 名单，见
+#   scripts/patch-dsh-world-preset-group.mjs），家和 QQ 归为同一组，默认工作区排除在外。
+#
+#   为什么家不直接用 qq-chat-v2（那样就真的"共用一个 preset"了）：
+#     qq-chat-v2 挂着 qq-tool-restrict，它是**执行期白名单**——不在 SAFE_PREFIXES/SAFE_EXACT 里的
+#     工具一律拒绝，而白名单只有 snowluma / web-search-safe / qq_ / ask_user_question / todo_write /
+#     vision(部分) / mnemon(部分)，**没有 dsh-world 自己的工具，也没有 read/write/bash**。
+#     家会话套上它就干不了活；反过来让 QQ 用本 preset（plugins: []）会失去守卫、拿到全部本地工具。
+#   所以：家 = 本 preset（不挂任何 QQ 工具，省上下文，保留全部本地能力）；
+#        QQ = qq-chat-v2（QQ 工具 + 守卫）；两者靠 agentPresets 归组，工作区 standard 不受影响。
+#
+# 家会话已存在时不会自动切换 —— 声明只影响之后创建的 Agent。现状的家会话
+#   session-0bec137e-7525-47a1-8e67-97bc8f6ea2a1（life.json 的 homeSessionId）
+#   会话头已单独改成 qq-home（不能重建：isHome 按 id 过滤历史，换 id 会让已归档的 320+ 轮对话立刻不可见）。
+#   改法是破 zstd 多帧、只替换第一帧，细节见 knowledge-base/cases/20261102-agent-preset-three-buckets-and-zstd-header-edit.md
+- insert:
+    - id: preset-qq-home
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: qq-home
+        name: 她自己的家
+        description: 家会话专用：能力与默认工作区一致（不挂任何 QQ 工具，不占她上下文）；靠 dsh-world 的 agentPresets 名单与 qq-chat-v2 归为一组，共同获得人设与世界设定注入。
+        order: 12
+        plugins: []

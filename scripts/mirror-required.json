@@ -1,0 +1,15 @@
+{
+  "note": "CI 上真正会被用到的文件。缺一条，本机全绿、CI 红。加新条目请写 why。",
+  "required": [
+    { "path": "HANDOFF.md", "why": "verify 2.7 交接单索引：不存在直接判红" },
+    { "path": "handoff/batches/20261212-mirror-handoff-judge.json", "why": "索引里引用的单必须落地" },
+    { "path": "data/judge/gold-20.jsonl", "why": "test-judge-reply 的金标，缺了 exit 1" },
+    { "path": ".githooks/pre-commit", "why": "本地钩子（CI 不跑，但镜像里缺它会让人误判钩子已装）" },
+    { "path": "package-lock.json", "why": "CI 用 npm ci，锁文件必须在" },
+    { "path": "config.example.json", "why": "livecheck / 配置链判据读它" },
+    { "path": "eslint-suppressions.json", "why": "lint 步骤要它，缺了 lint 直接崩" },
+    { "path": "scripts/mirror-push.mjs", "why": "镜像脚本自己也得在镜像里，否则无从复盘" },
+    { "path": "scripts/test-batch.json", "why": "宽测清单，CI 按它跑" },
+    { "path": "scripts/verify.mjs", "why": "CI 的入口" }
+  ]
+}
