@@ -163,9 +163,9 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "acorn": "^8.19.0",
+    "acorn": "^8.19.2",
     "eslint": "^9.39.4",
-    "playwright": "^1.66.0",
-    "sharp": "^0.35.5"
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
   }
 }
