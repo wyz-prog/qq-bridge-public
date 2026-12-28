@@ -1,0 +1,98 @@
+{
+  "version": 2,
+  "note": "建议闸基线（棘轮，按会话 sid 分段）：每段只记「该会话首次上线闸时就已存在」的收中/收高建议；新出现的必须做掉或登记结论，登记后本项自动失效。",
+  "sids": {
+    "3652": {
+      "at": "2026-12-24T07:27:07.640Z",
+      "keys": [
+        "6042a52|workbuddy-proxy-guard.mjs|65"
+      ]
+    },
+    "30956": {
+      "at": "2026-12-26T07:57:43.505Z",
+      "keys": [
+        "24aedb8|identity-group-image-lib.js|82",
+        "24aedb8|live-check.mjs|RUNTIME_MODULES"
+      ]
+    },
+    "36216": {
+      "at": "2026-12-25T12:15:12.613Z",
+      "keys": [
+        "731e749|test-autonomous-a2.mjs|265"
+      ]
+    },
+    "39252": {
+      "at": "2026-12-24T04:44:22.665Z",
+      "keys": []
+    },
+    "40284": {
+      "at": "2026-12-24T11:04:12.456Z",
+      "keys": [
+        "3f031b9|commit-own.mjs|645"
+      ]
+    },
+    "45756": {
+      "at": "2026-12-24T07:42:33.741Z",
+      "keys": [
+        "de4bde4|wake-speech.js|91"
+      ]
+    },
+    "conv:38461136745223170": {
+      "at": "2026-12-26T14:08:27.720Z",
+      "keys": [
+        "af03a81|test-her-qq-read-defer.mjs|115"
+      ]
+    },
+    "conv:38461801493062146": {
+      "at": "2026-12-26T14:23:05.210Z",
+      "keys": [
+        "3359372|lib-session-id.mjs|54"
+      ]
+    },
+    "conv:38461706368291586": {
+      "at": "2026-12-26T15:15:08.269Z",
+      "keys": [
+        "3ebd178|test-local-fact-guard-check.mjs|68",
+        "3ebd178|test-local-fact-guard-check.mjs|91"
+      ]
+    },
+    "conv:38460421254763010": {
+      "at": "2026-12-26T18:09:33.461Z",
+      "keys": [
+        "7e9bf49|test-send-gate-coverage.mjs|187",
+        "7e9bf49|test-send-gate-coverage.mjs|218"
+      ]
+    },
+    "conv:38462314693908482": {
+      "at": "2026-12-27T12:40:00.739Z",
+      "keys": [
+        "ed66e70|test-agent-preset-patches.mjs|184"
+      ]
+    },
+    "conv:38462304982447874": {
+      "at": "2026-12-27T14:31:49.944Z",
+      "keys": [
+        "912f6fb|dsh-liveness-guard.mjs|104",
+        "912f6fb|dsh-liveness-guard.mjs|43"
+      ]
+    },
+    "conv:38462324566353410": {
+      "at": "2026-12-28T03:56:14.308Z",
+      "keys": [
+        "63e77ab|skeleton-gate.mjs|350"
+      ]
+    },
+    "conv:38461075172818690": {
+      "at": "2026-12-28T07:45:10.182Z",
+      "keys": [
+        "c5a8012|bridge-model-failure.js|104"
+      ]
+    },
+    "conv:38461083021285378": {
+      "at": "2026-12-28T08:28:32.760Z",
+      "keys": [
+        "92c8218|test-runtime-reader.mjs|114"
+      ]
+    }
+  }
+}

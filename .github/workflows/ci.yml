@@ -1,0 +1,33 @@
+name: ci
+
+# 由 scripts/public-push.mjs 生成，别在公开副本里手改（下次导出会覆盖）。
+# 只跑「跟机器无关」的判据；privacy-scan 在 CI 里不注入当前机器用户名/家目录
+# （scripts/lib/machine-rules.mjs 判 CI=true 直接返回空），所以 runner 不会被当私料。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# 2026-12-28：最小权限。不写 permissions 时 GITHUB_TOKEN 按仓库默认给读写，
+# 公开仓上任何被注入的脚本都能用它改仓（OpenSSF Scorecard 的 Token-Permissions 判 High）。
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 2026-12-28：只测 22。engines 已写 `>=22.13.0 <23`，测 20 是在验一个
+        # 自己声明不支持的版本，一半矩阵白跑。
+        node: [22]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 隐私扫描（公开树里不许有本机私料）
+        run: node scripts/privacy-scan.mjs
+      - name: 导入链完整性
+        run: node scripts/check-import-resolution.mjs

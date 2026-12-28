@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小吉的关系网</title>
+<style>
+  :root{
+    --bg:#f7f8fb; --card:#fff; --border:#e4e9f1; --text:#202635; --strong:#293044;
+    --secondary:#5f6a7d; --accent:#3f6fd8; --hostile:#e05561; --wary:#e0a24a;
+    --neutral:#7a8ea8; --warm:#4fb286; --family:#d9a520;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;color:var(--strong);white-space:nowrap}
+  .meta{color:var(--secondary);font-size:12px}
+  .spacer{flex:1}
+  .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  input[type=search],select{height:30px;padding:0 9px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text);font-size:13px;outline:none}
+  input[type=search]{width:170px}
+  input[type=search]:focus,select:focus{border-color:var(--accent)}
+  button{height:30px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--strong);font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  main{flex:1;display:flex;min-height:0}
+  #stage{flex:1;position:relative;overflow:hidden;cursor:grab}
+  #stage.dragging{cursor:grabbing}
+  svg{width:100%;height:100%;display:block;touch-action:none}
+  .edge{stroke:#b9c4d4;stroke-opacity:.33}
+  .edge.relation{stroke:#8b6fd8;stroke-opacity:.75;stroke-dasharray:5 4}
+  .node{cursor:pointer}
+  .node circle{stroke:#fff;stroke-width:1.5;transition:stroke-width .12s}
+  .node:hover circle{stroke-width:3}
+  .node.sel circle{stroke:#202635;stroke-width:3}
+  .node text{font-size:11px;fill:#38445a;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+  aside{width:310px;flex:0 0 310px;border-left:1px solid var(--border);background:var(--card);padding:16px;overflow:auto}
+  aside h2{font-size:14px;margin:0 0 4px;color:var(--strong)}
+  aside .sub{color:var(--secondary);font-size:12px;margin-bottom:14px;word-break:break-all}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:13px}
+  .kv span:first-child{color:var(--secondary);flex:0 0 74px}
+  .kv span:last-child{text-align:right;word-break:break-all}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{background:#eef3fb;color:#46618f;border-radius:20px;padding:2px 9px;font-size:12px}
+  .note{margin-top:12px;font-size:13px;color:#46536b;background:#f4f6fa;border-radius:8px;padding:9px 11px;white-space:pre-wrap;word-break:break-word}
+  .legend{position:absolute;left:14px;bottom:14px;display:flex;gap:14px;background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-size:12px;color:var(--secondary);flex-wrap:wrap}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--secondary);font-size:14px;text-align:center;padding:30px}
+  /* hidden 属性必须真隐藏：.empty 的 display:flex 会压过浏览器默认 [hidden]{display:none}，
+     否则这块透明层会盖住整个画布，背景拖不动、节点也点不到（2026-11-20 修） */
+  .empty[hidden]{display:none}
+  .hint{position:absolute;right:14px;bottom:14px;color:#8a95a8;font-size:12px}
+  /* 身份筛选：可多选，多选时取交集（如「同事 + 朋友」= 既是同事又是朋友的人） */
+  .roles{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .roles .lbl{color:var(--secondary);font-size:12px}
+  .chip{height:26px;padding:0 10px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--secondary);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .chip i{width:8px;height:8px;border-radius:50%;background:var(--c,#7a8ea8)}
+  .chip.on{border-color:var(--c);color:var(--strong);background:#f1f5fc;box-shadow:inset 0 0 0 1px var(--c)}
+  .chip .n{color:#98a3b6;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>小吉的关系网</h1>
+  <div class="meta" id="meta">加载中…</div>
+  <div class="roles" id="roleChips" hidden></div>
+  <div class="spacer"></div>
+  <div class="ctrl">
+    <input type="search" id="q" placeholder="搜名字 / QQ">
+    <select id="range">
+      <option value="all">全部人</option>
+      <option value="strong" selected>只看熟人 / 讨厌的人 / 家人</option>
+      <option value="60">互动最多 60 人</option>
+      <option value="120">互动最多 120 人</option>
+    </select>
+    <button id="refresh">刷新</button>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <svg id="svg"><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg>
+    <div class="legend">
+      <span><i style="background:var(--warm)"></i>喜欢</span>
+      <span><i style="background:var(--neutral)"></i>一般</span>
+      <span><i style="background:var(--wary)"></i>警惕</span>
+      <span><i style="background:var(--hostile)"></i>讨厌</span>
+      <span><i style="background:var(--family)"></i>家人</span>
+      <span><i style="background:#c3cbd8"></i>未判定</span>
+      <span>紫色虚线 = 她记下的人物关系</span>
+      <span>节点外圈色环 = 身份（可多段，一个人可同时是同事和朋友）</span>
+      <span>右上角小圆标 = 身份阶梯（她处出来的关系级别）</span>
+    </div>
+    <div class="hint">滚轮缩放 · 拖背景平移 · 拖节点挪位置</div>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+  <aside id="panel">
+    <h2>点一个人看看</h2>
+    <div class="sub">这里显示的是小吉自己记着的东西：她对每个人的判定（态度分＝记仇＋多轴）、互动次数、印象、身份阶梯、关系动态，以及她手动记下的人物关系。</div>
+    <div class="legend" style="position:static;margin-top:10px;display:block">
+      共 <b id="cntPeople">0</b> 人 · 手动关系 <b id="cntRel">0</b> 条
+    </div>
+  </aside>
+</main>
+<script>
+(() => {
+  const TOKEN = new URLSearchParams(location.search).get('token')
+    || localStorage.getItem('consoleToken') || '';
+  const $ = (s) => document.querySelector(s);
+  const svg = $('#svg'), vp = $('#viewport'), gEdges = $('#edges'), gNodes = $('#nodes');
+  const stage = $('#stage'), panel = $('#panel');
+  let graph = null, simNodes = [], simEdges = [], selected = null;
+  let activeRoles = new Set(); // 已选中的身份（多选 = 交集）
+  let view = { x: 0, y: 0, k: 1 }, tickTimer = 0, ticks = 0;
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // 判定 → 颜色（2026-11-27：改用统筹态度分，未判定走灰）。
+  // 0 红 / 50 灰蓝 / 100 绿；没有关系数据不硬判成讨厌。
+  function colorOf(n) {
+    if (n.band === 'family') return 'var(--family)';
+    if (n.band === 'unknown' || !n.attitude) return '#c3cbd8';
+    const a = n.attitude.score;
+    if (a == null) return '#9aa6b8';
+    const t = Math.max(0, Math.min(100, a));
+    if (t <= 50) return mix([224, 85, 97], [122, 142, 168], t / 50);
+    return mix([122, 142, 168], [79, 178, 134], (t - 50) / 50);
+  }
+  function mix(c1, c2, t) {
+    const c = c1.map((v, i) => Math.round(v + (c2[i] - v) * t));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+  const rOf = (n) => 4.5 + 9 * Math.log10(1 + Math.max(0, n.interactions || 0)) / 4;
+  // 身份阶梯配色（与 relation-tiers.js 的级别一一对应；只影响右上角小徽标）
+  const TIER_COLORS = {
+    stranger: '#aab3c2', net: '#7a8ea8', familiar: '#3f9fd8', friend: '#4fb286',
+    close: '#d9a520', intimate: '#e06fae', confidant: '#b06fd8'
+  };
+
+  // 身份色环：把一个圆环按身份数量切成等分弧段，一个人有几个身份就画几段。
+  function arcPath(radius, a0, a1) {
+    const large = (a1 - a0) > Math.PI ? 1 : 0;
+    const x0 = (Math.cos(a0) * radius).toFixed(2), y0 = (Math.sin(a0) * radius).toFixed(2);
+    const x1 = (Math.cos(a1) * radius).toFixed(2), y1 = (Math.sin(a1) * radius).toFixed(2);
+    return `M ${x0} ${y0} A ${radius} ${radius} 0 ${large} 1 ${x1} ${y1}`;
+  }
+
+  function buildRoleChips() {
+    const box = $('#roleChips');
+    box.innerHTML = '';
+    const defs = (graph?.meta?.roleDefs || []).filter((d) => d.count > 0);
+    box.hidden = !defs.length;
+    if (!defs.length) return;
+    const lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = '身份';
+    box.appendChild(lbl);
+    for (const d of defs) {
+      const b = document.createElement('button');
+      b.className = 'chip' + (activeRoles.has(d.key) ? ' on' : '');
+      b.style.setProperty('--c', d.color);
+      b.title = `只看「${d.label}」（可多选，多选取交集）`;
+      const dot = document.createElement('i');
+      b.append(dot, document.createTextNode(d.label));
+      const n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = d.count;
+      b.appendChild(n);
+      b.onclick = () => {
+        if (activeRoles.has(d.key)) activeRoles.delete(d.key); else activeRoles.add(d.key);
+        buildRoleChips();
+        render();
+      };
+      box.appendChild(b);
+    }
+    if (activeRoles.size) {
+      const clr = document.createElement('button');
+      clr.className = 'chip';
+      clr.textContent = '清空';
+      clr.onclick = () => { activeRoles.clear(); buildRoleChips(); render(); };
+      box.appendChild(clr);
+    }
+  }
+
+  function rolePass(n) {
+    if (!activeRoles.size) return true;
+    const keys = n.roleKeys || [];
+    return [...activeRoles].every((k) => keys.includes(k));
+  }
+
+  async function load() {
+    $('#meta').textContent = '加载中…';
+    $('#empty').hidden = true;
+    try {
+      const res = await fetch('/api/relations', { headers: TOKEN ? { 'x-console-token': TOKEN } : {} });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || data.meta?.note || '接口没有返回数据');
+      graph = data;
+      const roleTotal = (data.meta.roleDefs || []).reduce((s, d) => s + (Number(d.count) || 0), 0);
+      $('#meta').textContent = `${data.meta.people} 人 · ${data.meta.relations} 条手动关系 · 已标身份 ${roleTotal} 人 · 阶梯 ${data.meta.tiered || 0} 人 · ${new Date(data.generatedAt).toLocaleTimeString('zh-CN')} 生成`;
+      $('#cntPeople').textContent = data.meta.people;
+      $('#cntRel').textContent = data.meta.relations;
+      buildRoleChips();
+      render();
+    } catch (e) {
+      graph = null;
+      $('#meta').textContent = '加载失败';
+      const empty = $('#empty');
+      empty.hidden = false;
+      empty.textContent = `${e.message}\n\n页面需要带控制台 token 打开：/relations.html?token=<控制台 token>`;
+      empty.style.whiteSpace = 'pre-wrap';
+    }
+  }
+
+  function pickNodes() {
+    if (!graph) return [];
+    const mode = $('#range').value;
+    const q = $('#q').value.trim().toLowerCase();
+    let list = graph.nodes.filter((n) => n.id !== 'self');
+    if (mode === 'strong') list = list.filter((n) => ['hostile', 'wary', 'warm', 'family'].includes(n.band));
+    else if (mode !== 'all') list = list.slice(0, Number(mode) || 120);
+    if (q) {
+      list = graph.nodes.filter((n) => n.id !== 'self' && (
+        (n.display || '').toLowerCase().includes(q) || (n.name || '').toLowerCase().includes(q) || n.qq === q
+      ));
+    }
+    return list.filter(rolePass);
+  }
+
+  function render() {
+    const self = graph.nodes.find((n) => n.id === 'self');
+    const picked = pickNodes();
+    const ids = new Set(picked.map((n) => n.id));
+    if (self) ids.add('self');
+    // 先按语义摆位：右侧=喜欢，左侧偏下=讨厌，正上方=家人，中间按好感插值。
+    // 力导向只负责把同一扇区的人拉开，不让它们互相穿过去 —— 这样一眼能看出「谁让她烦」。
+    const W0 = stage.clientWidth, H0 = stage.clientHeight;
+    const cx0 = W0 / 2, cy0 = H0 / 2;
+    const RING = Math.max(150, Math.min(W0, H0) * 0.36);
+    const angleOf = (n) => {
+      if (n.band === 'family') return -Math.PI / 2;
+      const a = n.affection == null ? 50 : Math.max(0, Math.min(100, n.affection));
+      return Math.PI * (0.75 - 1 * (a / 100)); // 左下 135°(讨厌) → 右上 -45°(喜欢)
+    };
+    // 按角度排序后交错半径，避免好感相近的人挤在同一个点上。
+    const ordered = picked.slice().sort((a, b) => angleOf(a) - angleOf(b));
+    const nodes = [self, ...ordered].filter(Boolean).map((n, k) => {
+      if (n.id === 'self') return { ...n, x: cx0, y: cy0, ax: cx0, ay: cy0, vx: 0, vy: 0, fixed: true };
+      const ang = angleOf(n) + (k % 2 ? 0.035 : -0.035);
+      const radius = RING * (1 + ((k % 3) - 1) * 0.12);
+      const ax = cx0 + Math.cos(ang) * radius, ay = cy0 + Math.sin(ang) * radius;
+      return { ...n, x: ax, y: ay, ax, ay, vx: 0, vy: 0 };
+    });
+    const nodeIds = new Set(nodes.map((n) => n.id));
+    const edges = graph.edges.filter((e) => nodeIds.has(e.from) && nodeIds.has(e.to)).map((e) => ({
+      ...e, s: nodes.find((n) => n.id === e.from), t: nodes.find((n) => n.id === e.to)
+    }));
+
+    simNodes = nodes; simEdges = edges; ticks = 0; selected = null;
+    gEdges.innerHTML = ''; gNodes.innerHTML = '';
+    panel.querySelectorAll('.kv,.note,.tags').forEach((el) => el.remove());
+
+    if (!nodes.length) {
+      $('#empty').hidden = false;
+      $('#empty').textContent = '这个范围里没有人。';
+      return;
+    }
+    $('#empty').hidden = true;
+
+    const margin = 40;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const cx = W / 2, cy = H / 2;
+
+    // 边
+    for (const e of edges) {
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('class', 'edge' + (e.kind !== 'feels' ? ' relation' : ''));
+      line.setAttribute('stroke-width', (0.5 + (e.weight || .3) * 2.2).toFixed(2));
+      if (e.note || e.label) line.appendChild(document.createElementNS(NS, 'title')).textContent =
+        e.kind === 'feels' ? '' : `${e.label}${e.note ? '：' + e.note : ''}`;
+      gEdges.appendChild(line);
+      e.el = line;
+    }
+    // 点
+    for (const n of nodes) {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'node');
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', rOf(n).toFixed(1));
+      c.setAttribute('fill', colorOf(n));
+      if (n.band === 'family') c.setAttribute('stroke', 'var(--family)');
+      const t = document.createElementNS(NS, 'text');
+      t.textContent = n.display || n.name || n.qq;
+      t.setAttribute('dx', (rOf(n) + 4).toFixed(1));
+      t.setAttribute('dy', '4');
+      const importantBand = n.band === 'hostile' || n.band === 'wary' || n.band === 'warm' || n.band === 'family';
+      const showLabel = n.id === 'self' || importantBand || n.interactions >= 300 || nodes.length <= 40;
+      if (!showLabel) t.style.display = 'none';
+      // 身份色环：内圈颜色仍是「她对这人什么感觉」，外圈色段才是「这人是什么身份」。
+      const roles = n.roles || [];
+      const tipParts = [n.display || n.name || n.qq];
+      if (roles.length) tipParts.push(`身份：${roles.map((r) => r.label).join('、')}`);
+      if (n.tier) tipParts.push(`阶梯：${n.tier.name}`);
+      if (roles.length) {
+        const rr = rOf(n) + 2.6;
+        if (roles.length === 1) {
+          const ring = document.createElementNS(NS, 'circle');
+          ring.setAttribute('r', rr.toFixed(1));
+          ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', roles[0].color);
+          ring.setAttribute('stroke-width', '2.2');
+          ring.setAttribute('stroke-opacity', '.9');
+          g.appendChild(ring);
+        } else {
+          const seg = (Math.PI * 2) / roles.length, gap = 0.14;
+          roles.forEach((r, i) => {
+            const p = document.createElementNS(NS, 'path');
+            p.setAttribute('d', arcPath(rr, i * seg - Math.PI / 2 + gap / 2, (i + 1) * seg - Math.PI / 2 - gap / 2));
+            p.setAttribute('fill', 'none');
+            p.setAttribute('stroke', r.color);
+            p.setAttribute('stroke-width', '2.2');
+            p.setAttribute('stroke-linecap', 'round');
+            g.appendChild(p);
+          });
+        }
+      }
+      g.append(c, t);
+      // 身份阶梯徽标：右上角一个小圆点 + 级别首字（陌生/网友/熟人/朋友/真心朋友/亲密区/私密区）。
+      if (n.tier) {
+        const off = rOf(n) * 0.78 + 3.5;
+        const bg = document.createElementNS(NS, 'circle');
+        bg.setAttribute('cx', off.toFixed(1));
+        bg.setAttribute('cy', (-off).toFixed(1));
+        bg.setAttribute('r', '5');
+        bg.setAttribute('fill', TIER_COLORS[n.tier.key] || '#aab3c2');
+        bg.setAttribute('stroke', '#fff');
+        bg.setAttribute('stroke-width', '1');
+        const bt = document.createElementNS(NS, 'text');
+        bt.textContent = String(n.tier.name || '?').slice(0, 1);
+        bt.setAttribute('x', off.toFixed(1));
+        bt.setAttribute('y', (-off + 3).toFixed(1));
+        bt.setAttribute('text-anchor', 'middle');
+        bt.style.fill = '#fff';
+        bt.style.fontSize = '8px';
+        bt.style.fontWeight = '600';
+        bt.style.stroke = 'none';
+        g.append(bg, bt);
+      }
+      if (tipParts.length > 1) {
+        const tip = document.createElementNS(NS, 'title');
+        tip.textContent = tipParts.join('｜');
+        g.appendChild(tip);
+      }
+      g.addEventListener('click', (ev) => { ev.stopPropagation(); select(n, g); });
+      gNodes.appendChild(g);
+      n.el = g; n.labelEl = t;
+      drag(n, g);
+    }
+
+    // 力导向：排斥 + 弹簧 + 向心
+    const step = () => {
+      const alpha = Math.max(0.02, 1 - ticks / 320);
+      ticks++;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (a.fixed) continue;
+        let fx = 0, fy = 0;
+        // 只做「近距离防重叠」：范围外的排斥力会把语义扇区彻底搅乱（实测家人被挤到左上方）。
+        for (let j = 0; j < nodes.length; j++) {
+          if (i === j) continue;
+          const b = nodes[j];
+          let dx = a.x - b.x, dy = a.y - b.y;
+          let d = Math.hypot(dx, dy);
+          if (d < 0.001) { dx = Math.random() - .5; dy = Math.random() - .5; d = 1; }
+          if (d > 130) continue;
+          const f = (130 - d) * 0.03 / d;
+          fx += dx * f; fy += dy * f;
+        }
+        fx += (cx - a.x) * 0.0008; fy += (cy - a.y) * 0.0008;
+        // 语义锚点：把每个人往「他该在的扇区位置」拉一把，防止合力和排斥把家人/熟人挤出各自区域。
+        fx += (a.ax - a.x) * 0.05; fy += (a.ay - a.y) * 0.05;
+        a.vx = (a.vx + fx) * 0.84; a.vy = (a.vy + fy) * 0.84;
+        a.x += a.vx * alpha; a.y += a.vy * alpha;
+        // 兜底：任何情况下都不让节点飘出画布 —— 飘出去等于这个人从图上消失了。
+        a.x = Math.max(30, Math.min(W - 30, a.x));
+        a.y = Math.max(30, Math.min(H - 30, a.y));
+      }
+      for (const e of edges) {
+        // 「她感觉」这类边只负责画线：位置已经由锚点决定，再施加弹簧会把交错半径拉回同一圈。
+        if (e.kind === 'feels') continue;
+        const dx = e.t.x - e.s.x, dy = e.t.y - e.s.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const target = RING * 0.72;
+        const f = (d - target) * 0.0016;
+        e.s.vx += dx / d * f * (e.weight || .3) * 3; e.s.vy += dy / d * f * (e.weight || .3) * 3;
+        e.t.vx -= dx / d * f * (e.weight || .3) * 3; e.t.vy -= dy / d * f * (e.weight || .3) * 3;
+      }
+      paint();
+      if (ticks < 340) tickTimer = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(tickTimer);
+    tickTimer = requestAnimationFrame(step);
+  }
+
+  function paint() {
+    for (const e of simEdges) {
+      e.el.setAttribute('x1', e.s.x.toFixed(1)); e.el.setAttribute('y1', e.s.y.toFixed(1));
+      e.el.setAttribute('x2', e.t.x.toFixed(1)); e.el.setAttribute('y2', e.t.y.toFixed(1));
+    }
+    for (const n of simNodes) {
+      n.el.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+    }
+  }
+
+  function drag(n, g) {
+    let down = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    g.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); down = true; n.fixed = true;
+      sx = e.clientX; sy = e.clientY; ox = n.x; oy = n.y;
+      g.setPointerCapture(e.pointerId);
+    });
+    g.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      n.x = ox + (e.clientX - sx) / view.k; n.y = oy + (e.clientY - sy) / view.k;
+      paint();
+    });
+    const up = () => { if (down) { down = false; setTimeout(() => { n.fixed = false; }, 400); } };
+    g.addEventListener('pointerup', up);
+    g.addEventListener('pointercancel', up);
+  }
+
+  function select(n, g) {
+    if (selected) selected.el.classList.remove('sel');
+    selected = n;
+    g.classList.add('sel');
+    n.labelEl.style.display = '';
+    panel.querySelectorAll('.kv,.note,.tags,.tags + .note').forEach((el) => el.remove());
+    const add = (k, v) => {
+      if (v == null || v === '') return;
+      const row = document.createElement('div');
+      row.className = 'kv';
+      row.innerHTML = `<span>${k}</span><span></span>`;
+      row.lastChild.textContent = String(v);
+      panel.appendChild(row);
+    };
+    const h2 = panel.querySelector('h2');
+    h2.textContent = n.display || n.name || n.qq;
+    panel.querySelector('.sub').textContent = n.id === 'self'
+      ? '所有连线都从她这里发出去。' : `QQ ${n.qq} · ${n.label}`;
+    // 判定（2026-11-27）：与提示词同源的统筹态度分（记仇 × 多轴，记仇优先），不是即时感觉。
+    add('判定', n.id === 'self' ? '—'
+      : (n.attitude ? `${n.label} · 态度分 ${n.attitude.score}` : '未判定（没有关系数据）'));
+    if (n.attitude) {
+      add('记仇分', n.attitude.grudge == null ? '未记过账' : n.attitude.grudge);
+      add('多轴综合', n.attitude.axesScore == null ? '—' : n.attitude.axesScore);
+    }
+    // 此刻情绪（2026-11-28 修）：后端已按半衰期衰减到此刻；与基线持平就是平静，
+    // 不该把基线 8 显示成「怒气 8」，也不该把两周前的好感快照当成现在。
+    if (n.id !== 'self') {
+      const angerBase = Number(n.angerBaseline ?? 8);
+      const affBase = Number(n.affectionBaseline ?? 55);
+      const angerTxt = n.anger == null ? '—'
+        : (Number(n.anger) - angerBase >= 8 ? `有点火 ${n.anger}（平时 ${angerBase}）` : `平静（平时 ${angerBase}）`);
+      const affTxt = n.affection == null ? '—'
+        : `${n.affection}${Math.abs(Number(n.affection) - affBase) < 5 ? '（和平时差不多）'
+          : (Number(n.affection) < affBase ? '（比平时淡）' : '（比平时暖）')}`;
+      add('此刻情绪', `好感 ${affTxt} · 怒气 ${angerTxt}`);
+    }
+    add('互动', n.interactions ? n.interactions + ' 次' : '—');
+    add('最近', n.lastSeen ? new Date(n.lastSeen).toLocaleString('zh-CN') : '—');
+    // 身份是多值的：她记过「同事」也记过「朋友」，这里两个都显示，不互相覆盖。
+    add('身份', (n.roles || []).length ? n.roles.map((r) => r.label).join(' · ') : '未标注');
+    // 身份阶梯与关系动态（2026-11-27 接入口径：阶梯是挣出来的，动态看五轴+衰减）
+    add('阶梯', n.tier
+      ? (n.tier.family ? '家人（不参与阶梯）'
+        : `${n.tier.name}${n.tier.days != null ? ` · 已 ${n.tier.days} 天` : ''}${n.tier.verified ? ' · 已验证' : ''}${n.tier.projected ? ' · 估算' : ''}`)
+      : '—');
+    const dy = n.dynamics;
+    if (dy) {
+      add('关系阶段', dy.stageName || '—');
+      add('亲近度', dy.affinity == null ? '—' : `${dy.affinity}/100`);
+      const ax = dy.axes || {};
+      const AX = [['trust', '信任'], ['affection', '好感'], ['respect', '尊重'], ['excitement', '兴奋'], ['devotion', '投入']];
+      add('五轴', AX.map(([k, l]) => (ax[k] == null ? '' : `${l} ${ax[k]}`)).filter(Boolean).join('｜') || '—');
+      add('关系近况', dy.idleDays == null ? '—' : (dy.idleDays >= 2 ? `${dy.idleDays} 天没聊，关系在变淡` : '最近有聊'));
+    }
+    if ((n.roles || []).length) {
+      const box = document.createElement('div');
+      box.className = 'tags';
+      for (const r of n.roles) {
+        const el = document.createElement('span');
+        el.className = 'tag';
+        el.style.background = '#fff';
+        el.style.border = `1px solid ${r.color}`;
+        el.style.color = r.color;
+        el.textContent = r.label;
+        box.appendChild(el);
+      }
+      panel.appendChild(box);
+    }
+    if (n.tags?.length) {
+      const tags = document.createElement('div');
+      tags.className = 'tags';
+      tags.innerHTML = n.tags.map((t) => `<span class="tag"></span>`).join('');
+      tags.querySelectorAll('.tag').forEach((el, i) => { el.textContent = n.tags[i]; });
+      panel.appendChild(tags);
+    }
+    const lines = [];
+    if (n.attitude?.reason) lines.push('判定依据：' + n.attitude.reason);
+    if (n.tier?.reason) lines.push('阶梯依据：' + n.tier.reason);
+    if (n.note) lines.push('备注：' + n.note);
+    if (n.impressions?.length) lines.push('印象：' + n.impressions.join('、'));
+    const rel = (graph.edges || []).filter((e) => e.kind !== 'feels' && (e.from === n.id || e.to === n.id));
+    if (rel.length) {
+      lines.push('她记下的关系：' + rel.map((e) => {
+        const other = graph.nodes.find((x) => x.id === (e.from === n.id ? e.to : e.from));
+        return `${other?.display || other?.name || '?'}（${e.label}${e.note ? '·' + e.note : ''}）`;
+      }).join('；'));
+    }
+    if (lines.length) {
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = lines.join('\n');
+      panel.appendChild(note);
+    }
+  }
+
+  // 缩放 / 平移
+  function applyView() {
+    vp.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
+  }
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = stage.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const k2 = Math.max(0.35, Math.min(3, view.k * (e.deltaY < 0 ? 1.12 : 0.89)));
+    view.x = mx - (mx - view.x) * (k2 / view.k);
+    view.y = my - (my - view.y) * (k2 / view.k);
+    view.k = k2; applyView();
+  }, { passive: false });
+
+  let pan = null;
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.node')) return;
+    pan = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+    stage.classList.add('dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!pan) return;
+    view.x = pan.vx + (e.clientX - pan.x); view.y = pan.vy + (e.clientY - pan.y); applyView();
+  });
+  window.addEventListener('pointerup', () => { pan = null; stage.classList.remove('dragging'); });
+  svg.addEventListener('dblclick', () => { view = { x: 0, y: 0, k: 1 }; applyView(); });
+
+  $('#refresh').onclick = () => load();
+  $('#range').onchange = () => { if (graph) render(); };
+  let qt = 0;
+  $('#q').oninput = () => { clearTimeout(qt); qt = setTimeout(() => { if (graph) render(); }, 220); };
+  window.addEventListener('resize', () => { if (graph) paint(); });
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "note": "整机入口登记表（2026-12-28）。import 型入口（package.json main/bin/scripts、scripts 顶层、src/index 等）之外的能力，必须在这里显式声明：①entries = 真入口（参与可达图）；②knownOrphans = 已定性但生产不可达的模块（历史债，不判红，但过 deleteBy 就判红）。为什么需要它：MCP server、定时任务、外部 spawn 这类入口在代码图里永远是「没人 import 的孤儿」，一刀切进白名单等于把债埋掉；这里要求每条都写清「谁点名它、为什么还在、什么时候删」。",
+  "updated": "2026-12-28",
+  "entries": [
+    {
+      "path": "src/mcp/mcp-snowluma-safe.js",
+      "kind": "mcp",
+      "why": "scripts/setup-dsh.mjs:194 把它注册成 snowluma MCP server。当前 disabled: true —— 2026-12-26 起 50 个工具全部退役，改由 DSH 内部插件 her-qq-tools 提供；这里保留登记是为了「回滚某工具」时能一眼看到入口在哪，回滚要同时改 disabled 和 dsh/mcp-retired.json。",
+      "brought": "core-read/core-social/tools-* 等 11 个工具模块由此可达"
+    },
+    {
+      "path": "src/mcp/mcp-web-search-safe.js",
+      "kind": "mcp",
+      "why": "scripts/setup-dsh.mjs:197 注册（disabled: true）。2026-12-14 起改由 lazy-hub 门面按需拉起，这里 disabled 是防两边重复起进程。"
+    },
+    {
+      "path": "src/mcp/mcp-qq-diary.js",
+      "kind": "mcp",
+      "why": "scripts/setup-dsh.mjs:199 注册（disabled: true）。近 5 天 0 次调用，改 lazy-hub 按需拉起。"
+    }
+  ],
+  "knownOrphans": [
+    {
+      "path": "src/autonomous/autonomous-handy-lib.js",
+      "verdict": "test-only",
+      "evidence": "只被 scripts/test-autonomous-handy.mjs 引用；scripts/handy-scan.mjs 里是字符串点名，不是 import",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/autonomous/autonomous-scheduler-lib.js",
+      "verdict": "test-only",
+      "evidence": "被 7 个 test-*.mjs 引用（test-autonomous-scheduler / hops / presence-tier / rhythm-budget 等），生产入口 scripts/autonomous-scheduler.mjs 未 import 它",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/content-source-lib.js",
+      "verdict": "test-only",
+      "evidence": "只被 scripts/test-content-source.mjs 引用（用字符串拼路径，静态图看不到）",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/core/session-router.mjs",
+      "verdict": "test-only",
+      "evidence": "只有同名测试 src/core/session-router.test.mjs 引用",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/identity-anchor.mjs",
+      "verdict": "pending-wire",
+      "evidence": "不是死码：docs/回归欠账-20261216.md:11 把它列为 A3 真回归——文件在、单测 A2/A4/A5 通过，但 renderIdentityAnchor 在生产零调用，dsh-world 的 promptSection.js 也没接；IDENTITY_ANCHOR_WIRED=1 时 test-identity-anchor 5/5。它欠的是「接线」不是「删除」",
+      "deleteBy": "2027-06-30"
+    },
+    {
+      "path": "src/identity/identity-drift-probe.mjs",
+      "verdict": "test-only",
+      "evidence": "只被 scripts/test-identity-drift-probe.mjs 与 scripts/regression-check.mjs 引用（后者用字符串）",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/mcp/mcp-computer-readonly.js",
+      "verdict": "poc-spawn",
+      "evidence": "scripts/poc-mem/discover-tools.mjs:6 用绝对路径 args 直接 spawn 它（不是 import，所以静态图看不见）；scripts/check-empty-catch.mjs:101 也引用它的脚本文本做豁免说明。删它要同时改这两处",
+      "deleteBy": "2027-06-30"
+    },
+    {
+      "path": "src/mcp/mcp-host-server.js",
+      "verdict": "compliance-anchor",
+      "evidence": "不能删：scripts/test-audit-setup-guards.mjs:117-123 直接读它的源码做 EULA §5.4 / L6 不变量断言（不得再出现 start_snowluma / stop_snowluma / allowProcessControl）。它虽然已不注册为 MCP（setup-dsh.mjs:187 注释写明已裁），但仍是合规断言的载体",
+      "deleteBy": "2027-06-30"
+    },
+    {
+      "path": "src/mcp/mcp-memory.js",
+      "verdict": "test-only",
+      "evidence": "被 scripts/test-memory-mcp.mjs / test-person-model-access.mjs 引用，生产侧无 import；ops.mjs 只是字符串提到路径",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/memory/memory-scope.js",
+      "verdict": "test-only",
+      "evidence": "只被 scripts/test-memory-scope.mjs 引用",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/owner/owner-reminder-lib.js",
+      "verdict": "test-only",
+      "evidence": "只被 scripts/test-owner-reminder.mjs 引用；生产入口 owner-remind-dispatch.mjs 走的是 lib-owner-remind-queue.mjs",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/task/task-queue.js",
+      "verdict": "test-only",
+      "evidence": "只被 scripts/test-task-queue.mjs 引用；arch-gate 2026-12-15 就把它列为「真没接线」的那一条",
+      "deleteBy": "2027-03-31"
+    },
+    {
+      "path": "src/token/token-scope.js",
+      "verdict": "test-only",
+      "evidence": "被 scripts/test-token-scope.mjs / test-audit.mjs 引用，生产侧无 import",
+      "deleteBy": "2027-03-31"
+    }
+  ]
+}

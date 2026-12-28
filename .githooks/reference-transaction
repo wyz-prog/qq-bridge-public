@@ -1,0 +1,47 @@
+#!/bin/sh
+# reference-transaction（2026-12-22）—— 覆盖 post-commit 覆盖不到的提交
+#
+# 为什么需要它（查证过，不是猜的）：
+#   · git 官方文档 Documentation/git-rebase.adoc「Hooks」一节原话：rebase 的 apply 后端
+#     「传统上不调用 post-commit」，两个后端调钩子「是实现层面的偶然，而不是设计」。
+#   · 于是 rebase / merge / cherry-pick / am / reset --hard 产生的提交，post-commit 一概不知道。
+#   · reference-transaction 是唯一在**引用真正更新**时触发的钩子（git 2.40+，本机 2.56.1），
+#     社区做全覆盖的项目（git-hooks、git-bolt）都是 post-commit + post-merge + post-rewrite
+#     + reference-transaction 这一套；本仓不需要四件套——queue 按 sha 去重，重复点火无害。
+#
+# 只做两件事：过滤出「本地分支真的前进了」，然后把这件事交给既有的点火器。
+# 一切拦截/限流/记账逻辑都不在这里复制一遍，避免又出现两份行为不一致的门禁。
+#
+# 2026-12-22 审查器问过一句（待你定里的那条）：「对并非本地新产生的提交也点火，会重复审」。
+# 查过之后决定**不加祖先判断**（git merge-base --is-ancestor "$old" "$new"），理由：
+#   · 加了会把 rebase 挡掉 —— rebase 重写出来的提交与旧提交没有祖先关系，但它们确实是新工作，
+#     正是这套钩子要补的缺口（见上面 rebase 不调 post-commit 的那段）。
+#   · reset --hard 后退、branch -f、checkout -B 这类"ref 指向已有提交"的情况，
+#     hook-post-commit 里按 sha 去重（账本已有 PASS/FAIL/NEED_HUMAN 就不重审，SKIP 不算）已经兜住，
+#     不会重复花 token。所以这一层只负责"点火"，判断留给账本，单一真相源。
+state="$1"
+[ "$state" = "committed" ] || exit 0
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+REVIEW_HOME=${REVIEW_HOME:-D:/agent-data/mcp-review}
+[ -f "$REVIEW_HOME/hook-post-commit.mjs" ] || exit 0
+MIN_LINES=${REVIEW_MIN_LINES:-3}
+
+while read -r old new ref; do
+  case "$ref" in
+    refs/heads/*) ;;                 # 只看本地分支；tag、refs/remotes/* 一律不审
+    *) continue ;;
+  esac
+  case "$new" in
+    0000000000000000000000000000000000000000*) continue ;;   # 删分支：没有新提交
+  esac
+  case "$old" in
+    0000000000000000000000000000000000000000*) continue ;;   # 新建分支：引用刚创建，指向的是已有提交，不是新提交
+  esac
+  [ "$old" = "$new" ] && continue                            # 引用没动
+
+  # 立刻返回（hook-post-commit 自己带锁、异步起工人、失败只落日志），不拖慢 git 命令
+  node "$REVIEW_HOME/hook-post-commit.mjs" --repo="$ROOT" --min-lines="$MIN_LINES" || true
+done
+
+exit 0

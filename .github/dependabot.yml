@@ -1,0 +1,32 @@
+# 依赖自动更新（2026-12-28 加）。
+# 社区口径（safeguard.sh / quintelier.dev / superdevresources 三篇一致）：
+#   weekly + open-pull-requests-limit 限流 + groups 把 minor/patch 合一组，
+#   否则一次几十个独立 PR 直接把注意力烧完，最后人就不看了——等于没开。
+#   major 故意不合并：breaking change 要逐个读，混在一组里只会被一起合掉。
+# Dependabot 本身不消耗 Actions 分钟额度，所以 engine 仓的账单问题不影响它。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    groups:
+      dev-minor-patch:
+        dependency-type: development
+        update-types: ["minor", "patch"]
+      prod-minor-patch:
+        dependency-type: production
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 3

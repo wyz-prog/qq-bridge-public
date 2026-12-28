@@ -1,0 +1,45 @@
+# 密钥扫描配置（2026-11-20）
+#
+# 为什么要有这一层：config.json 里躺着 SnowLuma 的 accessToken、
+# 控制台 consoleToken、各模型池 key，而 .gitignore 只是「不主动加」，
+# 挡不住 `git add -f`、挡不住手滑命名的备份文件。实测 git 历史里
+# 已经有 1 个仍然有效的 token 进了版本库（commit a1085103 的
+# `config.json.after-20261030-membudget`），靠人眼看 commit 是看不住的。
+#
+# 用法：
+#   node scripts/secret-scan.mjs --staged     # 提交前（pre-commit 自动调）
+#   node scripts/secret-scan.mjs --history    # 全历史复查
+#
+# 规则集直接继承 gitleaks 官方默认（200+ 条，覆盖各家云厂商 key 形态），
+# 这里只做减噪：仓库里唯一的「假密钥聚集地」是测试脚本，它们本来就该
+# 出现 sk-xxx / token=abc 这类语料。
+
+title = "qq-bridge secret scan"
+
+[extend]
+# 官方默认规则。升级 gitleaks 二进制即升级规则，不用改本文件。
+useDefault = true
+
+# 补一条官方没覆盖的：**裸厂商前缀 key**。
+# 实测 gitleaks 8.30.1 的默认 `generic-api-key` 要求附近有 apiKey/secret 之类的
+# 关键词，`const k = "sk-proj-...";` 这种写法它不报（2026-11-20 当场验的）。
+# 而人粘贴 key 时最常犯的恰恰是「变量名随便起一个」。
+[[rules]]
+id = "vendor-prefixed-key"
+description = "厂商前缀的裸密钥（无赋值上下文时默认规则不敏感）"
+regex = '''\b(?:sk-(?:proj-|ant-|svcacct-|live-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|glpat-[A-Za-z0-9_-]{20})\b'''
+tags = ["key", "vendor"]
+
+[allowlist]
+description = "本仓库明确不是真实凭据的位置"
+
+# 只放测试语料文件本身。刻意不写宽泛的 `test` 目录 —— 加了等于给
+# 任何叫 test 的目录开豁免，真 token 误存进去就再也不会报。
+paths = [
+  '''^scripts/test-[^/]+\.mjs$''',
+]
+
+# 占位符形态：写了 key 的样子但不是值。
+regexes = [
+  '''(?i)(REDACTED|\*\*\*|xxxxxxxx|your[_-]?(api[_-]?)?(key|token|secret)|placeholder|example[_-]?token)''',
+]
