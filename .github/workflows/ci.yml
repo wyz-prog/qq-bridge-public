@@ -1,0 +1,53 @@
+name: ci
+
+# 由 scripts/public-push.mjs 生成，别在公开副本里手改（下次导出会覆盖）。
+# 只跑「跟机器无关」的判据；privacy-scan 在 CI 里不注入当前机器用户名/家目录
+# （scripts/lib/machine-rules.mjs 判 CI=true 直接返回空），所以 runner 不会被当私料。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# 2026-12-28：最小权限。不写 permissions 时 GITHUB_TOKEN 按仓库默认给读写，
+# 公开仓上任何被注入的脚本都能用它改仓（OpenSSF Scorecard 的 Token-Permissions 判 High）。
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 2026-12-28：只测 22。engines 已写 `>=22.13.0 <23`，测 20 是在验一个
+        # 自己声明不支持的版本，一半矩阵白跑。
+        node: [22]
+    steps:
+      # 2026-12-28：按 commit SHA 固定（Scorecard Pinned-Dependencies 判 Medium；tag 可被上游改指）。
+      # 注释里的版本是给人看的，scripts/daily-verify.mjs 会拿它跟上游 releases/latest 比对。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 隐私扫描（公开树里不许有本机私料）
+        run: node scripts/privacy-scan.mjs
+      - name: 导入链完整性
+        run: node scripts/check-import-resolution.mjs
+
+  # 2026-12-28：CodeQL（Scorecard 的 SAST 判 High，只认「github-code-scanning 应用出现在最近
+  # 约 30 个已合并 PR」或「workflow 里出现 github/codeql-action」两种证据）。
+  # 为什么只在公开仓跑：engine 是私有仓，Actions 因账单每个 run 6~9 秒失败；public/toolkit
+  # 免费且不限分钟数。分析 javascript-typescript 不需要 npm ci，纯源码扫描。
+  # 权限按 job 最小化：顶层只有 contents: read，这里只额外授 security-events: write。
+  codeql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2 # v4
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2 # v4

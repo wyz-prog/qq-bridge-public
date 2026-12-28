@@ -1,0 +1,161 @@
+# 手工维护（不需要 scripts/build-agent-preset-patches.mjs 生成——qq-home 没有大段 persona）。
+#
+# 为什么要有这个 preset（2026-11-02，第二轮修正）：
+#   dsh-world 的 belongsToWorld() 决定「谁的 system prompt 里常驻她的人设（persona.md）和世界设定」，
+#   以及谁拿世界记忆（串门）。它原本只比单个 agentPreset，于是家和 QQ 只能二选一。
+#   现在的做法是让 dsh-world 认**一组** preset（agentPresets 名单，见
+#   scripts/patch-dsh-world-preset-group.mjs），家和 QQ 归为同一组，默认工作区排除在外。
+#
+#   为什么家不直接用 qq-chat-v2（那样就真的"共用一个 preset"了）：
+#     qq-chat-v2 挂着 qq-tool-restrict，它是**执行期白名单**——不在 SAFE_PREFIXES/SAFE_EXACT 里的
+#     工具一律拒绝，而白名单只有 snowluma / web-search-safe / qq_ / ask_user_question / todo_write /
+#     vision(部分) / mnemon(部分)，**没有 dsh-world 自己的工具，也没有 read/write/bash**。
+#     家会话套上它就干不了活；反过来让 QQ 用本 preset（plugins: []）会失去守卫、拿到全部本地工具。
+#   所以：家 = 本 preset（不挂任何 QQ 工具，省上下文，保留全部本地能力）；
+#        QQ = qq-chat-v2（QQ 工具 + 守卫）；两者靠 agentPresets 归组，工作区 standard 不受影响。
+#
+# 家会话已存在时不会自动切换 —— 声明只影响之后创建的 Agent。现状的家会话
+#   session-0bec137e-7525-47a1-8e67-97bc8f6ea2a1（life.json 的 homeSessionId）
+#   会话头已单独改成 qq-home（不能重建：isHome 按 id 过滤历史，换 id 会让已归档的 320+ 轮对话立刻不可见）。
+#   改法是破 zstd 多帧、只替换第一帧，细节见 knowledge-base/cases/20261102-agent-preset-three-buckets-and-zstd-header-edit.md
+- insert:
+    - id: preset-qq-home
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: qq-home
+        name: 她自己的家
+        description: 家会话专用：能力与默认工作区一致（不挂任何 QQ 工具，不占她上下文）；靠 dsh-world 的 agentPresets 名单与 qq-chat-v2 归为一组，共同获得人设与世界设定注入。
+        order: 12
+        # ── 2026-12-28：家会话补回压缩/剪枝（此前 plugins: []，家会话 realm 里**没有任何压缩引擎**）──
+        # 症状（现场数据）：家会话 250 轮只压过 1 次、prunes 恒 0，每轮喂给模型的 tokens ≈ 82,810 /
+        #   83,045 / 83,287（.dshw-usage.json 当日账本，模型 sn-sensenova-6-9-flash），
+        #   折成钱 ≈ ¥0.166/轮。而 profile 顶层那条 compaction-basic 在 HOST plane，被 preset 的
+        #   isolate realm 挡在外面（见 local-plugins/her-compaction/README.md「注册方式」），管不到家会话。
+        # 做法：照 qq-chat-v2 的形状补 isolate group，引擎用 her-compaction（与 QQ 侧同一份，裸说明符
+        #   从 profile/node_modules 解析，避免「Receiver must be an instance of class Session」）。
+        # 阈值：her-compaction 代码里把全局 thresholdRatio 钉在 0.534（QQ 侧防「每步压一次、可压区 934」），
+        #   所以家会话按 modelPolicies 精确匹配它的实跑模型（raccoon-vision/sn-sensenova-6-9-flash，
+        #   cw=512000 实测），阈值 0.12 = 61,440；保留尾巴 12,288（必须小于可压 surface 总量 32,661，
+        #   否则官方 selectCompactableRange 返回 null、永不压缩 —— 2026-12-28 实测踩过）。
+        #   工具(≈21K)+系统(≈9.8K) 是压不动的固定开销，要再降只能动工具面/注入面。
+        # 回滚：把下面整段 plugins 改回 `plugins: []`（备份 qq-home.patch.yml.bak-nocompaction-20261228）。
+        plugins:
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: her-compaction
+                config:
+                  thresholdRatio: 0.375
+                  retainTokens: 12288
+                  headroomTokens: 16384
+                  maxTokens: 32768
+                  auto: true
+                  modelPolicies:
+                    # 2026-12-28 三处实测修正（探针 her-compaction-probe.log 的 diag-null 行）：
+                    # ① 这个模型真实窗口 cw=512000（不是旧注释以为的 262144），按 0.12 算阈值 = 61,440，
+                    #    而家会话每轮 74,547 / 74,784 早就越过 —— 所以「不压」不是阈值没到。
+                    # ② 真正拦路的是 retainTokens：可压 surface 节点一共只有 32,661 token，
+                    #    官方要求保留尾巴 retainTokens(32,768) 小于可压总量，于是 selectCompactableRange
+                    #    直接返回 null（diag-null ... tailAcc=32661 keepFrom=0）。改成 12,288 才有得压。
+                    # ③ 压完的底不会低于工具+系统那部分（toolsTokens 20,999 + systemTokens 9,815 压不动），
+                    #    所以家会话每轮成本的下一刀必须落在工具面/注入面，不在这条压缩线上。
+                    - provider: raccoon-vision
+                      model: sn-sensenova-6-9-flash
+                      thresholdRatio: 0.12
+                      retainTokens: 12288
+                      headroomTokens: 16384
+                      maxTokens: 32768
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+          # 2026-12-28：每轮重复注入的「当前状态」类消息（会话信息 / PTC 环境 / 我的时间 /
+          # mnemon 记忆快照）都自称取代旧副本，窗口里只留最新一份。家会话实测这四类
+          # 合计 8,000+ token/轮。实现见 plugins/qq-agent-presets/qq-inject-prune.mjs。
+          # 回滚：删掉本段，重启。
+          - id: qq-inject-prune
+            name: qq-agent-presets/qq-inject-prune.mjs
+          # 2026-12-28：冷工具闸。家会话每轮为工具清单付 21,467 token，其中 16 个 mnemon_* 工具
+          # 在近 197 个会话里零真实调用（合计 3,219 token/轮）。这里把它们从本轮 schema 里收起，
+          # 留一个 tool_unhide（检索式放开，默认 10 分钟窗口，过期自动收回）——
+          # 一个工具都没删、handler 都在，需要时放开即用；宿主 undo 探针不过就整体 fail-open 不收起。
+          # 回滚：删掉下面这整段（备份 qq-home.patch.yml.bak-notoolgate-20261228），重启。
+          - id: tool-gate
+            name: her-tool-gate
+            config:
+              enabled: true
+              deny:
+                - mnemon_document_create
+                - mnemon_document_manage
+                - mnemon_document_search
+                - mnemon_forget
+                - mnemon_link
+                - mnemon_memory_bodies
+                - mnemon_memory_body_create
+                - mnemon_memory_body_merge
+                - mnemon_memory_body_update
+                - mnemon_recall
+                - mnemon_related
+                - mnemon_remember
+                - mnemon_status
+                - mnemon_subagent_result
+                - mnemon_view_action
+                - mnemon_view_route
+                # 2026-12-28 第二批：vision 家族 14 个里 12 个零/长期零调用（3,082 token/轮）。
+                # 保留 vision_describe 与 vision_present（8.4 天前真用过，是「看图」主路径），
+                # 其余收起；要看图/识别截图时 tool_unhide（家族词已含 看图、识别、截图、OCR）。
+                - vision_ocr
+                - vision_bootstrap
+                - vision_long_screenshot_ocr
+                - vision_html_screenshot
+                - vision_detect
+                - vision_ground
+                - vision_trace
+                - vision_materialize
+                - vision_pixel_diff
+                - vision_crop
+                - vision_extract_foreground
+                - vision_colors
+                # 2026-12-28 第三批：按台账 8 天零调用收掉 14 个散名字（3,490 token/轮）。
+                # 判据：lastDays=20814.8（等价「从没被真实调用过」）或 >7 天零调用；
+                # 保留真在用的同类：generate_image（5.5 天前用过）、web_act/web_look/desktop_look（她看网页/桌面的现路径）。
+                # 图片、视频各留一个在面里，避免「要生图却找不到」；其余放开靠 hints 里的中文词。
+                - image_generate
+                - generate_video
+                - video_generate
+                - read_page
+                - x_search
+                - dsh_subscriptions_x_search
+                - plugin_health
+                - dsh_connector_sign_in
+                - purge_apply
+                - purge_status
+                - purge_revert
+                - read_mcp_resource
+                - list_mcp_resources
+                - list_mcp_resource_templates
+              # 散名字没有共同前缀，FAMILY_HINTS 认不到；按名补一份中文家族词（tool_unhide 检索用）。
+              hints:
+                image_generate: '生成图 生图 出图 画图 画画 一张图 画张 图片 海报'
+                generate_video: '生成视频 做视频 视频 短片 动画'
+                video_generate: '生成视频 做视频 视频 短片 动画'
+                read_page: '网页 网页内容 打开网页 读取页面 抓网页 看网页 链接 页面'
+                x_search: '推特 推文 热搜 搜索'
+                dsh_subscriptions_x_search: '推特 推文 热搜 订阅 搜索'
+                purge_apply: '清理 清除 归档 删旧 整理记忆'
+                purge_status: '清理 进度 状态'
+                purge_revert: '清理 恢复 撤销 撤回清理'
+                plugin_health: '插件 健康 体检 自检'
+                dsh_connector_sign_in: '登录 授权 连接器 凭证'
+                read_mcp_resource: '资源 读取'
+                list_mcp_resources: '资源 列表'
+                list_mcp_resource_templates: '资源 模板'

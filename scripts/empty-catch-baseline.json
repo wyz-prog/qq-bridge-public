@@ -1,0 +1,1882 @@
+{
+  "note": "empty-catch 基线：历史裸空 catch 兜底；新增无注释/无日志的空 catch 必须补记录或上抛。",
+  "updatedAt": "2026-12-20T03:59:14.674Z",
+  "entries": [
+    {
+      "file": "scripts/_oldrules/affinity-lib.js",
+      "line": 321
+    },
+    {
+      "file": "scripts/affinity-shadow-stats.mjs",
+      "line": 48
+    },
+    {
+      "file": "scripts/agent-lease.mjs",
+      "line": 116
+    },
+    {
+      "file": "scripts/arbitrate-history-attacks.mjs",
+      "line": 71
+    },
+    {
+      "file": "scripts/atomic-write.mjs",
+      "line": 79
+    },
+    {
+      "file": "scripts/audit-bridge-harness.mjs",
+      "line": 388
+    },
+    {
+      "file": "scripts/audit-bridge-harness.mjs",
+      "line": 829
+    },
+    {
+      "file": "scripts/backup-prune.mjs",
+      "line": 57
+    },
+    {
+      "file": "scripts/backup-prune.mjs",
+      "line": 115
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 89
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 104
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 199
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 252
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 297
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 463
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 467
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 504
+    },
+    {
+      "file": "scripts/bridge-daemon.mjs",
+      "line": 512
+    },
+    {
+      "file": "scripts/build-affinity-corpus.mjs",
+      "line": 210
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 103
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 121
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 165
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 167
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 452
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 611
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 633
+    },
+    {
+      "file": "scripts/butler.mjs",
+      "line": 726
+    },
+    {
+      "file": "scripts/cdp-session.mjs",
+      "line": 68
+    },
+    {
+      "file": "scripts/check-daemon-host.mjs",
+      "line": 35
+    },
+    {
+      "file": "scripts/check-daemon-host.mjs",
+      "line": 61
+    },
+    {
+      "file": "scripts/check-daemon-host.mjs",
+      "line": 69
+    },
+    {
+      "file": "scripts/check-daemon-host.mjs",
+      "line": 116
+    },
+    {
+      "file": "scripts/check-daemon-host.mjs",
+      "line": 122
+    },
+    {
+      "file": "scripts/check-esm-require.mjs",
+      "line": 17
+    },
+    {
+      "file": "scripts/check-onebot-status.mjs",
+      "line": 67
+    },
+    {
+      "file": "scripts/check-plugin-health.mjs",
+      "line": 152
+    },
+    {
+      "file": "scripts/check-plugin-health.mjs",
+      "line": 266
+    },
+    {
+      "file": "scripts/check-plugin-health.mjs",
+      "line": 294
+    },
+    {
+      "file": "scripts/check-plugin-health.mjs",
+      "line": 308
+    },
+    {
+      "file": "scripts/ci-sync.mjs",
+      "line": 128
+    },
+    {
+      "file": "scripts/compare-vision-quality.mjs",
+      "line": 71
+    },
+    {
+      "file": "scripts/compare-vision-quality.mjs",
+      "line": 74
+    },
+    {
+      "file": "scripts/compare-vision-quality.mjs",
+      "line": 89
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 121
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 172
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 175
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 200
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 253
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 259
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 298
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 382
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 414
+    },
+    {
+      "file": "scripts/config-guard.mjs",
+      "line": 428
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 70
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 73
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 83
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 91
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 156
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 224
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 251
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 282
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 334
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 343
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 349
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 352
+    },
+    {
+      "file": "scripts/daemon-host.mjs",
+      "line": 361
+    },
+    {
+      "file": "scripts/daemon-worker-shim.mjs",
+      "line": 27
+    },
+    {
+      "file": "scripts/daemon-worker-shim.mjs",
+      "line": 33
+    },
+    {
+      "file": "scripts/daily-selfcheck.mjs",
+      "line": 21
+    },
+    {
+      "file": "scripts/daily-selfcheck.mjs",
+      "line": 72
+    },
+    {
+      "file": "scripts/daily-selfcheck.mjs",
+      "line": 109
+    },
+    {
+      "file": "scripts/daily-selfcheck.mjs",
+      "line": 124
+    },
+    {
+      "file": "scripts/derive-interest-seeds.mjs",
+      "line": 59
+    },
+    {
+      "file": "scripts/diagnose-memory-tools.mjs",
+      "line": 72
+    },
+    {
+      "file": "scripts/doubao-web-checkin.mjs",
+      "line": 119
+    },
+    {
+      "file": "scripts/doubao-web-checkin.mjs",
+      "line": 336
+    },
+    {
+      "file": "scripts/dsh-guard.mjs",
+      "line": 123
+    },
+    {
+      "file": "scripts/dsh-guard.mjs",
+      "line": 150
+    },
+    {
+      "file": "scripts/dsh-guard.mjs",
+      "line": 153
+    },
+    {
+      "file": "scripts/dsh-guard.mjs",
+      "line": 339
+    },
+    {
+      "file": "scripts/dsh-health-report.mjs",
+      "line": 87
+    },
+    {
+      "file": "scripts/dsh-health-report.mjs",
+      "line": 193
+    },
+    {
+      "file": "scripts/dsh-hot-files.mjs",
+      "line": 122
+    },
+    {
+      "file": "scripts/dsh-hot-files.mjs",
+      "line": 125
+    },
+    {
+      "file": "scripts/dsh-port-watchdog.mjs",
+      "line": 33
+    },
+    {
+      "file": "scripts/dsh-port-watchdog.mjs",
+      "line": 436
+    },
+    {
+      "file": "scripts/dsh-port-watchdog.mjs",
+      "line": 549
+    },
+    {
+      "file": "scripts/dump-turn-events.mjs",
+      "line": 73
+    },
+    {
+      "file": "scripts/dump-turn-events.mjs",
+      "line": 74
+    },
+    {
+      "file": "scripts/emotion-semantic-shadow-stats.mjs",
+      "line": 51
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 49
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 89
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 99
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 135
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 189
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 195
+    },
+    {
+      "file": "scripts/exit-tracer.mjs",
+      "line": 218
+    },
+    {
+      "file": "scripts/gen-raccoon-patch-diff.mjs",
+      "line": 91
+    },
+    {
+      "file": "scripts/gptsovits-watchdog.mjs",
+      "line": 63
+    },
+    {
+      "file": "scripts/gptsovits-watchdog.mjs",
+      "line": 69
+    },
+    {
+      "file": "scripts/heal-ledger-lock.mjs",
+      "line": 80
+    },
+    {
+      "file": "scripts/health-watch.mjs",
+      "line": 76
+    },
+    {
+      "file": "scripts/health-watch.mjs",
+      "line": 136
+    },
+    {
+      "file": "scripts/health-watch.mjs",
+      "line": 139
+    },
+    {
+      "file": "scripts/health-watch.mjs",
+      "line": 204
+    },
+    {
+      "file": "scripts/health-watch.mjs",
+      "line": 268
+    },
+    {
+      "file": "scripts/her-life-runner.mjs",
+      "line": 20
+    },
+    {
+      "file": "scripts/label-affinity-eval.mjs",
+      "line": 106
+    },
+    {
+      "file": "scripts/label-affinity-eval.mjs",
+      "line": 111
+    },
+    {
+      "file": "scripts/lazy-mcp-hub.mjs",
+      "line": 39
+    },
+    {
+      "file": "scripts/lazy-mcp-hub.mjs",
+      "line": 52
+    },
+    {
+      "file": "scripts/lazy-mcp-hub.mjs",
+      "line": 166
+    },
+    {
+      "file": "scripts/lazy-mcp-hub.mjs",
+      "line": 184
+    },
+    {
+      "file": "scripts/lazy-mcp-hub.mjs",
+      "line": 185
+    },
+    {
+      "file": "scripts/ledger-lock-guard.mjs",
+      "line": 9
+    },
+    {
+      "file": "scripts/lib-exe.cjs",
+      "line": 10
+    },
+    {
+      "file": "scripts/lib-sink-cases.mjs",
+      "line": 75
+    },
+    {
+      "file": "scripts/lib-sink-cases.mjs",
+      "line": 80
+    },
+    {
+      "file": "scripts/library-index.mjs",
+      "line": 44
+    },
+    {
+      "file": "scripts/lingxi-add-account.mjs",
+      "line": 101
+    },
+    {
+      "file": "scripts/lingxi-add-account.mjs",
+      "line": 114
+    },
+    {
+      "file": "scripts/lingxi-add-account.mjs",
+      "line": 152
+    },
+    {
+      "file": "scripts/lingxi-checkin-direct.mjs",
+      "line": 40
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 102
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 170
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 180
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 423
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 472
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 654
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 1123
+    },
+    {
+      "file": "scripts/ops.mjs",
+      "line": 1124
+    },
+    {
+      "file": "scripts/patch-cost-meter-lock.mjs",
+      "line": 172
+    },
+    {
+      "file": "scripts/patch-model-window-names.mjs",
+      "line": 188
+    },
+    {
+      "file": "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js",
+      "line": 127
+    },
+    {
+      "file": "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js",
+      "line": 134
+    },
+    {
+      "file": "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js",
+      "line": 162
+    },
+    {
+      "file": "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js",
+      "line": 163
+    },
+    {
+      "file": "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js",
+      "line": 172
+    },
+    {
+      "file": "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js",
+      "line": 271
+    },
+    {
+      "file": "scripts/person-model.mjs",
+      "line": 211
+    },
+    {
+      "file": "scripts/person-model.mjs",
+      "line": 270
+    },
+    {
+      "file": "scripts/person-model.mjs",
+      "line": 284
+    },
+    {
+      "file": "scripts/persona-train.mjs",
+      "line": 766
+    },
+    {
+      "file": "scripts/poc-mem/bench-host.mjs",
+      "line": 27
+    },
+    {
+      "file": "scripts/probe-020-protocol.mjs",
+      "line": 65
+    },
+    {
+      "file": "scripts/probe-020-protocol.mjs",
+      "line": 166
+    },
+    {
+      "file": "scripts/probe-020-protocol.mjs",
+      "line": 176
+    },
+    {
+      "file": "scripts/probe-events.mjs",
+      "line": 79
+    },
+    {
+      "file": "scripts/probe-mcp-tool-schema.mjs",
+      "line": 74
+    },
+    {
+      "file": "scripts/probe-mcp-tool-schema.mjs",
+      "line": 82
+    },
+    {
+      "file": "scripts/probe-snowluma-heartbeat.mjs",
+      "line": 44
+    },
+    {
+      "file": "scripts/probe-tools.mjs",
+      "line": 87
+    },
+    {
+      "file": "scripts/probe-tools.mjs",
+      "line": 96
+    },
+    {
+      "file": "scripts/probe-tools.mjs",
+      "line": 97
+    },
+    {
+      "file": "scripts/probe-vision.mjs",
+      "line": 121
+    },
+    {
+      "file": "scripts/probe-vision.mjs",
+      "line": 126
+    },
+    {
+      "file": "scripts/probe-vision.mjs",
+      "line": 138
+    },
+    {
+      "file": "scripts/prune-dsh-sessions.mjs",
+      "line": 47
+    },
+    {
+      "file": "scripts/raccoon-auth-snapshot.mjs",
+      "line": 43
+    },
+    {
+      "file": "scripts/raccoon-daily-claim.mjs",
+      "line": 31
+    },
+    {
+      "file": "scripts/reapply-raccoon-guard-v3.mjs",
+      "line": 33
+    },
+    {
+      "file": "scripts/reapply-raccoon-guard.mjs",
+      "line": 35
+    },
+    {
+      "file": "scripts/restart-bridge-safe.mjs",
+      "line": 57
+    },
+    {
+      "file": "scripts/secret-history-scan.mjs",
+      "line": 87
+    },
+    {
+      "file": "scripts/secret-history-scan.mjs",
+      "line": 117
+    },
+    {
+      "file": "scripts/self-log.mjs",
+      "line": 97
+    },
+    {
+      "file": "scripts/send-test-group.mjs",
+      "line": 39
+    },
+    {
+      "file": "scripts/src-snapshot-watch.mjs",
+      "line": 76
+    },
+    {
+      "file": "scripts/src-snapshot-watch.mjs",
+      "line": 77
+    },
+    {
+      "file": "scripts/test-affinity-owner.mjs",
+      "line": 23
+    },
+    {
+      "file": "scripts/test-affinity-owner.mjs",
+      "line": 86
+    },
+    {
+      "file": "scripts/test-affinity-settle.mjs",
+      "line": 22
+    },
+    {
+      "file": "scripts/test-affinity-v2-outside-allow.mjs",
+      "line": 64
+    },
+    {
+      "file": "scripts/test-affinity-v2-outside-allow.mjs",
+      "line": 81
+    },
+    {
+      "file": "scripts/test-agent-token-grace.mjs",
+      "line": 75
+    },
+    {
+      "file": "scripts/test-archive-recall.mjs",
+      "line": 80
+    },
+    {
+      "file": "scripts/test-audit-regressions.mjs",
+      "line": 57
+    },
+    {
+      "file": "scripts/test-busy-gate-flaky-contract.mjs",
+      "line": 94
+    },
+    {
+      "file": "scripts/test-butler-trigger.mjs",
+      "line": 78
+    },
+    {
+      "file": "scripts/test-console-routes-session-lifecycle.mjs",
+      "line": 274
+    },
+    {
+      "file": "scripts/test-console-token-parity.mjs",
+      "line": 169
+    },
+    {
+      "file": "scripts/test-console-token-parity.mjs",
+      "line": 184
+    },
+    {
+      "file": "scripts/test-console-ui.mjs",
+      "line": 25
+    },
+    {
+      "file": "scripts/test-console.mjs",
+      "line": 14
+    },
+    {
+      "file": "scripts/test-context-aware-pick.mjs",
+      "line": 156
+    },
+    {
+      "file": "scripts/test-cross-chat.mjs",
+      "line": 17
+    },
+    {
+      "file": "scripts/test-doubao-safe-rotation.mjs",
+      "line": 153
+    },
+    {
+      "file": "scripts/test-dsh-auth.mjs",
+      "line": 30
+    },
+    {
+      "file": "scripts/test-dsh-auth.mjs",
+      "line": 71
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 37
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 38
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 74
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 75
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 192
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 193
+    },
+    {
+      "file": "scripts/test-dsh-session-retire.mjs",
+      "line": 195
+    },
+    {
+      "file": "scripts/test-dsh-v2-wait.mjs",
+      "line": 22
+    },
+    {
+      "file": "scripts/test-dsh-v2-wait.mjs",
+      "line": 76
+    },
+    {
+      "file": "scripts/test-dsh-v2-wait.mjs",
+      "line": 77
+    },
+    {
+      "file": "scripts/test-emotion-db.mjs",
+      "line": 229
+    },
+    {
+      "file": "scripts/test-emotion-people.mjs",
+      "line": 251
+    },
+    {
+      "file": "scripts/test-emotion-veto.mjs",
+      "line": 146
+    },
+    {
+      "file": "scripts/test-hardening.mjs",
+      "line": 160
+    },
+    {
+      "file": "scripts/test-heartbeat-lib.mjs",
+      "line": 135
+    },
+    {
+      "file": "scripts/test-kb-verdict.mjs",
+      "line": 77
+    },
+    {
+      "file": "scripts/test-life-line.mjs",
+      "line": 334
+    },
+    {
+      "file": "scripts/test-life-line.mjs",
+      "line": 353
+    },
+    {
+      "file": "scripts/test-life-line.mjs",
+      "line": 377
+    },
+    {
+      "file": "scripts/test-life-line.mjs",
+      "line": 403
+    },
+    {
+      "file": "scripts/test-life-line.mjs",
+      "line": 407
+    },
+    {
+      "file": "scripts/test-mcp-servers-stdio.mjs",
+      "line": 39
+    },
+    {
+      "file": "scripts/test-memory-mcp.mjs",
+      "line": 49
+    },
+    {
+      "file": "scripts/test-memory-mcp.mjs",
+      "line": 50
+    },
+    {
+      "file": "scripts/test-memory-store.mjs",
+      "line": 77
+    },
+    {
+      "file": "scripts/test-modelchain-capacity.mjs",
+      "line": 136
+    },
+    {
+      "file": "scripts/test-modelchain-perkey.mjs",
+      "line": 80
+    },
+    {
+      "file": "scripts/test-modelchain-policy.mjs",
+      "line": 233
+    },
+    {
+      "file": "scripts/test-onebot-connection.mjs",
+      "line": 70
+    },
+    {
+      "file": "scripts/test-outreach-e2e.mjs",
+      "line": 250
+    },
+    {
+      "file": "scripts/test-overflow-aftershock.mjs",
+      "line": 74
+    },
+    {
+      "file": "scripts/test-person-model-access.mjs",
+      "line": 88
+    },
+    {
+      "file": "scripts/test-quota-daily-wall.mjs",
+      "line": 118
+    },
+    {
+      "file": "scripts/test-raccoon-guard.mjs",
+      "line": 59
+    },
+    {
+      "file": "scripts/test-repeat-inject.mjs",
+      "line": 191
+    },
+    {
+      "file": "scripts/test-roast.mjs",
+      "line": 232
+    },
+    {
+      "file": "scripts/test-state-tx.mjs",
+      "line": 83
+    },
+    {
+      "file": "scripts/test-teleai-safe-enable.mjs",
+      "line": 34
+    },
+    {
+      "file": "scripts/test-teleai-safe-enable.mjs",
+      "line": 61
+    },
+    {
+      "file": "scripts/test-tier-quality.mjs",
+      "line": 21
+    },
+    {
+      "file": "scripts/test-tier-quality.mjs",
+      "line": 72
+    },
+    {
+      "file": "scripts/test-token-usage.mjs",
+      "line": 41
+    },
+    {
+      "file": "scripts/test-token-usage.mjs",
+      "line": 349
+    },
+    {
+      "file": "scripts/test-v2-initial-prompt.mjs",
+      "line": 37
+    },
+    {
+      "file": "scripts/test-voice-edge.mjs",
+      "line": 62
+    },
+    {
+      "file": "scripts/test-voice-edge.mjs",
+      "line": 110
+    },
+    {
+      "file": "scripts/test-voice-gui.mjs",
+      "line": 86
+    },
+    {
+      "file": "scripts/test-voice-preview.mjs",
+      "line": 57
+    },
+    {
+      "file": "scripts/test-voice-volume.mjs",
+      "line": 30
+    },
+    {
+      "file": "scripts/test-voice.mjs",
+      "line": 298
+    },
+    {
+      "file": "scripts/test-voice.mjs",
+      "line": 368
+    },
+    {
+      "file": "scripts/test-voice.mjs",
+      "line": 400
+    },
+    {
+      "file": "scripts/tick-all.mjs",
+      "line": 23
+    },
+    {
+      "file": "scripts/tick-all.mjs",
+      "line": 37
+    },
+    {
+      "file": "scripts/tick-all.mjs",
+      "line": 65
+    },
+    {
+      "file": "scripts/tick-all.mjs",
+      "line": 67
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 206
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 214
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 264
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 324
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 405
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 411
+    },
+    {
+      "file": "scripts/unified-watchdog-supervisor.mjs",
+      "line": 419
+    },
+    {
+      "file": "scripts/usage-backfill.mjs",
+      "line": 320
+    },
+    {
+      "file": "scripts/vault-longtail.mjs",
+      "line": 124
+    },
+    {
+      "file": "scripts/verify-dsh-021-adaptation.mjs",
+      "line": 78
+    },
+    {
+      "file": "scripts/verify-real-image-memory.mjs",
+      "line": 53
+    },
+    {
+      "file": "scripts/verify-real-image-memory.mjs",
+      "line": 58
+    },
+    {
+      "file": "scripts/verify-voice-timbre-e2e.mjs",
+      "line": 24
+    },
+    {
+      "file": "scripts/verify-voice-timbre-e2e.mjs",
+      "line": 149
+    },
+    {
+      "file": "scripts/video-frames-browser.mjs",
+      "line": 194
+    },
+    {
+      "file": "scripts/video-frames-browser.mjs",
+      "line": 205
+    },
+    {
+      "file": "scripts/wake-guard.mjs",
+      "line": 81
+    },
+    {
+      "file": "scripts/wake-guard.mjs",
+      "line": 86
+    },
+    {
+      "file": "scripts/wake-guard.mjs",
+      "line": 386
+    },
+    {
+      "file": "scripts/wake-score-report.mjs",
+      "line": 40
+    },
+    {
+      "file": "scripts/watch-compaction-events.mjs",
+      "line": 24
+    },
+    {
+      "file": "scripts/watch-xiaoji-ops.mjs",
+      "line": 53
+    },
+    {
+      "file": "scripts/watch-xiaoji-ops.mjs",
+      "line": 63
+    },
+    {
+      "file": "scripts/workbuddy-checkin.mjs",
+      "line": 94
+    },
+    {
+      "file": "scripts/workbuddy-checkin.mjs",
+      "line": 104
+    },
+    {
+      "file": "scripts/workbuddy-proxy-guard.mjs",
+      "line": 39
+    },
+    {
+      "file": "scripts/workbuddy-proxy-guard.mjs",
+      "line": 255
+    },
+    {
+      "file": "scripts/workbuddy-proxy-guard.mjs",
+      "line": 256
+    },
+    {
+      "file": "scripts/workbuddy-proxy-guard.mjs",
+      "line": 265
+    },
+    {
+      "file": "src/affinity/affinity-lib.js",
+      "line": 447
+    },
+    {
+      "file": "src/affinity/affinity-shadow.js",
+      "line": 89
+    },
+    {
+      "file": "src/affinity/affinity-shadow.js",
+      "line": 126
+    },
+    {
+      "file": "src/affinity/affinity-shadow.js",
+      "line": 247
+    },
+    {
+      "file": "src/atomic-write-sync.js",
+      "line": 19
+    },
+    {
+      "file": "src/atomic-write-sync.js",
+      "line": 92
+    },
+    {
+      "file": "src/bridge-apply-healed-tokens.js",
+      "line": 65
+    },
+    {
+      "file": "src/bridge-apply-healed-tokens.js",
+      "line": 66
+    },
+    {
+      "file": "src/bridge-build-slang-meaning-map.js",
+      "line": 16
+    },
+    {
+      "file": "src/bridge-cache-model-media.js",
+      "line": 22
+    },
+    {
+      "file": "src/bridge-config-reload.js",
+      "line": 70
+    },
+    {
+      "file": "src/bridge-config-reload.js",
+      "line": 72
+    },
+    {
+      "file": "src/bridge-config-reload.js",
+      "line": 91
+    },
+    {
+      "file": "src/bridge-config-reload.js",
+      "line": 109
+    },
+    {
+      "file": "src/bridge-drop-sticky-session.js",
+      "line": 33
+    },
+    {
+      "file": "src/bridge-ensure-slang-learner-session.js",
+      "line": 46
+    },
+    {
+      "file": "src/bridge-find-message-media.js",
+      "line": 26
+    },
+    {
+      "file": "src/bridge-fns-ledger.js",
+      "line": 50
+    },
+    {
+      "file": "src/bridge-fns-ledger.js",
+      "line": 168
+    },
+    {
+      "file": "src/bridge-fns-ledger.js",
+      "line": 187
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 72
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 129
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 141
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 194
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 278
+    },
+    {
+      "file": "src/bridge-fns-store.js",
+      "line": 291
+    },
+    {
+      "file": "src/bridge-force-break-stuck-turn.js",
+      "line": 30
+    },
+    {
+      "file": "src/bridge-harvest-into-state-v2.js",
+      "line": 18
+    },
+    {
+      "file": "src/bridge-intimacy-detail-of-v2.js",
+      "line": 40
+    },
+    {
+      "file": "src/bridge-intimacy-detail-of-v2.js",
+      "line": 43
+    },
+    {
+      "file": "src/bridge-invalidate-slang-learner-session.js",
+      "line": 33
+    },
+    {
+      "file": "src/bridge-islands-core.js",
+      "line": 94
+    },
+    {
+      "file": "src/bridge-islands-peel-2.js",
+      "line": 22
+    },
+    {
+      "file": "src/bridge-islands-peel-2.js",
+      "line": 33
+    },
+    {
+      "file": "src/bridge-log.js",
+      "line": 54
+    },
+    {
+      "file": "src/bridge-log.js",
+      "line": 79
+    },
+    {
+      "file": "src/bridge-meme-fetch.js",
+      "line": 61
+    },
+    {
+      "file": "src/bridge-model-applier.js",
+      "line": 98
+    },
+    {
+      "file": "src/bridge-model-chain-state.js",
+      "line": 119
+    },
+    {
+      "file": "src/bridge-owner-commands.js",
+      "line": 155
+    },
+    {
+      "file": "src/bridge-persist-turn-starts.js",
+      "line": 26
+    },
+    {
+      "file": "src/bridge-poke-notice.js",
+      "line": 76
+    },
+    {
+      "file": "src/bridge-private-turn-watchdog-tick.js",
+      "line": 78
+    },
+    {
+      "file": "src/bridge-proactive-check.js",
+      "line": 87
+    },
+    {
+      "file": "src/bridge-proactive-check.js",
+      "line": 90
+    },
+    {
+      "file": "src/bridge-prune-media-cache.js",
+      "line": 23
+    },
+    {
+      "file": "src/bridge-prune-media-cache.js",
+      "line": 27
+    },
+    {
+      "file": "src/bridge-prune-media-cache.js",
+      "line": 32
+    },
+    {
+      "file": "src/bridge-prune-media-cache.js",
+      "line": 35
+    },
+    {
+      "file": "src/bridge-pure-utils-more.js",
+      "line": 120
+    },
+    {
+      "file": "src/bridge-pure.js",
+      "line": 55
+    },
+    {
+      "file": "src/bridge-record-intimacy-change-v2.js",
+      "line": 25
+    },
+    {
+      "file": "src/bridge-record-wake-score-shadow.js",
+      "line": 17
+    },
+    {
+      "file": "src/bridge-record-wake-score-shadow.js",
+      "line": 33
+    },
+    {
+      "file": "src/bridge-refresh-mode.js",
+      "line": 69
+    },
+    {
+      "file": "src/bridge-repeat-wake.js",
+      "line": 188
+    },
+    {
+      "file": "src/bridge-resolve-file-path-for-v2.js",
+      "line": 39
+    },
+    {
+      "file": "src/bridge-resolve-group-member-name.js",
+      "line": 21
+    },
+    {
+      "file": "src/bridge-resolve-speak-emotion.js",
+      "line": 25
+    },
+    {
+      "file": "src/bridge-session.js",
+      "line": 133
+    },
+    {
+      "file": "src/bridge-slang-run.js",
+      "line": 154
+    },
+    {
+      "file": "src/bridge-slang-session-purge.js",
+      "line": 33
+    },
+    {
+      "file": "src/bridge-slang-session-purge.js",
+      "line": 95
+    },
+    {
+      "file": "src/bridge-slang-session-purge.js",
+      "line": 118
+    },
+    {
+      "file": "src/bridge-slang-session-purge.js",
+      "line": 123
+    },
+    {
+      "file": "src/bridge-social-legacy-inbound.js",
+      "line": 156
+    },
+    {
+      "file": "src/bridge-stage-06c.js",
+      "line": 699
+    },
+    {
+      "file": "src/bridge-stage-17.js",
+      "line": 63
+    },
+    {
+      "file": "src/bridge-study-seed.js",
+      "line": 39
+    },
+    {
+      "file": "src/bridge-study-seed.js",
+      "line": 49
+    },
+    {
+      "file": "src/bridge-study-seed.js",
+      "line": 59
+    },
+    {
+      "file": "src/bridge-sync-room-token-file.js",
+      "line": 33
+    },
+    {
+      "file": "src/bridge-sync-token-to-file.js",
+      "line": 20
+    },
+    {
+      "file": "src/bridge-vision-describe.js",
+      "line": 84
+    },
+    {
+      "file": "src/bridge-vision-describe.js",
+      "line": 96
+    },
+    {
+      "file": "src/bridge-voice-library.js",
+      "line": 16
+    },
+    {
+      "file": "src/bridge-wake-schedule.js",
+      "line": 60
+    },
+    {
+      "file": "src/bridge.js",
+      "line": 176
+    },
+    {
+      "file": "src/bridge.js",
+      "line": 664
+    },
+    {
+      "file": "src/bridge.js",
+      "line": 677
+    },
+    {
+      "file": "src/bridge.js",
+      "line": 678
+    },
+    {
+      "file": "src/bridge.js",
+      "line": 728
+    },
+    {
+      "file": "src/butler-trigger.js",
+      "line": 61
+    },
+    {
+      "file": "src/butler-trigger.js",
+      "line": 63
+    },
+    {
+      "file": "src/config-selfheal.mjs",
+      "line": 55
+    },
+    {
+      "file": "src/config-selfheal.mjs",
+      "line": 58
+    },
+    {
+      "file": "src/config-selfheal.mjs",
+      "line": 125
+    },
+    {
+      "file": "src/console-routes/console-gateway-route.js",
+      "line": 442
+    },
+    {
+      "file": "src/console-routes/console-gateway-route.js",
+      "line": 445
+    },
+    {
+      "file": "src/console-routes/console-routes-butler.js",
+      "line": 61
+    },
+    {
+      "file": "src/console-routes/console-routes-diagnostics.js",
+      "line": 150
+    },
+    {
+      "file": "src/console-routes/console-routes-emotion-console.js",
+      "line": 24
+    },
+    {
+      "file": "src/console-routes/console-routes-emotion-console.js",
+      "line": 29
+    },
+    {
+      "file": "src/console-routes/console-routes-emotion-console.js",
+      "line": 228
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 69
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 74
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 141
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 156
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 174
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 178
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 198
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 200
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 248
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 281
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 348
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 351
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 451
+    },
+    {
+      "file": "src/console-routes/console-routes-evolution.js",
+      "line": 497
+    },
+    {
+      "file": "src/console-routes/console-routes-knowledge.js",
+      "line": 36
+    },
+    {
+      "file": "src/console-routes/console-routes-knowledge.js",
+      "line": 156
+    },
+    {
+      "file": "src/console-routes/console-routes-library.js",
+      "line": 31
+    },
+    {
+      "file": "src/console-routes/console-routes-media-send.js",
+      "line": 230
+    },
+    {
+      "file": "src/console-routes/console-routes-role-preset.js",
+      "line": 42
+    },
+    {
+      "file": "src/console-routes/console-routes-role-preset.js",
+      "line": 236
+    },
+    {
+      "file": "src/console-routes/console-routes-session-lifecycle.js",
+      "line": 146
+    },
+    {
+      "file": "src/console-routes/console-routes-session-lifecycle.js",
+      "line": 185
+    },
+    {
+      "file": "src/console-routes/console-routes-session-lifecycle.js",
+      "line": 191
+    },
+    {
+      "file": "src/console-routes/console-routes-session-lifecycle.js",
+      "line": 228
+    },
+    {
+      "file": "src/console-routes/console-routes-social-life.js",
+      "line": 153
+    },
+    {
+      "file": "src/console-routes/console-routes-social-prompt.js",
+      "line": 158
+    },
+    {
+      "file": "src/daily-digest.js",
+      "line": 83
+    },
+    {
+      "file": "src/dsh/dsh-health-check.js",
+      "line": 76
+    },
+    {
+      "file": "src/dsh/dsh-health-check.js",
+      "line": 98
+    },
+    {
+      "file": "src/emotion/emotion-db.js",
+      "line": 279
+    },
+    {
+      "file": "src/emotion/emotion-db.js",
+      "line": 557
+    },
+    {
+      "file": "src/emotion/emotion-people.js",
+      "line": 373
+    },
+    {
+      "file": "src/emotion/emotion-people.js",
+      "line": 747
+    },
+    {
+      "file": "src/emotion/emotion-semantic.js",
+      "line": 518
+    },
+    {
+      "file": "src/emotion/emotion-semantic.js",
+      "line": 530
+    },
+    {
+      "file": "src/emotion/emotion-semantic.js",
+      "line": 671
+    },
+    {
+      "file": "src/experience/experience-recall-usage.js",
+      "line": 35
+    },
+    {
+      "file": "src/experience/experience-recall-usage.js",
+      "line": 37
+    },
+    {
+      "file": "src/heartbeat-lib.js",
+      "line": 93
+    },
+    {
+      "file": "src/lib-exe.mjs",
+      "line": 23
+    },
+    {
+      "file": "src/log-rotate.js",
+      "line": 20
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-core.mjs",
+      "line": 113
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-core.mjs",
+      "line": 162
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-core.mjs",
+      "line": 194
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-safe.js",
+      "line": 578
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-safe.js",
+      "line": 585
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-safe.js",
+      "line": 625
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-safe.js",
+      "line": 632
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-tools-core-social.mjs",
+      "line": 40
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-tools-douyin.mjs",
+      "line": 35
+    },
+    {
+      "file": "src/mcp/mcp-snowluma-tools-library.mjs",
+      "line": 42
+    },
+    {
+      "file": "src/mcp/mcp-web-search-safe.js",
+      "line": 40
+    },
+    {
+      "file": "src/mcp/mcp-web-search-safe.js",
+      "line": 80
+    },
+    {
+      "file": "src/media-normalize.js",
+      "line": 323
+    },
+    {
+      "file": "src/media-normalize.js",
+      "line": 343
+    },
+    {
+      "file": "src/media-normalize.js",
+      "line": 386
+    },
+    {
+      "file": "src/message-segments.js",
+      "line": 91
+    },
+    {
+      "file": "src/mux/mux-turn-end-completed.js",
+      "line": 209
+    },
+    {
+      "file": "src/onebot-ws.js",
+      "line": 91
+    },
+    {
+      "file": "src/onebot-ws.js",
+      "line": 95
+    },
+    {
+      "file": "src/onebot-ws.js",
+      "line": 97
+    },
+    {
+      "file": "src/onebot-ws.js",
+      "line": 100
+    },
+    {
+      "file": "src/onebot-ws.js",
+      "line": 102
+    },
+    {
+      "file": "src/onebot-ws.js",
+      "line": 126
+    },
+    {
+      "file": "src/person-model-lib.mjs",
+      "line": 188
+    },
+    {
+      "file": "src/recall-archive.js",
+      "line": 16
+    },
+    {
+      "file": "src/self/self-test.js",
+      "line": 50
+    },
+    {
+      "file": "src/session-summary.js",
+      "line": 36
+    },
+    {
+      "file": "src/session-summary.js",
+      "line": 43
+    },
+    {
+      "file": "src/slang/slang-archive.js",
+      "line": 91
+    },
+    {
+      "file": "src/slideshow-video.js",
+      "line": 61
+    },
+    {
+      "file": "src/slideshow-video.js",
+      "line": 70
+    },
+    {
+      "file": "src/slideshow-video.js",
+      "line": 217
+    },
+    {
+      "file": "src/state-tx.js",
+      "line": 70
+    },
+    {
+      "file": "src/state-tx.js",
+      "line": 78
+    },
+    {
+      "file": "src/state-tx.js",
+      "line": 79
+    },
+    {
+      "file": "src/sticker-lib.js",
+      "line": 115
+    },
+    {
+      "file": "src/text/text-guards.js",
+      "line": 24
+    },
+    {
+      "file": "src/text/text-guards.js",
+      "line": 59
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 91
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 106
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 150
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 262
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 276
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 297
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 339
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 425
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 520
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 540
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 546
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 550
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 556
+    },
+    {
+      "file": "src/tts-edge.js",
+      "line": 558
+    },
+    {
+      "file": "src/video-understand.js",
+      "line": 223
+    },
+    {
+      "file": "src/video-understand.js",
+      "line": 224
+    },
+    {
+      "file": "src/video-understand.js",
+      "line": 227
+    },
+    {
+      "file": "src/voice-core.js",
+      "line": 97
+    },
+    {
+      "file": "src/voice-core.js",
+      "line": 160
+    },
+    {
+      "file": "src/voice-core.js",
+      "line": 178
+    },
+    {
+      "file": "src/voice-core.js",
+      "line": 204
+    },
+    {
+      "file": "src/web-search.js",
+      "line": 326
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+#!/bin/sh
+# post-commit（core.hooksPath = .githooks 托管）
+#
+# 绕闸记账（2026-12-18）：--no-verify 跳过的只是 pre-commit / commit-msg，post-commit 照样跑。
+# 所以在这里拿 HEAD^{tree} 回查 pre-commit 落的票：票不在就记进 state/gate-bypass.jsonl。
+# 只记账不阻断 —— 提交已经完成，拦也拦不住，能做的只是让它留痕、被巡检算成欠账。
+#
+# 注：.git/hooks/post-commit 里的 make-bundle（每次提交打一份全量 bundle）自 12-12 起就没再被调用过
+# （core.hooksPath 已指向本目录）。这里**故意不接回来**：git bundle --all 是整仓快照，每笔提交都做
+# 会把提交变慢，且交付 bundle 不是提交的前置条件。需要时手动 node scripts/make-bundle.mjs。
+ROOT=$(git rev-parse --show-toplevel)
+node "$ROOT/scripts/gate-receipt.mjs" --verify || true
+
+# CI 出口（2026-12-19）：提交就推镜像并后台盯远端 CI，红了写 state/ci-fail.md 并弹窗。
+# 为什么挂在 post-commit：镜像推送以前只有人手动跑，导致 CI 大部分时间在睡觉——
+# 本地 verify 全绿、干净检出上那批判据（跨平台、运行态缺失）实际没被验证过。
+# 同 sha 不重推、2 分钟内合并成一批（debounce 在脚本里）；失败只出声不阻断，提交已经完成了。
+# 批量机械提交（如 split-commit 按目录切片落盘几十笔）时用 state/ci-sync-paused 暂停：
+# 每笔推一次会把 Actions 分钟烧光并让 CI 排队，这类批次应当全部落完再推一次。
+if [ -f "$ROOT/state/ci-sync-paused" ]; then
+  echo "[ci-sync] 已暂停（state/ci-sync-paused 存在），本笔不推；批次跑完请删该文件并 node scripts/ci-sync.mjs"
+else
+  node "$ROOT/scripts/ci-sync.mjs" --auto || true
+fi
+
+# 外部审查（2026-12-21）：提交后后台起一次 WorkBuddy Code CLI 独立审查本笔 diff（/srv/agent-data\mcp-review\handoff.mjs --commit=HEAD）。
+# 为什么不直接在这里 node handoff.mjs：它要跑 13~41 秒，钩子里同步跑会把每笔提交都卡住（社区踩过的 pre-commit 阻塞坑）。
+# 走 hook-post-commit.mjs 点火：立刻返回、带锁防堆积、失败只落日志，永不阻断提交。
+# 跳闸：state/review-paused（批量机械提交时 touch 一个空的，跑完删掉并 node handoff.mjs 补审一次）。
+# 审查器装在仓外（本机 D:/agent-data/mcp-review），所以路径用 REVIEW_HOME 兜：换机器/clone 位置时
+# 要么设 REVIEW_HOME，要么就明确打一行跳过——不能把绝对路径写死（首轮外部审查就这么报的）。
+REVIEW_HOME=${REVIEW_HOME:-D:/agent-data/mcp-review}
+if [ -f "$REVIEW_HOME/hook-post-commit.mjs" ]; then
+  node "$REVIEW_HOME/hook-post-commit.mjs" --repo="$ROOT" || true
+else
+  echo "[review] 跳过：找不到 $REVIEW_HOME/hook-post-commit.mjs（换机器就设 REVIEW_HOME= 指向审查器目录）"
+fi

@@ -1,0 +1,885 @@
+{
+  "scripts/_oldrules/roast-lib.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/a2-isolation-poc.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/admin.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/advanced-audio-processing.cjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/apply-fixed-compaction.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/asar-extract-deps.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/audit-cross-agent-search.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/audit-model-names.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/autonomous-a2.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/autonomous-live.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/autonomous-mvp.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/autonomous-scheduler.mjs": {
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "scripts/build-memory-library.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/butler.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/capture-dumate-account.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/config-guard.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/detailed-optimization-check.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/doubao-multi.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/dsh-entry-state-peek.mjs": {
+    "no-undef": {
+      "count": 1
+    }
+  },
+  "scripts/dsh-guard.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/dsh-health-report.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/dsh-port-watchdog.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/dsh-session-digest.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/dsh-startup-trace-plugin.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/dsh-watchdog.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/dsh-white-screen-health.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/identity-drift-probe.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/image-memory-view.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/image-pixels.mjs": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "scripts/knowledge-base-sync.mjs": {
+    "no-unreachable": {
+      "count": 1
+    }
+  },
+  "scripts/label-affinity-eval.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/lib-sink-cases.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/memory-cli.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/memory-consolidate.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/owner-exec-pending.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/patch-dsh-asar-effort.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/patch-dsh-world-preset-group.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/patch-dsh-world-runtime.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/patch-huawei-repeat-breaker.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/patches/dsh-cost-meter-ledger-persistence.fixed.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/pending-topics-audit.mjs": {
+    "no-undef": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/performance-monitor.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/persona-train-lib.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/preview-resource.mjs": {
+    "no-undef": {
+      "count": 1
+    }
+  },
+  "scripts/probe-model-live.mjs": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "scripts/probe-models.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/probe-tools.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/quota-scope.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/raccoon-add-account.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/rebuild-kb-index.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/recompute-affinity-history.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/redteam-autonomous-mvp.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/redundancy-scan.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/regression-check.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/restart-dsh-when-idle.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/rotate-snowluma-token.mjs": {
+    "no-undef": {
+      "count": 1
+    }
+  },
+  "scripts/runtime-probe.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/send-voice.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/setup-dsh.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/shot-ctxring.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/spawn-hidden.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/task-manager.mjs": {
+    "no-undef": {
+      "count": 1
+    }
+  },
+  "scripts/teleagent-account-add.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-affinity-axes.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-affinity-drift.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-affinity-p0.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-affinity-settle.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-affinity-shadow.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-affinity.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-agent-preset-patches.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-app-state.mjs": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "scripts/test-autonomous-a2.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-autonomous-lane.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-autonomous-mvp.mjs": {
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "scripts/test-autonomous-outbox-creative.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-autonomous-weight-view.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-autonomy-freedom.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-busy-gate.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-c3-batch2.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-comfort-e2e.mjs": {
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "scripts/test-console-browser.mjs": {
+    "no-undef": {
+      "count": 3
+    }
+  },
+  "scripts/test-console-ui.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-content-source.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-credit-guardian.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-desire.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-diary-attribution.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-disposition.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-doctor-summary-channel.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-doubao-checkin-throttle.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-doubao-visit-budget.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-egress-guard.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-emotion-events.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-emotion-people.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-emotion-veto.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-evolution.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-experience-value.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-hard-limit-selfheal.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-hfapi-residue-cleanup.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-hops-rollover.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-identity-anchor.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-intimacy-tone-e2e.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-journal-rotation.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-learning.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-library-delivered.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-live-check.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-loomy-console-credit.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-loop-guard.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-media-normalize.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-media-search.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-memory-forgetting.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-memory-validity.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-modelchain-capacity.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-modelchain-policy.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-owner-bond.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-owner-reminder.mjs": {
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "scripts/test-owner-todo-gate.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-peer-emotion-dynamics.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-pending-wake-folding.mjs": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "scripts/test-person-model-access.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-rate-only-no-quarantine.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-receipt-wake-suppression.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-relation-circle.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-repeat-guard.mjs": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "scripts/test-runtime-event-sourcing.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-runtime-reader.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-salvage-off.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-semantic-target.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-slim-layer2-domains.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-slim-layer2-lingxi.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-slim-layer3-emotion.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-sync-guard.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-tail-rewind.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-taste-capture.mjs": {
+    "no-unused-vars": {
+      "count": 4
+    }
+  },
+  "scripts/test-view-dedupe.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-vision-direct-describe.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/test-voice-volume.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/test-voice.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/usage-example.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/verify-compaction-policy.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/verify-dsh-default-model.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/verify-mnemon-space.mjs": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "scripts/verify-model-onboard.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/verify-session-titles.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/verify-voice-fn.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/verify-voice-timbre-e2e.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/verify-window-declarations.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "scripts/zero-cost-singing-plan.cjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/autonomous-a2-exec-lib.js": {
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "src/autonomous-creative-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/autonomous-image-providers-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/autonomous-intent-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/bridge.js": {
+    "no-undef": {
+      "count": 1
+    }
+  },
+  "src/emotion-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/guide-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/identity-facts.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/intelligent-session-integration.mjs": {
+    "no-undef": {
+      "count": 3
+    }
+  },
+  "src/intelligent-window-manager.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/life-line-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/local-usage.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/mcp-host-server.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/message-aim.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/model-prices.js": {
+    "no-dupe-keys": {
+      "count": 1
+    }
+  },
+  "src/ms-pool.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/owner-reminder-lib.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/owner-todo-lib.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/owner-todo-triage.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/presleep-gate.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/roast-lib.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/runtime-event-bridge.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/runtime-event-log.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/runtime-projection.mjs": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/self/self-test.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/session-summary.js": {
+    "no-undef": {
+      "count": 2
+    }
+  },
+  "src/shared-runtime-state-lib.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/slideshow-video.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/turn-gate.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  }
+}

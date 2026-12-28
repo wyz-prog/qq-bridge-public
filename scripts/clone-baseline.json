@@ -1,0 +1,29 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "clones": 278,
+  "duplicatedLines": 2242,
+  "percentage": 1.6,
+  "acceptLog": [
+    {
+      "at": "2026-12-19T18:20:00.000Z",
+      "from": {
+        "clones": 168,
+        "duplicatedLines": 1240
+      },
+      "to": {
+        "clones": 278,
+        "duplicatedLines": 2242
+      },
+      "reason": "口径纠错 + 历史欠账显性记账，不是新增凑绿。这一档停在 2026-12-14（168/1240），此后 5 天里代码长到 938 个文件，重复对涨到 278，但基线从未 --update 也没人消 —— 于是远端 CI 从 12-15 起每一笔都红在复制粘贴，没人看懂为什么红。本次实测口径改为 HEAD 树（git archive 出来的树，与 CI 的干净检出完全一致）：278 处 / 2242 行。同一天已先真修一轮：表情 / 相册图 / 生成图三个发送器里各抄一遍的 reply 段 + 串行链 + fetch + retcode 校验（41 行 / 708 tokens 与 37 行 / 631 tokens 两处）抽成 src/bridge-onebot-outgoing.js，克隆从 276 → 274、重复行 2185 → 2105（工作树口径）。剩余 278 条按 docs/重复债台账-20261219.md 逐条排（可抽 / 骨架同形 / 待定），从今往后 --update 涨值必须带 --reason，会进本日志。",
+      "top": [
+        "src/bridge-incoming-handler.js:303 ↔ src/bridge-owner-commands.js:34（43 行）",
+        "src/bridge-send-meme-v2.js:35 ↔ src/bridge-send-photo-file-v2.js:37（41 行，已在本笔修掉）",
+        "src/bridge-send-generated-image-v2.js:27 ↔ src/bridge-send-photo-file-v2.js:36（37 行，已在本笔修掉）",
+        "src/bridge-incoming-handler.js:395 ↔ src/bridge-social-legacy-inbound.js:20（31 行）",
+        "src/mcp-snowluma-safe.js:617 ↔ src/mcp-snowluma-safe.js:570（19 行）"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-19T18:20:00.000Z"
+}

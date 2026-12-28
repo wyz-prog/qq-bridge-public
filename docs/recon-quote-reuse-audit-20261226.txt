@@ -1,0 +1,36 @@
+  记录 521 条（无 source 5 条，source 但无 quote 247 条）
+  不同 (source+引用) 组合 401 个 / 超 3 次 11 个
+
+  40 次  [quote]  https://nodejs.org/api/assert.html
+         引用: Tests for deep equality between the actual a…
+         首次 2026-12-25T17:52:23.204Z  最近 2026-12-26T07:12:15.089Z
+  11 次  [quote]  state/recon/olostep-build-web-search-chatbot.body.txt
+         引用: ID check: Every cited passage ID must exist …
+         首次 2026-12-24T16:19:28.036Z  最近 2026-12-24T15:19:31.963Z
+   7 次  [quote]  /srv/qq-bridge\state\recon\2026-12-24-perf-console-three-js-从内联抽成独立文件-缓存路由-112924528.json
+         引用: MDN 关于 script 元素建议大体积库用外部 src + 长缓存（内联内容随 HT…
+         首次 2026-12-25T11:59:47.794Z  最近 2026-12-25T14:00:27.359Z
+   6 次  [quote]  https://www.dshplugin.store/plugin/drscrewdriver/dsh-context-compression-improved
+         引用: multiplicative, not overlapping
+         首次 2026-12-25T17:54:27.464Z  最近 2026-12-26T06:54:09.766Z
+   5 次  [quote]  https://www.olostep.com/blog/build-web-search-chatbot
+         引用: ID check: Every cited passage ID must exist …
+         首次 2026-12-24T12:39:47.011Z  最近 2026-12-24T12:02:35.471Z
+   5 次  [quote]  https://nodejs.org/api/process.html
+         引用: node.js about this documentation
+         首次 2026-12-24T12:06:46.992Z  最近 2026-12-24T12:10:03.643Z
+   5 次  [quote]  /srv/qq-bridge\state\recon\2026-12-25-npm-readme-interface-community.md
+         引用: If it isn't in the code, it isn't in the REA…
+         首次 2026-12-25T15:41:04.566Z  最近 2026-12-25T16:01:57.184Z
+   4 次  [quote]  https://docs.stripe.com/api/idempotent_requests
+         引用: A client generates an idempotency key, which…
+         首次 2026-12-24T15:33:35.264Z  最近 2026-12-24T17:01:12.832Z
+   4 次  [finding]  nodejs.org/api/child_process.html
+         引用: 社区口径：Node 官方 child_process 文档 child_process_…
+         首次 2026-12-24T06:57:31.664Z  最近 2026-12-24T07:03:57.715Z
+   4 次  [quote]  /srv/qq-bridge\state\recon\2026-12-25-recon-<qq-id>.body.txt
+         引用: MDN 关于 script 元素建议大体积库用外部 src + 长缓存（内联内容随 HT…
+         首次 2026-12-25T14:10:24.399Z  最近 2026-12-25T14:35:40.986Z
+   4 次  [quote]  /srv/qq-bridge\docs\外部主体统一工具面-可见性与护栏分层-20261222.md
+         引用: 同一主体站在哪个出口（家/私聊/群/微信）变了，手脚还是那双
+         首次 2026-12-26T08:09:12.891Z  最近 2026-12-26T09:41:47.851Z

@@ -1,0 +1,6 @@
+{
+  "note": "搬家闸（scripts/rename-leftover-gate.mjs）的白名单：只登记「内容与旧路径完全一致、但确实要并存」的副本，写法是 `新路径|旧路径` 一对。判据本身已经收窄到「旧路径恰好是新路径的某个上级目录下同名 + blob hash 完全一致 + 本笔没删旧路径」，所以内容不同的同名文件、不在祖先关系下的同名文件都不会进这里。",
+  "whyEmpty": "2026-12-28 建文件时 allow 为空，因为当时两处可疑的同名重复都已核实不是「搬家没删」：① src/identity-anchor.mjs 是给外部 dsh-world 按旧绝对路径 import 的转发垫片（624 字节，一行 export * from './identity/identity-anchor.mjs'；dsh-world 那边写死了 /srv/\qq-bridge\\src\\identity-anchor.mjs，删掉会让世界插件整块加载失败，家会话的「活在世界里」那套能力全丢）；② scripts/_oldrules/affinity-lib.js 是新旧规则对照物（scripts/arbitrate-history-attacks.mjs 同时 import 新旧两份做判定比对）。两者内容都与新路径不同（624 vs 7915、19544 vs 28999 字节），闸本来就不会报。",
+  "whenToAdd": "只有当一笔提交里新增了一份与旧路径内容完全相同的代码文件、而旧路径确实要保留（例如要给外部写死旧路径的插件做过渡），才在这里加一行，并在批次清单 why 里写清为什么不能删旧路径。不要拿这个文件当「懒得删」的挡箭牌。",
+  "allow": []
+}
