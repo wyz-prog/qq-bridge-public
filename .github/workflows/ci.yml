@@ -23,7 +23,7 @@ jobs:
         # 自己声明不支持的版本，一半矩阵白跑。
         node: [22]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
