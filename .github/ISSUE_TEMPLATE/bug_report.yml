@@ -1,0 +1,42 @@
+name: 报个 bug
+description: 有具体现象、能复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先说一句：**别把密钥、QQ 号、聊天原文贴进来**。要贴日志就把这些先抹掉。
+        安全类问题请走 Security → Report a vulnerability，不要开公开 Issue。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 现象
+      description: 你看到了什么？原文照抄报错或日志的关键几行即可。
+      placeholder: 例如：家会话收到消息后没有回，控制台显示「回合结束但没发出去」。
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 怎么复现
+      description: 从什么状态开始、做了什么、第几步开始不对。能稳定复现最好。
+    validations:
+      required: true
+
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望什么
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 系统、Node 版本、`node scripts/verify.mjs` 是否通过（不用贴全文，通过/不通过即可）。
+      placeholder: Windows 11 / Node v22.23.2 / verify 第 2 步红
+    validations:
+      required: false

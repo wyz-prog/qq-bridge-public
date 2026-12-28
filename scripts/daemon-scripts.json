@@ -1,0 +1,18 @@
+{
+  "_note": "本仓 scripts/ 下被 daemons.json 托管的脚本清单。由 scripts/gen-daemon-manifest.mjs 生成，供 test-no-console-flash 的 C6 判据在干净检出/CI 上使用（daemons.json 含本机路径，不入库）。改了 daemons.json 里的仓内脚本就重跑一次。",
+  "generatedBy": "scripts/gen-daemon-manifest.mjs",
+  "scripts": [
+    "scripts/config-guard.mjs",
+    "scripts/dsh-port-watchdog.mjs",
+    "scripts/gptsovits-watchdog.mjs",
+    "scripts/heal-credentials-lock.mjs",
+    "scripts/health-watch.mjs",
+    "scripts/home-digest.mjs",
+    "scripts/life-line-sync.mjs",
+    "scripts/ms-rotate-gateway.mjs",
+    "scripts/self-log-tap.mjs",
+    "scripts/wake-guard.mjs",
+    "scripts/workbuddy-proxy-guard.mjs",
+    "scripts/world-health.mjs"
+  ]
+}

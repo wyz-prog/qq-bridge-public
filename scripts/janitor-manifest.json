@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22",
+  "owner": "janitor.mjs（本机垃圾清理唯一入口）",
+  "retention": { "defaultDays": 7 },
+  "protected": [
+    "%USERPROFILE%\\Documents",
+    "%USERPROFILE%\\Desktop",
+    "/srv/\qq-bridge\\knowledge-base",
+    "/srv/\qq-bridge\\.git"
+  ],
+  "entries": [
+    {
+      "id": "temp-user", "label": "用户临时目录", "category": "system", "kind": "path", "risk": "safe",
+      "roots": ["%TEMP%"], "minAgeDays": 2, "quotaMB": 3000, "maxItems": 20000,
+      "note": "本机 TEMP 已改到 /srv/\tmp"
+    },
+    {
+      "id": "temp-windows", "label": "Windows Temp", "category": "system", "kind": "path", "risk": "safe",
+      "roots": ["C:\\Windows\\Temp"], "minAgeDays": 2, "quotaMB": 2000, "maxItems": 10000,
+      "note": "部分文件被服务占用，删不掉会自动跳过"
+    },
+    {
+      "id": "wer-reports", "label": "崩溃报告 WER", "category": "system", "kind": "path", "risk": "safe",
+      "roots": ["%LOCALAPPDATA%\\Microsoft\\Windows\\WER", "C:\\ProgramData\\Microsoft\\Windows\\WER"],
+      "minAgeDays": 7, "quotaMB": 1000
+    },
+    {
+      "id": "crash-dumps", "label": "内存转储 dump", "category": "system", "kind": "path", "risk": "safe",
+      "roots": ["%LOCALAPPDATA%\\CrashDumps", "C:\\Windows\\Minidump"], "minAgeDays": 3, "quotaMB": 2000
+    },
+    {
+      "id": "thumbnails", "label": "缩略图/图标缓存", "category": "system", "kind": "path", "risk": "careful",
+      "roots": ["%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer"],
+      "include": ["thumbcache_*.db", "iconcache_*.db"], "minAgeDays": 7, "quotaMB": 500,
+      "note": "删完资源管理器会重建，偶发图标空白，重启资源管理器即恢复"
+    },
+    {
+      "id": "cbs-logs", "label": "组件安装日志 CBS", "category": "system", "kind": "path", "risk": "careful",
+      "roots": ["C:\\Windows\\Logs\\CBS"], "include": ["*.log", "*.cab"], "minAgeDays": 7, "quotaMB": 1000
+    },
+    {
+      "id": "delivery-optimization", "label": "传递优化缓存", "category": "system", "kind": "command", "risk": "deep",
+      "exe": "powershell.exe",
+      "previewArgs": ["-NoProfile", "-Command", "Get-DeliveryOptimizationPerfSnap | Select-Object -First 5"],
+      "args": ["-NoProfile", "-Command", "Delete-DeliveryOptimizationCache -Force"],
+      "note": "需管理员；官方 cmdlet，别手删路径"
+    },
+    {
+      "id": "dism-component", "label": "组件库旧版本 WinSxS", "category": "system", "kind": "dism", "risk": "deep",
+      "note": "只跑 StartComponentCleanup，不加 /ResetBase（加了以后更新不可卸载）"
+    },
+    {
+      "id": "recycle-bin-policy", "label": "回收站·系统阈值", "category": "system", "kind": "storage-sense", "risk": "safe",
+      "recommend": "2026-12-22 已改为 30 天（原为 0=永不清），系统自带通道兜住正常删除项；回收站积压本体改由提权任务 QQBridge-Janitor-RecycleDrain 排水（见 notCovered）"
+    },
+    {
+      "id": "edge-cache", "label": "Edge 缓存", "category": "browser", "kind": "path", "risk": "safe",
+      "roots": [
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Service Worker\\CacheStorage"
+      ],
+      "minAgeDays": 3, "quotaMB": 3000, "note": "浏览器开着时占用中的文件会跳过"
+    },
+    {
+      "id": "chrome-cache", "label": "Chrome 缓存", "category": "browser", "kind": "path", "risk": "safe",
+      "roots": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Service Worker\\CacheStorage"
+      ],
+      "minAgeDays": 3, "quotaMB": 3000
+    },
+    {
+      "id": "firefox-cache", "label": "Firefox 缓存", "category": "browser", "kind": "path", "risk": "safe",
+      "roots": ["%APPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"], "minAgeDays": 3, "quotaMB": 2000
+    },
+    {
+      "id": "pip-cache", "label": "pip 下载缓存", "category": "dev", "kind": "command", "risk": "safe",
+      "exe": "C:\\Windows\\py.exe", "previewArgs": ["-m", "pip", "cache", "dir"], "args": ["-m", "pip", "cache", "purge"],
+      "skipOn": ["No module named pip", "No module named 'pip'"],
+      "note": "/srv/\Scripts\\pip.exe 是坏的启动壳；本机 python 还没装 pip，装好后这条自动生效"
+    },
+    {
+      "id": "npm-cache", "label": "npm 缓存", "category": "dev", "kind": "path", "risk": "safe",
+      "roots": ["%LOCALAPPDATA%\\npm-cache"], "minAgeDays": 30, "quotaMB": 2000,
+      "note": "本机 npm 只存在于豆包沙箱里，用户级缓存按年龄清即可"
+    },
+    {
+      "id": "node-gyp-cache", "label": "node-gyp 头文件缓存", "category": "dev", "kind": "path", "risk": "safe",
+      "roots": ["%LOCALAPPDATA%\\node-gyp"], "minAgeDays": 30, "quotaMB": 2000
+    },
+    {
+      "id": "jetbrains-caches", "label": "JetBrains 索引缓存", "category": "dev", "kind": "path", "risk": "careful",
+      "roots": ["%LOCALAPPDATA%\\JetBrains\\*\\caches"], "minAgeDays": 30, "quotaMB": 3000,
+      "note": "IDE 关着时清，否则下次开项目要重建索引"
+    },
+    {
+      "id": "pnpm-store-orphan", "label": "pnpm store（本机已无 pnpm）", "category": "dev", "kind": "path", "risk": "deep",
+      "roots": ["%LOCALAPPDATA%\\pnpm"], "minAgeDays": 60, "quotaMB": 4000, "maxItems": 60000,
+      "note": "实测 2.4GB；PATH 与 /srv/\tools 都查不到 pnpm 可执行文件，无法 store prune，只能整目录删（重装 pnpm 会重建）"
+    },
+    {
+      "id": "doubao-pyc-cache", "label": "豆包沙箱 pyc 缓存", "category": "app", "kind": "path", "risk": "safe",
+      "roots": ["%LOCALAPPDATA%\\Doubao\\User Data\\sandbox_runtime\\.cache"], "minAgeDays": 3, "quotaMB": 3000,
+      "note": "回收站刷屏的源头，先在这里清掉就不用等它进回收站"
+    },
+    {
+      "id": "doubao-clipboard-temp", "label": "豆包剪贴板临时文件", "category": "app", "kind": "path", "risk": "safe",
+      "roots": ["%LOCALAPPDATA%\\Doubao\\User Data\\ClipboardTemp"], "minAgeDays": 2, "quotaMB": 500
+    },
+    {
+      "id": "qq-bridge-logs", "label": "桥接日志轮转", "category": "project", "kind": "path", "risk": "safe",
+      "roots": ["/srv/\qq-bridge\\logs"], "include": ["*.log", "*.jsonl"], "minAgeDays": 7, "quotaMB": 1000
+    },
+    {
+      "id": "qq-bridge-state-junk", "label": "桥接 state 一次性别件", "category": "project", "kind": "path", "risk": "careful",
+      "roots": ["/srv/\qq-bridge\\state"],
+      "include": ["*.tmp", "*.bak", "*.bak-*", "*.old", "*.partial"],
+      "minAgeDays": 14, "quotaMB": 500
+    },
+    {
+      "id": "qq-bridge-state-tmp", "label": "桥接 state 临时/探针目录", "category": "project", "kind": "path", "risk": "careful",
+      "roots": ["/srv/\qq-bridge\\state\\tmp", "/srv/\qq-bridge\\state\\tmp-test", "/srv/\qq-bridge\\state\\tool-results"],
+      "minAgeDays": 7, "quotaMB": 500,
+      "note": "旧审计/提取残留与 fetch 探针；超 7 天无在跑依赖"
+    },
+    {
+      "id": "qq-bridge-state-stale-markers", "label": "退役锁/开关碎片", "category": "project", "kind": "path", "risk": "safe",
+      "roots": ["/srv/\qq-bridge\\state"],
+      "include": ["*.stale-*", "*.consumed-*", "*.removed-*"],
+      "minAgeDays": 3, "quotaMB": 50,
+      "note": "只清已退役改名的碎片；在跑的 .lock/.pid 不在此条匹配内"
+    },
+    {
+      "id": "qq-bridge-quarantine-retention", "label": "projcache 隔离区超期回收", "category": "project", "kind": "script", "risk": "careful",
+      "script": "scripts/quarantine-retention.mjs", "previewArgs": ["--dry-run"], "args": ["--apply"],
+      "timeoutMs": 300000, "note": "隔离恢复窗口 14 天，超窗整目录回收；hidden/quarantine 两类批次目录"
+    },
+    {
+      "id": "qq-bridge-evidence-retention", "label": "回滚基线/取证旧版回收", "category": "project", "kind": "script", "risk": "careful",
+      "script": "scripts/src-evidence-retention.mjs", "previewArgs": ["--dry-run"], "args": ["--apply"],
+      "timeoutMs": 300000, "note": "snapshots 每 base 留 5 版、violations 留 3 版；超 14 天的旧版才清"
+    },
+    {
+      "id": "qq-bridge-backups", "label": "备份归档按份数留", "category": "project", "kind": "script",
+      "script": "scripts/backup-prune.mjs", "previewArgs": ["--dry-run"], "args": ["--keep", "3"],
+      "risk": "safe", "note": "已有脚本：每组留最近 3 份，别按年龄乱删"
+    },
+    {
+      "id": "agent-sessions", "label": "会话语料归档", "category": "project", "kind": "script",
+      "script": "scripts/auto-clean-sessions.mjs", "args": ["--exec"], "risk": "careful", "timeoutMs": 900000,
+      "note": "已有脚本：按体积阈值 + 空闲判定归档，不是硬删"
+    },
+    {
+      "id": "screenshots", "label": "系统截图", "category": "project", "kind": "path", "risk": "safe",
+      "roots": ["%USERPROFILE%\\Pictures\\Screenshots"],
+      "allowUnder": ["%USERPROFILE%\\Pictures\\Screenshots"],
+      "minAgeDays": 7, "quotaMB": 2000,
+      "note": "Pictures 整体在保护区，这里只对 Screenshots 开一个口子；保留 7 天"
+    }
+  ],
+  "notCovered": [
+    { "what": "$Recycle.Bin 里的积压本体", "why": "普通权限删不掉（实测连自建探针文件都 Access denied，要管理员令牌），所以不挂在 janitor 里，改由提权计划任务 QQBridge-Janitor-RecycleDrain 每 30 分钟分批排水（scripts/drain-recycle-bin.mjs，progress 在 state/rb-drain-progress.json）" },
+    { "what": "WinSxS 目录内文件", "why": "手删会坏系统，只能走 dism-component 条目" },
+    { "what": "C:\\Windows\\Installer\\$PatchCache$", "why": "删了会破坏补丁卸载/修复，收益不值风险" },
+    { "what": "C:\\Windows\\SoftwareDistribution\\Download", "why": "要停 wuauserv 再动，不适合放进自动批次，留人工" },
+    { "what": "系统事件日志 / CBS 之外的系统日志", "why": "排障证据，且要管理员+服务权限" },
+    { "what": "pagefile.sys / hiberfil.sys", "why": "系统文件，删=关机异常/掉休眠，只能改设置" },
+    { "what": "C:\\Windows\\Prefetch", "why": "社区对是否影响启动速度口径不一致，先不碰" },
+    { "what": "字体缓存 FontCache", "why": "要停服务并重启，收益小" },
+    { "what": "Downloads 文件夹、微信/QQ 接收文件", "why": "是用户数据不是垃圾，只在报告里提示体积" },
+    { "what": "C:\\Windows.old", "why": "本机不存在；将来若出现走系统磁盘清理，不手删" },
+    { "what": "conda/go/yarn/cargo/docker/vs-code 缓存", "why": "本机实测未安装（Get-Command 全查过），装回来时再加条目" },
+    { "what": "state/generated 出站图/表情（92 文件，78MB）", "why": "已有现役内置修剪：GENERATED_IMAGE_KEEP=60（bridge-stage-11.js），每次出站图入库后 pruneGeneratedImages 裁最旧到 60 张并写 generated-index.json，重启回填内存 store。剩余超 60 的陈旧条目要等下次生成顺带裁；发送只认内存 store 的 imageId，历史消息回查概率低。不单独立回收脚本，也不纳入人工整目录删" },
+    { "what": "state/backup、state/backups 里非 .bak/.zip 的 .js/.mjs/.json 旧快照（约 16MB）", "why": "现役备份目录是 state/preset-backups（bridge-fns-ledger 轮转），代码不读 state/backup、state/backups；这堆是拆分前 bridge 单体与 12-13 迁移快照。目录名含「备份」命中禁删约束，且未核是否被人工归档需要，留人工拍板，不纳入自动批次" }
+  ]
+}
