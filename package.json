@@ -160,7 +160,7 @@
     "onnxruntime-node": "^1.31.1",
     "rapidocr-node": "^0.3.4",
     "ws": "^8.22.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "acorn": "^8.19.0",
